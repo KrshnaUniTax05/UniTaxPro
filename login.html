@@ -2,355 +2,357 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://cdn.sheetjs.com https://www.gstatic.com https://script.google.com https://script.googleusercontent.com https://apis.google.com https://www.google.com https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' data: https://cdn.jsdelivr.net https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://*.googleapis.com https://securetoken.googleapis.com https://identitytoolkit.googleapis.com https://ipwho.is https://ipapi.co https://freeipapi.com https://free.freeipapi.com https://ipify.org https://*.ipify.org https://apis.google.com https://www.google.com; frame-src 'self' https://*.firebaseapp.com https://*.google.com;">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UniTax Pro | Enterprise Access</title>
+    <title>UniTax Pro | Sign in</title>
+    <meta name="theme-color" content="#0052ea">
     <link rel="icon" type="image/png" href="assets/img/logo-circle.png">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link integrity="sha384-nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ" crossorigin="anonymous" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
 <style>
     :root {
-        --brand-color: #0052ea;
-        --brand-hover: #003eb3;
-        --text-dark: #1e293b;
-        --text-muted: #64748b;
-        --bg-body: #f8fafc;
-        --bg-input: #f1f5f9;
-        --border-color: #e2e8f0;
+        --brand: #0052ea;
+        --brand-hover: #0040b8;
+        --brand-soft: #eef4ff;
+        --ink: #0f172a;
+        --muted: #64748b;
+        --line: #e2e8f0;
+        --bg: #f4f7fb;
+        --input: #f8fafc;
+        --radius: 14px;
     }
-
+    *, *::before, *::after { box-sizing: border-box; }
     body {
-        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-        background: var(--bg-body);
-        background-image: radial-gradient(circle at top right, rgba(0, 82, 234, 0.05), transparent 40%),
-                          radial-gradient(circle at bottom left, rgba(0, 82, 234, 0.05), transparent 40%);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 100vh;
         margin: 0;
+        min-height: 100vh;
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        color: var(--ink);
+        background:
+            radial-gradient(900px 500px at 10% -10%, rgba(0,82,234,.10), transparent 60%),
+            radial-gradient(700px 400px at 100% 100%, rgba(0,82,234,.08), transparent 55%),
+            var(--bg);
     }
-
-    .auth-container { width: 100%; display: flex; align-items: center; justify-content: center; padding: 20px; }
-
+    .auth-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
     .auth-card {
-        display: flex;
-        width: 100%;
-        max-width: 1000px;
-        height: 650px;
-        max-height: 90vh;
-        background: white;
-        border-radius: 24px;
-        overflow: hidden;
-        box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.08), 0 0 10px rgba(0,0,0,0.02);
-        border: 1px solid rgba(255,255,255,0.6);
+        width: 100%; max-width: 1040px; min-height: 640px;
+        display: grid; grid-template-columns: 42% 58%;
+        background: #fff; border: 1px solid rgba(226,232,240,.8);
+        border-radius: 24px; overflow: hidden;
+        box-shadow: 0 24px 60px -20px rgba(15,23,42,.12), 0 2px 8px rgba(15,23,42,.04);
     }
+    /* Brand panel */
+    .brand-panel {
+        position: relative; padding: 44px; color: #fff;
+        background: linear-gradient(160deg, #0060ff 0%, #0040c9 45%, #001f66 100%);
+        display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;
+    }
+    .brand-panel::before {
+        content: ''; position: absolute; width: 340px; height: 340px; right: -120px; top: -120px;
+        border-radius: 50%; background: rgba(255,255,255,.06);
+    }
+    .brand-panel::after {
+        content: ''; position: absolute; width: 220px; height: 220px; left: -80px; bottom: -60px;
+        border-radius: 50%; background: rgba(255,255,255,.04);
+    }
+    .brand-logo { display: inline-flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.45rem; letter-spacing: -.03em; color: #fff; text-decoration: none; position: relative; }
+    .brand-logo img { width: 38px; height: 38px; object-fit: contain; background: #fff; border-radius: 10px; padding: 4px; }
+    .brand-logo span span { color: #93c5fd; }
+    .brand-copy { position: relative; }
+    .brand-copy h1 { font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 800; line-height: 1.15; letter-spacing: -.03em; margin: 0 0 14px; }
+    .brand-copy p { margin: 0; font-size: .95rem; line-height: 1.7; color: rgba(255,255,255,.82); max-width: 320px; }
+    .brand-points { display: grid; gap: 10px; margin-top: 28px; }
+    .brand-point { display: flex; align-items: center; gap: 10px; font-size: .84rem; color: rgba(255,255,255,.88); }
+    .brand-point i { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 8px; background: rgba(255,255,255,.12); color: #fff; font-size: .9rem; flex: 0 0 auto; }
+    .brand-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: .75rem; color: rgba(255,255,255,.65); position: relative; }
+    .brand-foot a { color: #fff; text-decoration: none; font-weight: 600; }
+    .brand-foot a:hover { text-decoration: underline; }
 
-    .auth-side-brand {
-        width: 45%;
-        background: linear-gradient(145deg, var(--brand-color) 0%, #001e60 100%);
-        padding: 48px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        color: white;
-        position: relative;
+    /* Form panel */
+    .form-panel { padding: 40px 52px; overflow-y: auto; }
+    .auth-tabs { display: inline-flex; gap: 4px; padding: 4px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 28px; }
+    .auth-tabs .nav-link {
+        border: 0; border-radius: 9px; padding: 10px 20px; font-size: .875rem; font-weight: 700; color: var(--muted);
+        background: transparent; transition: all .2s; cursor: pointer;
     }
-
-    .auth-side-form {
-        width: 55%;
-        height: auto;
-        padding: 30px 60px;
-        position: relative;
-        overflow-y: auto;
-        scrollbar-width: thin;
-        scrollbar-color: #cbd5e1 transparent;
+    .auth-tabs .nav-link.active { background: #fff; color: var(--brand); box-shadow: 0 1px 3px rgba(15,23,42,.06); }
+    .auth-tabs .nav-link:hover:not(.active) { color: var(--ink); }
+    .form-title { font-size: 1.7rem; font-weight: 800; letter-spacing: -.03em; margin: 0 0 4px; }
+    .form-sub { color: var(--muted); font-size: .9rem; margin: 0 0 24px; line-height: 1.5; }
+    .field { margin-bottom: 16px; }
+    .form-label { font-size: .8rem; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+    .form-control, .form-select {
+        width: 100%; padding: 12px 14px; font-size: .92rem; color: var(--ink);
+        background: var(--input); border: 1px solid var(--line); border-radius: 11px;
+        transition: border-color .2s, box-shadow .2s, background .2s;
     }
-    .auth-side-form::-webkit-scrollbar { width: 6px; }
-    .auth-side-form::-webkit-scrollbar-track { background: transparent; }
-    .auth-side-form::-webkit-scrollbar-thumb { background-color: #cbd5e1; border-radius: 10px; }
-
-    .nav-pills-custom { display: flex; gap: 10px; margin-bottom: 30px; }
-    .nav-pills-custom .nav-link {
-        color: var(--text-muted); font-weight: 600; border-radius: 12px;
-        padding: 12px 24px; transition: all 0.3s ease; border: 1px solid transparent; cursor: pointer;
-    }
-    .nav-pills-custom .nav-link.active {
-        background: var(--bg-body); color: var(--brand-color); border-color: var(--border-color); box-shadow: 0 2px 4px rgba(0,0,0,0.02);
-    }
-
-    .form-label { font-weight: 600; color: var(--text-dark); font-size: 0.875rem; margin-bottom: 8px; display: block; }
-    .form-control {
-        border-radius: 12px; padding: 14px 16px; border: 1px solid var(--border-color); font-size: 0.95rem;
-        transition: all 0.25s ease; background: var(--bg-input); width: 100%; box-sizing: border-box; color: var(--text-dark);
+    .form-control:focus, .form-select:focus {
+        background: #fff; border-color: rgba(0,82,234,.45);
+        box-shadow: 0 0 0 4px rgba(0,82,234,.10); outline: none;
     }
     .form-control::placeholder { color: #94a3b8; }
-    .form-control:focus { background: white; border-color: var(--brand-color); box-shadow: 0 0 0 4px rgba(0, 82, 234, 0.1); outline: none; }
-
-    .btn-auth {
-        background: var(--brand-color); color: white; border: none; border-radius: 12px; padding: 15px;
-        font-weight: 600; font-size: 1rem; width: 100%; transition: all 0.3s ease; margin-top: 10px; cursor: pointer;
+    .input-icon { position: relative; }
+    .input-icon .form-control { padding-right: 44px; }
+    .input-icon .toggle-pass {
+        position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+        border: 0; background: none; color: #94a3b8; padding: 4px; cursor: pointer; line-height: 1;
     }
-    .btn-auth:hover { background: var(--brand-hover); transform: translateY(-2px); box-shadow: 0 8px 20px -6px rgba(0, 82, 234, 0.4); }
-    .btn-auth:active { transform: translateY(0); }
+    .input-icon .toggle-pass:hover { color: var(--brand); }
+    .btn-brand {
+        width: 100%; padding: 13px 18px; border: 0; border-radius: 11px;
+        background: var(--brand); color: #fff; font-size: .92rem; font-weight: 700;
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        transition: background .2s, transform .2s, box-shadow .2s; cursor: pointer;
+    }
+    .btn-brand:hover:not(:disabled) { background: var(--brand-hover); transform: translateY(-1px); box-shadow: 0 10px 24px -10px rgba(0,82,234,.5); }
+    .btn-brand:disabled { opacity: .65; cursor: not-allowed; }
+    .btn-soft {
+        width: 100%; padding: 12px 18px; border: 1px solid var(--line); border-radius: 11px;
+        background: #fff; color: var(--ink); font-size: .88rem; font-weight: 600;
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        transition: all .2s; cursor: pointer;
+    }
+    .btn-soft:hover:not(:disabled) { border-color: rgba(0,82,234,.35); color: var(--brand); background: var(--brand-soft); }
+    .btn-link-muted { background: none; border: 0; padding: 0; color: var(--muted); font-size: .82rem; font-weight: 600; cursor: pointer; }
+    .btn-link-muted:hover { color: var(--brand); }
+    .divider { display: flex; align-items: center; gap: 12px; margin: 18px 0; color: #94a3b8; font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+    .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+    .alt-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .alt-actions .btn-soft { font-size: .82rem; padding: 11px 10px; }
+    .consent { display: flex; gap: 10px; padding: 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 11px; margin-bottom: 16px; }
+    .consent input { margin-top: 2px; width: 16px; height: 16px; accent-color: var(--brand); flex: 0 0 auto; }
+    .consent label { font-size: .76rem; color: var(--muted); line-height: 1.55; margin: 0; cursor: pointer; }
+    .consent a { color: var(--brand); font-weight: 700; text-decoration: none; }
+    .status-alert { border: 0; border-radius: 11px; padding: 10px 12px; font-size: .82rem; margin-top: 14px; }
+    .otp-input { text-align: center; font-family: ui-monospace, SFMono-Regular, monospace; font-size: 1.5rem; letter-spacing: .35em; padding: 14px; }
+    .security-note { display: flex; gap: 10px; padding: 11px 12px; background: var(--brand-soft); color: #1e40af; border-radius: 10px; font-size: .78rem; line-height: 1.5; margin-bottom: 16px; }
+    .security-note i { margin-top: 1px; }
+    .muted-link { color: var(--brand); font-weight: 700; text-decoration: none; font-size: .82rem; }
+    .muted-link:hover { text-decoration: underline; }
+    .meta-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; }
 
-    .consent-check { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 16px; padding: 10px 12px; background: var(--bg-input); border: 1px solid var(--border-color); border-radius: 12px; }
-    .consent-check input[type="checkbox"] { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--brand-color); cursor: pointer; flex-shrink: 0; }
-    .consent-check label { font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; cursor: pointer; margin: 0; }
-    .consent-check a { color: var(--brand-color); font-weight: 600; text-decoration: none; }
-    .consent-check a:hover { text-decoration: underline; }
-
-    .otp-actions, .btn-stack { display: grid; gap: 12px; margin-top: 14px; }
-    .otp-actions .btn-auth, .btn-stack .btn-auth { margin-top: 0; }
-    .btn-auth-ghost-primary { background: transparent; color: var(--brand-color); border: 1px solid var(--border-color); }
-    .btn-auth-ghost-primary:hover { background: #eef4ff; transform: none; box-shadow: none; }
-    .btn-auth-ghost { background: transparent; color: var(--text-muted); border: 1px solid var(--border-color); }
-    .btn-auth-ghost:hover { background: var(--bg-input); transform: none; box-shadow: none; }
-
-    .input-icon-wrapper { position: relative; margin-bottom: 20px; }
-    .input-icon-wrapper i { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: #94a3b8; cursor: pointer; transition: color 0.2s ease; }
-    .input-icon-wrapper i:hover { color: var(--brand-color); }
-
-    @media (max-width: 900px) {
-        .auth-card { flex-direction: column; height: auto; max-height: 95vh; }
-        .auth-side-brand { width: 100%; flex: 0 0 160px; padding: 24px; justify-content: center; align-items: center; text-align: center; }
-        .auth-side-form { width: 100%; flex: 1; padding: 30px 24px; }
+    @media (max-width: 920px) {
+        .auth-card { grid-template-columns: 1fr; max-width: 560px; min-height: 0; }
+        .brand-panel { padding: 28px; gap: 24px; }
+        .brand-copy h1 { font-size: 1.8rem; }
+        .brand-points { grid-template-columns: 1fr 1fr; }
+        .form-panel { padding: 28px; }
+    }
+    @media (max-width: 560px) {
+        .auth-wrap { padding: 12px; }
+        .brand-panel, .form-panel { padding: 22px; }
+        .brand-points, .alt-actions { grid-template-columns: 1fr; }
+        .auth-tabs { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+        .auth-tabs .nav-link { width: 100%; }
     }
 </style>
 </head>
 <body>
+<div class="auth-wrap">
+    <div class="auth-card">
+        <aside class="brand-panel" aria-label="UniTax Pro">
+            <a href="index.html" class="brand-logo">
+                <img src="assets/img/logo-circle.png" alt="UniTax Pro logo">
+                <span>UniTax <span>Pro</span></span>
+            </a>
+            <div class="brand-copy">
+                <h1>Sign in fast.<br>Work with confidence.</h1>
+                <p>Secure access to your accounting workspace, approvals, reports and compliance tools.</p>
+                <div class="brand-points">
+                </div>
+            </div>
+            <div class="brand-foot">
+                <span>© 2026 UniTax Pro</span>
+                <a href="index.html"><i class="bi bi-arrow-left me-1"></i>Back to site</a>
+            </div>
+        </aside>
 
-    <div class="auth-container">
-        <div class="auth-card">
-            <!-- Left Branding -->
-            <div class="auth-side-brand">
-                <div>
-                    <h2 class="fw-bold mb-1">UniTax <span class="text-info">Pro</span></h2>
-                    <p class="opacity-75">Intelligence for Modern Enterprise</p>
-                </div>
-                <div>
-                    <h1 class="display-6 fw-bold mb-4">Simplify your <br>Accounting lifecycle.</h1>
-                    <div class="d-flex gap-3 mb-4">
-                        <div class="bg-white bg-opacity-10 p-2 rounded-3"><i class="bi bi-shield-check fs-4"></i></div>
-                        <div class="bg-white bg-opacity-10 p-2 rounded-3"><i class="bi bi-lightning-charge fs-4"></i></div>
-                        <div class="bg-white bg-opacity-10 p-2 rounded-3"><i class="bi bi-cloud-arrow-up fs-4"></i></div>
-                    </div>
-                </div>
-                <p class="small opacity-50 mb-0">© 2026 UniTax Technologies Global</p>
+        <main class="form-panel">
+            <div class="auth-tabs nav" role="tablist" aria-label="Authentication">
+                <button class="nav-link active" id="login-trigger" type="button" onclick="switchView('login')">Sign in</button>
+                <button class="nav-link" id="signup-trigger" type="button" onclick="switchView('signup')">Create account</button>
             </div>
 
-            <!-- Right Forms -->
-            <div class="auth-side-form">
-                <div class="d-flex justify-content-between align-items-center mb-4">
-                    <ul class="nav nav-pills nav-pills-custom">
-                        <li class="nav-item"><a class="nav-link active" id="login-trigger" href="javascript:void(0)" onclick="switchView('login')">Sign In</a></li>
-                        <li class="nav-item"><a class="nav-link" id="signup-trigger" href="javascript:void(0)" onclick="switchView('signup')">Register</a></li>
-                    </ul>
-                </div>
+            <section id="login-section">
+                <h2 class="form-title">Welcome back</h2>
+                <p class="form-sub">Use your email and password. We’ll verify with a one-time code for account safety.</p>
 
-                <!-- Login View -->
-                <div id="login-section">
-                    <h3 class="fw-bold text-dark mb-1">Welcome Back</h3>
-                    <p class="text-muted small mb-4">Enter your credentials to access your workspace.</p>
-
-                    <form onsubmit="handleAuth(event, 'login')">
-                        <div class="mb-3">
-                            <label class="form-label">Email Address</label>
-                            <input type="email" name="email" class="form-control" placeholder="name@company.com" autocomplete="email" required>
-                        </div>
-                        <div class="mb-4">
-                            <div class="d-flex justify-content-between align-items-center mb-1">
-                                <label class="form-label mb-0">Password</label>
-                                <a href="javascript:void(0)" onclick="switchView('forgot')" class="small fw-semibold text-decoration-none" style="color: var(--brand-color);">Forgot password?</a>
-                            </div>
-                            <div class="input-icon-wrapper" style="margin-bottom: 0;">
-                                <input type="password" name="password" class="form-control pass-field" placeholder="••••••••" autocomplete="current-password" required>
-                                <i class="bi bi-eye-slash toggle-pass" onclick="togglePass(this)"></i>
-                            </div>
-                        </div>
-                        <button type="submit" class="btn-auth" id="loginBtn">Sign In to Dashboard</button>
-                    </form>
-                </div>
-
-                <!-- Signup View -->
-                <div id="signup-section" class="d-none">
-                    <h3 class="fw-bold text-dark mb-1">Get Started</h3>
-                    <p class="text-muted small mb-4">Create your unified accounting profile.</p>
-
-                    <form onsubmit="handleAuth(event, 'signup')">
-                        <div class="mb-3">
-                            <label class="form-label">Full Name</label>
-                            <input type="text" name="name" class="form-control" placeholder="e.g. Rahul Sharma" autocomplete="name" required>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label">Email Address</label>
-                            <input type="email" name="email" class="form-control" placeholder="name@company.com" autocomplete="email" required>
-                        </div>
-                        <div class="row g-2 mb-4">
-                            <div class="col-6">
-                                <label class="form-label">Password</label>
-                                <input type="password" name="password" id="regPass" class="form-control" autocomplete="new-password" required>
-                            </div>
-                            <div class="col-6">
-                                <label class="form-label">Confirm Password</label>
-                                <input type="password" id="regConfirm" class="form-control" autocomplete="new-password" required>
-                            </div>
-                        </div>
-                        <div class="consent-check">
-                            <input type="checkbox" id="signupConsent" name="consent" value="accepted" required>
-                            <label for="signupConsent">I have read and agree to the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and the <a href="terms.html" target="_blank" rel="noopener">Terms of Service</a> of UniTax Pro. I understand my acceptance is recorded with a timestamp.</label>
-                        </div>
-                        <button type="submit" class="btn-auth" id="signupBtn">Create My Account</button>
-                    </form>
-                </div>
-
-                <!-- OTP Critical View (shared for login + signup + forgot) -->
-                <div id="otp-section" class="d-none">
-                    <h3 class="fw-bold text-dark mb-1">Verify OTP</h3>
-                    <p class="text-muted small mb-3">Enter the 6-digit code sent to <span id="otpEmailHint" class="fw-semibold text-dark"></span>.</p>
-                    <div id="otpSecurityContext" class="alert alert-light border small py-2 px-3 mb-3 d-none">
-                        <i class="bi bi-shield-lock me-1"></i>
-                        <span id="otpSecurityContextText"></span>
+                <div id="saved-session-card" class="security-note d-none">
+                    <i class="bi bi-person-check-fill"></i>
+                    <div class="flex-grow-1">
+                        <div class="fw-semibold" id="savedSessionName">Saved account</div>
+                        <div class="small" id="savedSessionEmail"></div>
                     </div>
-
-                    <form onsubmit="verifyOtp(event)">
-                        <div class="mb-3">
-                            <label class="form-label">One-Time Password</label>
-                            <input type="text" id="otpInput" class="form-control text-center font-mono fs-4 py-2" placeholder="••••••" maxlength="6" autocomplete="one-time-code" required autofocus>
-                        </div>
-                        <div class="otp-actions">
-                            <button type="submit" class="btn-auth" id="otpBtn">Verify &amp; Continue</button>
-                            <button type="button" class="btn-auth btn-auth-ghost-primary" id="otpResendBtn">Resend Code</button>
-                            <button type="button" class="btn-auth btn-auth-ghost" onclick="switchView('login')">Cancel</button>
-                        </div>
-                    </form>
+                    <button type="button" class="btn btn-sm btn-primary" id="resumeSessionBtn">Continue</button>
                 </div>
 
-                <!-- Forgot password view -->
-                <div id="forgot-section" class="d-none">
-                    <h3 class="fw-bold text-dark mb-1">Reset Password</h3>
-                    <p class="text-muted small mb-4">Enter your account email — we will send you a reset code.</p>
-
-                    <form onsubmit="sendForgotPasswordCode(event)">
-                        <div class="mb-3">
-                            <label class="form-label">Registered Email</label>
-                            <input type="email" name="email" class="form-control" placeholder="name@company.com" required>
+                <form id="loginForm" onsubmit="handleAuth(event, 'login')" novalidate>
+                    <div class="field">
+                        <label class="form-label" for="loginEmail">Email address</label>
+                        <input id="loginEmail" type="email" name="email" class="form-control" placeholder="name@company.com" autocomplete="username email" inputmode="email" autocapitalize="none" spellcheck="false" required>
+                    </div>
+                    <div class="field">
+                        <div class="meta-row">
+                            <label class="form-label mb-0" for="loginPassword">Password</label>
+                            <button type="button" class="btn-link-muted" onclick="switchView('forgot')">Forgot password?</button>
                         </div>
-                        <div class="btn-stack">
-                            <button type="submit" class="btn-auth" id="forgotBtn">Send Reset Code</button>
-                            <button type="button" class="btn-auth btn-auth-ghost" onclick="switchView('login')">Back to Sign In</button>
+                        <div class="input-icon">
+                            <input id="loginPassword" type="password" name="password" class="form-control pass-field" placeholder="Enter your password" autocomplete="current-password" required>
+                            <button type="button" class="toggle-pass" onclick="togglePass(this)" aria-label="Show password"><i class="bi bi-eye-slash"></i></button>
                         </div>
-                    </form>
-                </div>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between mb-3 gap-2">
+                        <label class="d-flex align-items-center gap-2 small text-muted mb-0" style="cursor:pointer">
+                            <input type="checkbox" id="rememberEmail" style="accent-color:var(--brand)">
+                            <span>Remember email</span>
+                        </label>
+                        <span class="small text-muted"><i class="bi bi-lock me-1"></i>Secure OTP sign-in</span>
+                    </div>
+                    <button type="submit" class="btn-brand" id="loginBtn"><i class="bi bi-box-arrow-in-right"></i><span>Sign in</span></button>
+                </form>
 
-                <div id="forgot-step2-section" class="d-none">
-                    <h3 class="fw-bold text-dark mb-1">Set New Password</h3>
-                    <p class="text-muted small mb-4">Enter the code sent to your email, then choose a new password.</p>
+            </section>
 
-                    <form onsubmit="resetPassword(event)">
-                        <div class="mb-3">
-                            <label class="form-label">OTP Code</label>
-                            <input type="text" name="otp" class="form-control text-center font-mono fs-4 py-2" placeholder="••••••" maxlength="6" required>
+            <section id="signup-section" class="d-none">
+                <h2 class="form-title">Create your account</h2>
+                <p class="form-sub">Start with a free workspace. You can upgrade or request a trial after sign-in.</p>
+
+                <form onsubmit="handleAuth(event, 'signup')" novalidate>
+                    <div class="field">
+                        <label class="form-label" for="regName">Full name</label>
+                        <input id="regName" type="text" name="name" class="form-control" placeholder="Your full name" autocomplete="name" required>
+                    </div>
+                    <div class="field">
+                        <label class="form-label" for="regEmail">Email address</label>
+                        <input id="regEmail" type="email" name="email" class="form-control" placeholder="name@company.com" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" required>
+                    </div>
+                    <div class="row g-2">
+                        <div class="col-sm-6 field">
+                            <label class="form-label" for="regPass">Password</label>
+                            <input id="regPass" type="password" name="password" class="form-control" placeholder="Create password" autocomplete="new-password" minlength="8" required>
                         </div>
-                        <div class="mb-3">
-                            <label class="form-label">New Password</label>
-                            <input type="password" name="password" class="form-control" autocomplete="new-password" required>
+                        <div class="col-sm-6 field">
+                            <label class="form-label" for="regConfirm">Confirm password</label>
+                            <input id="regConfirm" type="password" class="form-control" placeholder="Repeat password" autocomplete="new-password" minlength="8" required>
                         </div>
-                        <button type="submit" class="btn-auth" id="resetBtn">Update Password</button>
-                    </form>
-                </div>
+                    </div>
+                    <div class="consent">
+                        <input type="checkbox" id="signupConsent" name="consent" value="accepted" required>
+                        <label for="signupConsent">I agree to the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and <a href="terms.html" target="_blank" rel="noopener">Terms of Service</a>, and I understand this acceptance is recorded.</label>
+                    </div>
+                    <button type="submit" class="btn-brand" id="signupBtn"><i class="bi bi-person-plus"></i><span>Create account</span></button>
+                </form>
+            </section>
 
-                <div id="error-alert" class="alert alert-danger mt-4 d-none small py-2 px-3 border-0 rounded-3"></div>
-                <div id="info-alert" class="alert alert-info mt-3 d-none small py-2 px-3 border-0 rounded-3"></div>
-            </div>
-        </div>
+            <section id="otp-section" class="d-none">
+                <div id="otpAudienceBadge" class="badge bg-primary-subtle text-primary border small mb-2">Workspace sign-in</div>
+                <h2 class="form-title">Verify code</h2>
+                <p class="form-sub">Enter the 6-digit code sent to <strong id="otpEmailHint"></strong>.</p>
+                <div class="security-note"><i class="bi bi-shield-lock"></i><span id="otpSecurityText">For your security, codes expire quickly and can only be used once.</span></div>
+                <form onsubmit="verifyOtp(event)">
+                    <div class="field">
+                        <label class="form-label" for="otpInput">One-time code</label>
+                        <input type="text" id="otpInput" class="form-control otp-input" placeholder="000000" maxlength="6" inputmode="numeric" autocomplete="one-time-code" required>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn-brand" id="otpBtn"><i class="bi bi-check2-circle"></i><span>Verify and continue</span></button>
+                        <button type="button" class="btn-soft" id="otpResendBtn"><i class="bi bi-arrow-clockwise"></i><span>Resend code</span></button>
+                        <button type="button" class="btn-link-muted py-2" onclick="cancelOtp()">Back to sign in</button>
+                    </div>
+                </form>
+            </section>
+
+            <section id="forgot-section" class="d-none">
+                <h2 class="form-title">Reset password</h2>
+                <p class="form-sub">Enter your registered email and we’ll send a reset code.</p>
+                <form onsubmit="sendForgotPasswordCode(event)">
+                    <div class="field">
+                        <label class="form-label" for="forgotEmail">Registered email</label>
+                        <input id="forgotEmail" type="email" name="email" class="form-control" placeholder="name@company.com" autocomplete="email" required>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn-brand" id="forgotBtn"><i class="bi bi-send"></i><span>Send reset code</span></button>
+                        <button type="button" class="btn-link-muted py-2" onclick="switchView('login')">Back to sign in</button>
+                    </div>
+                </form>
+            </section>
+
+            <section id="forgot-step2-section" class="d-none">
+                <h2 class="form-title">Set new password</h2>
+                <p class="form-sub">Enter the code from your email and choose a new password.</p>
+                <form onsubmit="resetPassword(event)">
+                    <div class="field">
+                        <label class="form-label">OTP code</label>
+                        <input type="text" name="otp" class="form-control otp-input" placeholder="000000" maxlength="6" inputmode="numeric" autocomplete="one-time-code" required>
+                    </div>
+                    <div class="field">
+                        <label class="form-label">New password</label>
+                        <input type="password" name="password" class="form-control" autocomplete="new-password" minlength="8" required>
+                    </div>
+                    <button type="submit" class="btn-brand" id="resetBtn"><i class="bi bi-key"></i><span>Update password</span></button>
+                </form>
+            </section>
+
+            <div id="error-alert" class="alert alert-danger status-alert d-none" role="alert"></div>
+            <div id="info-alert" class="alert alert-primary status-alert d-none" role="status"></div>
+        </main>
     </div>
-
-    <!-- Master Admin 2FA Security Gateway Modal -->
-    <div class="modal fade" id="master2faModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="master2faModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered" style="max-width: 440px;">
-            <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
-                <div class="modal-header bg-dark text-white p-4 border-0 position-relative" style="background: radial-gradient(circle at top right, #1e293b, #090d16) !important;">
-                    <div>
-                        <div class="d-flex align-items-center gap-2 mb-1">
-                            <span class="badge bg-warning text-dark fw-bold font-mono small"><i class="bi bi-shield-lock-fill me-1"></i>2FA GATEWAY</span>
-                            <span id="master2faRoleBadge" class="badge bg-primary-subtle text-primary border small">Master Admin</span>
-                        </div>
-                        <h5 class="modal-title fw-bold text-white mb-0" id="master2faModalLabel">Security Challenge</h5>
-                        <small class="text-white-50" style="font-size: 11px;">Restricted Platform Governance Access</small>
-                    </div>
-                    <button type="button" class="btn-close btn-close-white" onclick="closeMaster2faModal()"></button>
-                </div>
-                <div class="modal-body p-4 bg-white">
-                    <div class="text-center mb-3">
-                        <div class="bg-primary-subtle text-primary rounded-circle d-inline-flex p-3 mb-2">
-                            <i class="bi bi-key-fill fs-3"></i>
-                        </div>
-                        <h6 class="fw-bold text-dark mb-1" id="master2faAdminName">Master Administrator</h6>
-                        <p class="text-muted small mb-2 font-mono" id="master2faAdminEmail">admin@unitax.pro</p>
-                        <div id="master2faSecurityContext" class="small text-muted mb-0 d-none">
-                            <i class="bi bi-globe2 me-1"></i><span id="master2faSecurityContextText"></span>
-                        </div>
-                    </div>
-
-                    <form id="master2faForm" onsubmit="verifyMaster2fa(event)">
-                        <div class="mb-3">
-                            <label class="form-label small fw-bold text-muted text-uppercase tracking-wide">6-Digit Security PIN</label>
-                            <input type="password" id="master2faPinInput" class="form-control text-center font-mono fs-4 py-2" placeholder="••••••" maxlength="6" autocomplete="one-time-code" required autofocus>
-                            <div class="form-text small text-muted text-center mt-1">Enter the 6-digit code sent to your inbox.</div>
-                        </div>
-
-                        <div id="master2faAlert" class="alert alert-danger py-2 px-3 small border-0 rounded-3 d-none"></div>
-
-                        <div class="d-grid gap-2 mt-4">
-                            <button type="submit" id="master2faVerifyBtn" class="btn btn-primary py-2 fw-bold shadow-sm">
-                                <i class="bi bi-shield-check me-1"></i> Verify &amp; Open Master Console
-                            </button>
-                            <button type="button" class="btn btn-outline-secondary btn-sm py-2" onclick="closeMaster2faModal()">
-                                Cancel &amp; Back to Sign In
-                            </button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</div>
+    <script src="assets/js/firebase-config.js?v=20261128v40"></script>
+    <script integrity="sha384-b1CWci0SaI05xAJao7+U+7e+gNKOl4vZnNQHy/DYL4qnfACkhq8nV/8rasGUskSc" crossorigin="anonymous" src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
+    <script integrity="sha384-0Gg4gw2/vCGckM+XGxUmijbO/g+KBWwhLeWlPzehXm7IyXIW1dXJT3FKBdJ8wK+B" crossorigin="anonymous" src="https://www.gstatic.com/firebasejs/11.10.0/firebase-auth-compat.js"></script>
+    <script integrity="sha384-QAc3pS3sfGk9mHjXEBpevEoSqhGjkiX0CWePCfJ57TMUfPYqBnIMBdP9eruNAXlH" crossorigin="anonymous" src="https://www.gstatic.com/firebasejs/11.10.0/firebase-database-compat.js"></script>
+    <script integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
     <script src="assets/js/paths.js"></script>
     <script src="assets/js/schema.js"></script>
     <script src="assets/js/secure-session.js"></script>
-    <!-- Templated MailApp client (queues account/security emails) -->
-    <script src="email-templates/webapp-mail-client.js?v=20261126i"></script>
+    <script src="assets/js/server-session.js?v=20261128v41"></script>
+    <!-- Templated MailApp client is lazy-loaded only when a flow needs it. -->
+    <script src="assets/js/trial-service.js?v=20261128v34"></script>
+    <script src="assets/js/mail-loader.js?v=20261128v41"></script>
 
 <script>
     // =====================================================================
     // 1. Firebase init
     // =====================================================================
-    const firebaseConfig = {
-        apiKey: "AIzaSyB2iNWYkj_lIWwOtLNmZjBtfKgTYKrjAQU",
-        authDomain: "unitax-8d2e2.firebaseapp.com",
-        databaseURL: "https://unitax-8d2e2-default-rtdb.asia-southeast1.firebasedatabase.app",
-        projectId: "unitax-8d2e2"
-    };
+    const firebaseConfig = window.UNITAX_FIREBASE_CONFIG;
     if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
 
     // =====================================================================
-    // 2. Static master admin (Tier-0 backdoor — always available, OTP enforced)
-    // =====================================================================
-    const ROOT_MASTER_EMAIL = 'universaltechz786@gmail.com';
-    const ROOT_MASTER_PASSWORD = 'Admin@2026';
-
-    // =====================================================================
-    // 3. OTP delivery
+    // 2. OTP delivery
     // =====================================================================
     // OTP is generated and verified server-side by the canonical Apps Script
     // gateway (window.UnitaxMail.otp). The old standalone OTP endpoint is gone.
     let otpPurpose = 'login';
+    let pendingSignUp = null;
+    let pendingLoginData = null;
+    let pendingForgotEmail = null;
+    let pendingMasterSession = null;
+    let pendingOtpResult = null;
+    let pendingServerSession = null;
+
+    function clearPendingAuth() {
+        pendingSignUp = null;
+        pendingLoginData = null;
+        pendingForgotEmail = null;
+        pendingMasterSession = null;
+        pendingOtpResult = null;
+        pendingServerSession = null;
+        otpPurpose = 'login';
+    }
+
+    function setOtpAudience(label, message, buttonLabel) {
+        const badge = document.getElementById('otpAudienceBadge');
+        const text = document.getElementById('otpSecurityText');
+        const buttonText = document.querySelector('#otpBtn span');
+        if (badge) badge.textContent = label || 'Workspace sign-in';
+        if (text) text.textContent = message || 'For your security, codes expire quickly and can only be used once.';
+        if (buttonText) buttonText.textContent = buttonLabel || 'Verify and continue';
+    }
 
     // Public-IP geolocation (no browser geolocation permission / click needed).
     // ipwho.is is CORS-enabled and returns city / region / country from the
@@ -382,11 +384,15 @@
     function showInfo(msg) { const a = document.getElementById('info-alert'); if (a) { a.innerText = msg; a.classList.remove('d-none'); } }
     function hideAlerts() { ['error-alert','info-alert'].forEach(id => { const a = document.getElementById(id); if (a) a.classList.add('d-none'); }); }
 
-    function setBtnBusy(btn, busy) {
+    function setBtnBusy(btn, busy, label) {
         if (!btn) return;
         btn.disabled = !!busy;
-        if (busy) { btn.dataset.originalText = btn.innerHTML; btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Working…'; }
-        else if (btn.dataset.originalText) { btn.innerHTML = btn.dataset.originalText; }
+        if (busy) {
+            btn.dataset.originalText = btn.innerHTML;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm" aria-hidden="true"></span><span>' + (label || 'Please wait...') + '</span>';
+        } else if (btn.dataset.originalText) {
+            btn.innerHTML = btn.dataset.originalText;
+        }
     }
 
     function switchView(mode) {
@@ -403,10 +409,18 @@
         if (otpEl) otpEl.value = '';
     }
 
-    function togglePass(icon) {
-        const input = icon.parentElement.querySelector('input');
-        if (input.type === 'password') { input.type = 'text'; icon.classList.replace('bi-eye-slash', 'bi-eye'); }
-        else { input.type = 'password'; icon.classList.replace('bi-eye', 'bi-eye-slash'); }
+    function togglePass(btn) {
+        const wrap = btn.closest('.input-icon') || btn.parentElement;
+        const input = wrap ? wrap.querySelector('input') : null;
+        const icon = btn.querySelector('i') || btn;
+        if (!input) return;
+        const show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        if (icon.classList) {
+            icon.classList.toggle('bi-eye', show);
+            icon.classList.toggle('bi-eye-slash', !show);
+        }
+        btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
     }
 
     // =====================================================================
@@ -457,7 +471,7 @@
         const place = [city, region, country].filter(Boolean).join(', ');
         return {
             ip: String(ip),
-            location: place || (lat && lon ? `${lat}, ${lon}` : 'Approximate location unavailable'),
+            location: place || (lat && lon ? `${lat}, ${lon}` : ''),
             city, region, country, lat, lon, source: source || 'geo'
         };
     }
@@ -489,35 +503,42 @@
     async function getOtpContext() {
         if (otpContextCache) return otpContextCache;
         const cached = readCachedIpContext();
-        if (cached) {
-            otpContextCache = cached;
-            return cached;
-        }
+        if (cached) { otpContextCache = cached; return cached; }
 
         const empty = { ip: '', location: '', city: '', region: '', country: '', lat: '', lon: '', source: 'unavailable' };
         const providers = [lookupIpWho, lookupIpApi, lookupFreeIpApi, lookupIpify];
-        for (const provider of providers) {
-            try {
-                const found = await provider();
-                if (found && found.ip) {
-                    otpContextCache = found;
-                    saveIpContext(found);
-                    return found;
+        const lookup = (async () => {
+            for (const provider of providers) {
+                try {
+                    const found = await provider();
+                    if (found && found.ip) {
+                        otpContextCache = found;
+                        saveIpContext(found);
+                        return found;
+                    }
+                } catch (e) {
+                    console.warn('IP context provider skipped:', e.message);
                 }
-            } catch (e) {
-                // A 429 or timeout on one provider must never block OTP.
-                console.warn('IP context provider skipped:', e.message);
             }
-        }
+            otpContextCache = empty;
+            return empty;
+        })();
 
-        otpContextCache = empty;
-        return empty;
+        // Never let geo lookup delay sign-in/OTP. Use it only if it resolves fast.
+        try {
+            return await Promise.race([
+                lookup,
+                new Promise(resolve => setTimeout(() => resolve(otpContextCache || empty), 900))
+            ]);
+        } catch (e) {
+            return otpContextCache || empty;
+        }
     }
 
     // Context is still collected for the email badges, but it is intentionally
     // hidden on the sign-in screen; users do not need to see IP/location text.
     function renderOtpContext() {
-        ['otpSecurityContext', 'master2faSecurityContext'].forEach(id => {
+        ['otpSecurityContext'].forEach(id => {
             const box = document.getElementById(id);
             const label = document.getElementById(id + 'Text');
             if (!box || !label) return;
@@ -527,29 +548,27 @@
     }
 
     async function sendOtp(email, purpose) {
-        if (!window.UnitaxMail || !window.UnitaxMail.otp) {
+        const mail = await window.loadUnitaxMail();
+        if (!mail || !mail.otp) {
             throw new Error('Mail gateway is not loaded. Please refresh the page.');
         }
         const requested = purpose || 'login';
         const isResend = requested === 'resend';
-        // A resend keeps the original verification purpose so the code can be
-        // verified against the same server-side record.
         if (!isResend) otpPurpose = requested;
         const ctx = await getOtpContext();
         renderOtpContext(ctx);
-        await window.UnitaxMail.otp.send(normalizeEmail(email), isResend ? otpPurpose : requested, {
+        return mail.otp.send(normalizeEmail(email), isResend ? otpPurpose : requested, {
             userName: (document.getElementById('regName')?.value) || 'User',
             templateId: isResend ? 'otp_resend' : undefined
         });
-        return true;
     }
 
     async function verifyOtpCode(email, otp, purpose) {
-        if (!window.UnitaxMail || !window.UnitaxMail.otp) {
+        const mail = await window.loadUnitaxMail();
+        if (!mail || !mail.otp) {
             throw new Error('Mail gateway is not loaded. Please refresh the page.');
         }
-        await window.UnitaxMail.otp.verify(normalizeEmail(email), otp, purpose || otpPurpose);
-        return true;
+        return await mail.otp.verify(normalizeEmail(email), otp, purpose || otpPurpose);
     }
 
     // =====================================================================
@@ -557,28 +576,93 @@
     // =====================================================================
     function normalizeEmail(email) { return String(email || '').trim().toLowerCase(); }
 
+    function isBlockedAccountStatus(value) {
+        const s = String(value || 'active').toLowerCase().trim();
+        return ['suspended', 'inactive', 'deactivated', 'disabled', 'locked', 'blocked', 'deleted', 'terminated'].includes(s);
+    }
+
+    async function assertAccountCanLogin(userId, userData, source) {
+        const email = normalizeEmail(userData?.email || '');
+        const accountStatus = userData?.status || userData?.accountStatus || 'active';
+        if (isBlockedAccountStatus(accountStatus)) {
+            throw new Error('Your account has been suspended or deactivated. Please contact your administrator.');
+        }
+
+        const workspaceOwnerId = userData?.workspaceOwnerId || userData?.workspaceId || userId;
+        let wsSettings = {};
+        let canonicalSettings = {};
+        try {
+            const [legacySnap, canonicalSnap] = await Promise.all([
+                db.ref(`Users/${workspaceOwnerId}/workspace/WorkspaceSettings`).once('value'),
+                db.ref(`Workspaces/${workspaceOwnerId}/Settings`).once('value')
+            ]);
+            wsSettings = legacySnap.val() || {};
+            canonicalSettings = canonicalSnap.val() || {};
+        } catch (e) {
+            console.warn('[Login] Workspace status check failed:', e);
+        }
+
+        const wsStatus = canonicalSettings.workspaceStatus || canonicalSettings.status ||
+            wsSettings.workspaceStatus || wsSettings.status || '';
+        if (isBlockedAccountStatus(wsStatus)) {
+            throw new Error('This workspace is currently suspended. Please contact the master administrator.');
+        }
+
+        // For direct user records, also verify the stored owner/member record is still active.
+        // Legacy owners live in Utilities/Users; newer signups live in Users.
+        if (source === 'users' && userId) {
+            const statuses = await Promise.all([
+                db.ref('Users/' + userId + '/status').once('value').then(s => s.val()).catch(() => null),
+                db.ref('Utilities/Users/' + userId + '/status').once('value').then(s => s.val()).catch(() => null)
+            ]);
+            if (statuses.some(v => v && isBlockedAccountStatus(v))) {
+                throw new Error('Your account has been suspended or deactivated. Please contact your administrator.');
+            }
+        }
+
+        // For workspace members, verify member record status if present.
+        if (source === 'workspace_member' && workspaceOwnerId && userId) {
+            try {
+                const snap = await db.ref(`Users/${workspaceOwnerId}/workspace/Members/${userId}/status`).once('value');
+                const liveStatus = snap.val();
+                if (liveStatus && isBlockedAccountStatus(liveStatus)) {
+                    throw new Error('Your account has been suspended or deactivated. Please contact your administrator.');
+                }
+            } catch (e) {
+                if (String(e.message || '').toLowerCase().includes('suspended') || String(e.message || '').toLowerCase().includes('deactivated')) throw e;
+            }
+        }
+
+        return { workspaceOwnerId, wsSettings, email };
+    }
+
     async function findUserByEmail(email) {
         const clean = normalizeEmail(email);
-        // 1. Direct user record
-        const direct = await db.ref('Users').orderByChild('email').equalTo(clean).once('value');
-        if (direct.exists()) {
-            let found = null, key = null;
-            direct.forEach(c => { found = c.val(); key = c.key; });
-            return { user: found, userId: key, source: 'users', workspaceId: found.workspaceId || key };
+        const bases = ['Users', 'Utilities/Users'];
+        // 1. Direct user record (current Users tree first, then legacy directory)
+        for (const base of bases) {
+            const direct = await db.ref(base).orderByChild('email').equalTo(clean).once('value').catch(() => null);
+            if (direct && direct.exists()) {
+                let found = null, key = null;
+                direct.forEach(c => { found = c.val(); key = c.key; });
+                return { user: found, userId: key, source: 'users', workspaceId: found.workspaceId || key };
+            }
         }
         // 2. Member record inside workspace
-        const all = await db.ref('Users').once('value');
-        const map = all.val() || {};
-        for (const [ownerId, ownerData] of Object.entries(map)) {
-            const members = ownerData?.workspace?.Members || ownerData?.Members || {};
-            for (const [memberId, memberData] of Object.entries(members)) {
-                if (memberData.email && String(memberData.email).toLowerCase() === clean) {
-                    return {
-                        user: { ...memberData, workspaceId: ownerId, workspaceOwnerId: ownerId, workspaceCreator: false },
-                        userId: memberId,
-                        source: 'workspace_member',
-                        workspaceId: ownerId
-                    };
+        for (const base of bases) {
+            const all = await db.ref(base).once('value').catch(() => null);
+            const map = (all && all.val()) || {};
+            for (const [ownerId, ownerData] of Object.entries(map)) {
+                const members = ownerData?.workspace?.Members || ownerData?.Members || {};
+                for (const [memberId, memberData] of Object.entries(members)) {
+                    if (memberData.email && String(memberData.email).toLowerCase() === clean) {
+                        return {
+                            user: { ...memberData, workspaceId: ownerId, workspaceOwnerId: ownerId, workspaceCreator: false },
+                            userId: memberId,
+                            source: 'workspace_member',
+                            workspaceId: ownerId
+                        };
+                    }
                 }
             }
         }
@@ -586,21 +670,27 @@
     }
 
     // =====================================================================
-    // 7. OTP verification for regular users (forgot password & normal login)
+    // 7. Shared OTP verification (users, members and master admins)
     // =====================================================================
-    let pendingSignUp = null;
-    let pendingLoginData = null;
-    let pendingForgotEmail = null;
-    let pendingMasterSession = null;
-    let master2faModalInstance = null;
+    const OTP_AUDIENCE_PRESETS = {
+        user: ['Workspace sign-in', 'For your security, codes expire quickly and can only be used once.', 'Verify and continue'],
+        signup: ['Create your account', 'Verify the code to finish creating your workspace account.', 'Verify and create account'],
+        master: ['Master console access', 'Master administrators use the same secure 6-digit code window. After verification you will open the admin console.', 'Verify and open console'],
+        forgot: ['Reset your password', 'Verify the code to choose a new password.', 'Verify and continue']
+    };
 
-    function closeMaster2faModal() {
-        if (master2faModalInstance) master2faModalInstance.hide();
-        pendingMasterSession = null;
-        const btn = document.getElementById('loginBtn');
-        if (btn) { btn.disabled = false; btn.innerText = 'Sign In to Dashboard'; }
+    function showOtpView(email, audience) {
+        document.getElementById('otpEmailHint').innerText = email;
+        setOtpAudience.apply(null, OTP_AUDIENCE_PRESETS[audience] || OTP_AUDIENCE_PRESETS.user);
+        switchView('otp');
     }
-    window.closeMaster2faModal = closeMaster2faModal;
+
+    function cancelOtp() {
+        clearPendingAuth();
+        setOtpAudience.apply(null, OTP_AUDIENCE_PRESETS.user);
+        switchView('login');
+    }
+    window.cancelOtp = cancelOtp;
 
     async function verifyOtpSubmit(event) {
         event.preventDefault();
@@ -608,54 +698,47 @@
         const emailHint = document.getElementById('otpEmailHint').innerText;
         const otp = document.getElementById('otpInput').value.trim();
         hideAlerts();
-        setBtnBusy(btn, true);
+        setBtnBusy(btn, true, 'Verifying code...');
         try {
-            await verifyOtpCode(normalizeEmail(emailHint), otp);
+            const otpResult = await verifyOtpCode(normalizeEmail(emailHint), otp);
+            pendingOtpResult = otpResult || null;
             // OTP valid. Route by pending mode.
             if (pendingMasterSession) {
-                establishMasterSession(pendingMasterSession);
+                const master = pendingMasterSession;
+                pendingMasterSession = null;
+                await establishMasterSession(master, otpResult && otpResult.masterSession);
                 return;
             }
             if (pendingSignUp) {
                 const { name, email, password, consentAcceptedAt } = pendingSignUp;
                 pendingSignUp = null;
-                const newUserId = generateUserId(10);
-                const passHash = await hashPassword(password);
-                const payload = {
-                    userId: newUserId,
+                const mail = await window.loadUnitaxMail();
+                if (!mail || !mail.auth || typeof mail.auth.signupCreate !== 'function') {
+                    throw new Error('Secure account service is not loaded. Please refresh the page.');
+                }
+                const created = await mail.auth.signupCreate({
+                    proofId: otpResult && otpResult.proofId,
                     name,
-                    email: normalizeEmail(email),
-                    passwordHash: passHash,
-                    // Standard freemium/guest owner: never an administrator / super-administrator.
-                    // User Admin control is unlocked only when the workspace is licensed.
-                    role: 'standard_user',
-                    designation: 'owner',
-                    status: 'active',
-                    masterControl: 'operations',
-                    multiUserLicensed: false,
-                    workspacePlan: 'single_user',
-                    workspaceId: newUserId,
-                    workspaceOwnerId: newUserId,
-                    canPostDirect: true,
-                    canBackdate: true,
-                    allowedProfitCenter: '*',
-                    allowedLedger: '*',
-                    postingLimit: 0,
-                    created_at: Date.now(),
-                    userType: 'standalone',
-                    privacyAccepted: true,
-                    termsAccepted: true,
-                    consentAcceptedAt: consentAcceptedAt || Date.now(),
-                    consentVersion: '2026-11-15'
-                };
-                await db.ref('Users/' + newUserId).set(payload);
-                await db.ref('Utilities/Users/' + newUserId).set(payload);
-                await db.ref(`Users/${newUserId}/workspace/WorkspaceSettings`).set({ workspaceName: `${name}'s Workspace`, workspaceStatus: 'active', created_at: Date.now() });
+                    email,
+                    passwordHash: await hashPassword(password),
+                    consentAcceptedAt: consentAcceptedAt || Date.now()
+                });
+                if (!created || created.status !== 'success' || !created.session) {
+                    throw new Error((created && created.message) || 'Account could not be created. Please try again.');
+                }
+                await ensureServerSession(created.session);
+                const newUserId = created.userId;
+                const payload = created.userData || { email, name, role: 'standard_user' };
                 // Queue the templated "account created" email (MailApp gateway).
                 // Never let a mail failure block account creation / sign-in.
                 try {
-                    if (window.UnitaxMail && typeof UnitaxMail.accountCreated === 'function') {
-                        await UnitaxMail.accountCreated({
+                    const mail = window.UnitaxMail || await window.loadUnitaxMail().catch(function () { return null; });
+                    console.log('[UniTax Mail Hook] account_created', {
+                        userId: newUserId, email: normalizeEmail(email),
+                        willSend: !!(mail && typeof mail.accountCreated === 'function')
+                    });
+                    if (mail && typeof mail.accountCreated === 'function') {
+                        await mail.accountCreated({
                             name, email: normalizeEmail(email),
                             workspaceName: `${name}'s Workspace`, workspaceId: newUserId,
                             roleName: 'Standard User', createdBy: 'system',
@@ -667,13 +750,16 @@
                 showInfo(`Welcome, ${name}! Your account is ready (ID ${newUserId}). Signing you in…`);
                 const doneBtn = document.getElementById('otpBtn');
                 if (doneBtn) { doneBtn.disabled = true; doneBtn.innerHTML = '<i class="bi bi-check2-circle me-2"></i>Account created — signing you in…'; }
-                setTimeout(() => { establishUserSession(newUserId, payload, 'users'); }, 1200);
+                setTimeout(() => { establishUserSession(newUserId, payload, 'users', created.session); }, 1200);
                 return;
             }
             if (pendingLoginData) {
                 const { userId, userData, source } = pendingLoginData;
                 pendingLoginData = null;
-                await establishUserSession(userId, userData, source);
+                if (!otpResult || !otpResult.session) {
+                    throw new Error('Secure sign-in session was not issued. Please try again.');
+                }
+                await establishUserSession(userId, userData, source, otpResult.session);
                 return;
             }
             if (pendingForgotEmail) {
@@ -686,8 +772,27 @@
             }
             switchView('login');
         } catch (err) {
+            const failedMaster = pendingMasterSession;
             showError(err.message || 'OTP verification failed.');
             setBtnBusy(btn, false);
+            if (failedMaster) {
+                // A failed master-admin code is a security event worth notifying.
+                try {
+                    const mail = window.UnitaxMail || await window.loadUnitaxMail().catch(function () { return null; });
+                    console.log('[UniTax Mail Hook] suspicious_login_attempt', {
+                        email: failedMaster.email,
+                        willSend: !!(mail && typeof mail.suspiciousLogin === 'function')
+                    });
+                    if (mail && typeof mail.suspiciousLogin === 'function') {
+                        await mail.suspiciousLogin({
+                            email: failedMaster.email,
+                            name: failedMaster.name || 'Master Administrator',
+                            workspaceName: 'Master Console',
+                            blocked: 'Blocked - invalid second factor'
+                        });
+                    }
+                } catch (mailErr) { console.warn('Security alert queue skipped:', mailErr); }
+            }
         }
     }
     window.verifyOtp = verifyOtpSubmit;
@@ -695,6 +800,22 @@
     // =====================================================================
     // 8. Session builders (what actually gets stored)
     // =====================================================================
+    async function ensureServerSession(session) {
+        if (!window.ServerSession) {
+            throw new Error('Secure session service is not loaded. Please refresh the page.');
+        }
+        if (session) {
+            const stored = ServerSession.load();
+            const auth = window.firebase && firebase.auth ? firebase.auth() : null;
+            if (stored && stored.sessionId === session.sessionId &&
+                auth && auth.currentUser && String(auth.currentUser.uid) === String(session.userId)) {
+                return stored;
+            }
+            return await ServerSession.activate(session, true);
+        }
+        return await ServerSession.activateSaved();
+    }
+
     function workspaceFields(userData, userId) {
         const ownerId = userData.workspaceOwnerId || userData.workspaceId || userId;
         return {
@@ -711,9 +832,137 @@
         };
     }
 
-    async function establishUserSession(userId, userData, source) {
-        const ws = workspaceFields(userData, userId);
+    /**
+     * Reconcile the browser session with the server's license decision.
+     * A trial can be granted before an account exists; this applies that grant
+     * when the account is finally created. It also removes stale premium flags
+     * when a trial has expired, without blocking sign-in if the gateway is down.
+     */
+    async function applyServerLicenseDecision(userId, userData, effectiveWsOwnerId) {
+        const email = normalizeEmail(userData.email || '');
+        if (!email) return userData;
+
+        const isOwner = !userData.workspaceOwnerId || userData.workspaceOwnerId === userId || userData.workspaceId === userId;
+        if (!isOwner) return userData;
+
+        let wsData = {};
+        try {
+            const wsSnap = await db.ref(`Workspaces/${effectiveWsOwnerId}/Settings`).once('value');
+            wsData = wsSnap.val() || {};
+        } catch (e) {}
+
+        // Older workspaces were created before the owner email was stored in
+        // Settings. Backfill it from the signed-in account so trial checks can
+        // find the workspace without reading the user directory.
+        const ownerIdentityPatch = {};
+        if (!wsData.ownerEmail && email) ownerIdentityPatch.ownerEmail = email;
+        if (!wsData.ownerName && userData.name) ownerIdentityPatch.ownerName = userData.name;
+        if (Object.keys(ownerIdentityPatch).length) {
+            try {
+                await db.ref(`Workspaces/${effectiveWsOwnerId}/Settings`).update(ownerIdentityPatch);
+                Object.assign(wsData, ownerIdentityPatch);
+            } catch (e) {}
+        }
+
+        const plan = String(wsData.workspacePlan || userData.workspacePlan || '').toLowerCase();
+        const storedLicensed = userData.multiUserLicensed === true || wsData.multiUserLicensed === true ||
+            ['multi_user', 'enterprise'].includes(plan);
+        const storedKind = String(userData.licenseKind || wsData.licenseKind || '').toLowerCase();
+        const paidKind = ['paid', 'licensed', 'enterprise', 'multi_user'].includes(storedKind);
+        // Trial is read only from the workspace trial node.
+        const existingTrial = (wsData.trial && typeof wsData.trial === 'object') ? wsData.trial : {};
+        const trialNodeStatus = String(existingTrial.status || '').toLowerCase();
+        const trialWasUsed = Object.keys(existingTrial).length > 0 && (
+            ['', 'none', 'available', 'eligible', 'not_started'].indexOf(trialNodeStatus) < 0 ||
+            !!existingTrial.expiresAt || !!existingTrial.endDate || !!existingTrial.joiningDate || !!existingTrial.consent
+        );
+        let hasPurchaseRecord = false;
+        try {
+            const purchaseSnap = await db.ref('System/LicensePurchases/' + effectiveWsOwnerId).once('value');
+            hasPurchaseRecord = purchaseSnap.exists();
+        } catch (e) {}
+        // Paid/licensed accounts keep full access. Trial access must be proved by the workspace trial object.
+        const isPaidPremium = storedLicensed && (hasPurchaseRecord || paidKind || !trialWasUsed);
+
+        if (!window.UniTaxTrial || typeof UniTaxTrial.licenseStatus !== 'function') return userData;
+
+        let decision = null;
+        try {
+            decision = await UniTaxTrial.licenseStatus(email);
+        } catch (e) {
+            console.warn('[UniTax License] Trial status check unavailable; using stored account state.', e);
+            return userData;
+        }
+        if (!decision || decision.status !== 'success' || typeof decision.access !== 'boolean') return userData;
+
+        const decisionTrial = (decision.trial && typeof decision.trial === 'object') ? decision.trial : {};
+        const decisionTrialStart = decisionTrial.startedAt || decisionTrial.joiningDate ||
+            decisionTrial.joinedAt || decisionTrial.startDate || decisionTrial.activatedAt || '';
+        const trialActive = decision.access === true && decision.reason === 'trial';
+        const active = isPaidPremium || trialActive;
+
+        const patch = active ? {
+            multiUserLicensed: true,
+            workspacePlan: 'multi_user',
+            multiUserQuota: 3,
+            role: 'administrator',
+            masterControl: 'administration',
+            licenseAutoRevoked: false,
+            licenseExpiredAt: null
+        } : {
+            multiUserLicensed: false,
+            workspacePlan: 'single_user',
+            multiUserQuota: 1,
+            role: 'standard_user',
+            masterControl: 'operations',
+            licenseStatus: 'standard',
+            licenseKind: 'standard',
+            licenseAutoRevoked: true,
+            licenseExpiredAt: Date.now(),
+            licenseValidUntil: null
+        };
+
+        const workspacePatch = {
+            multiUserLicensed: active,
+            workspacePlan: active ? 'multi_user' : 'single_user',
+            multiUserQuota: active ? 3 : 1,
+            licenseAutoRevoked: !active,
+            licenseExpiredAt: active ? null : Date.now()
+        };
+        if (!active) workspacePatch.licenseValidUntil = null;
+
+        if (trialWasUsed || decisionTrialStart || decisionTrial.expiresAt) {
+            const trialState = Object.assign({}, existingTrial);
+            if (decisionTrialStart) {
+                trialState.joiningDate = decisionTrialStart;
+                trialState.joinedAt = decisionTrialStart;
+                trialState.startDate = decisionTrialStart;
+            }
+            if (decisionTrial.expiresAt) {
+                trialState.endDate = decisionTrial.expiresAt;
+                trialState.expiresAt = decisionTrial.expiresAt;
+            }
+            trialState.status = trialActive ? 'trial' : 'expired';
+            trialState.updatedAt = new Date().toISOString();
+            workspacePatch.trial = trialState;
+        }
+
+        try { await db.ref(`Workspaces/${effectiveWsOwnerId}/Settings`).update(workspacePatch); } catch (e) {}
+
+        Object.assign(userData, patch);
+        return userData;
+    }
+
+    async function establishUserSession(userId, userData, source, serverSession) {
+        const activeServerSession = await ensureServerSession(serverSession);
+        if (!activeServerSession || String(activeServerSession.userId) !== String(userId)) {
+            throw new Error('Secure session identity did not match your account. Please sign in again.');
+        }
         const effectiveWsOwnerId = userData.workspaceOwnerId || userData.workspaceId || userId;
+        await assertAccountCanLogin(userId, userData, source);
+        userData = await applyServerLicenseDecision(userId, userData, effectiveWsOwnerId);
+        await assertAccountCanLogin(userId, userData, source);
+        const ws = workspaceFields(userData, userId);
 
         localStorage.setItem('userloginid', userId);
         localStorage.setItem('userName', userData.name || 'User');
@@ -742,15 +991,23 @@
         // panel visibility; a free owner stays in operations mode.
         let wsData = {};
         try {
-            const wsSnap = await db.ref(`Users/${effectiveWsOwnerId}/workspace/WorkspaceSettings`).once('value');
+            const wsSnap = await db.ref(`Workspaces/${effectiveWsOwnerId}/Settings`).once('value');
             wsData = wsSnap.val() || {};
             if (wsData.postingPeriod) localStorage.setItem('workspacePostingPeriod', JSON.stringify(wsData.postingPeriod));
         } catch (e) {}
         const licensePlan = wsData.workspacePlan || userData.workspacePlan || '';
         const isLicensed = wsData.multiUserLicensed === true || userData.multiUserLicensed === true ||
             ['multi_user', 'enterprise'].includes(licensePlan);
+        const sessionTrial = (wsData.trial && typeof wsData.trial === 'object') ? wsData.trial : {};
+        const sessionTrialStatus = String(sessionTrial.status || '').toLowerCase();
+        const sessionTrialExpiry = sessionTrial.expiresAt ? new Date(sessionTrial.expiresAt).getTime() : NaN;
+        const sessionTrialActive = ['trial', 'granted', 'active'].includes(sessionTrialStatus) &&
+            !isNaN(sessionTrialExpiry) && sessionTrialExpiry > Date.now();
+        const sessionLicenseKind = sessionTrialActive ? 'trial' : (userData.licenseKind || wsData.licenseKind || '');
         localStorage.setItem('multiUserLicensed', String(isLicensed));
         localStorage.setItem('workspacePlan', licensePlan || (isLicensed ? 'multi_user' : 'single_user'));
+        localStorage.setItem('licenseKind', sessionLicenseKind);
+        localStorage.setItem('licenseStatus', sessionTrialActive ? 'trial' : (userData.licenseStatus || wsData.licenseStatus || ''));
 
         if (window.SecureSession) {
             try {
@@ -766,6 +1023,8 @@
                     masterControl: ws.masterControl,
                     multiUserLicensed: isLicensed,
                     workspacePlan: licensePlan || (isLicensed ? 'multi_user' : 'single_user'),
+                    licenseKind: sessionLicenseKind,
+                    licenseStatus: sessionTrialActive ? 'trial' : (userData.licenseStatus || wsData.licenseStatus || ''),
                     userType: ws.userType,
                     userSource: source || 'users',
                     postingLimit: userData.postingLimit || 0,
@@ -779,10 +1038,11 @@
             } catch (e) { console.warn('SecureSession.save failed', e); }
         }
 
-        window.location.href = 'index.html#/dashboard';
+        window.location.href = 'app.html#/dashboard';
     }
 
-    function establishMasterSession(adminObj) {
+    async function establishMasterSession(adminObj, masterSession) {
+        await ensureServerSession(masterSession);
         const sessionData = {
             authenticated: true,
             role: 'super_administrator',
@@ -814,7 +1074,8 @@
         const originalHTML = btn.innerHTML;
 
         hideAlerts();
-        setBtnBusy(btn, true);
+        rememberEmail(email);
+        setBtnBusy(btn, true, action === 'signup' ? 'Creating account...' : 'Verifying...');
 
         if (action === 'signup') {
             // 1. Privacy Policy / Terms consent is mandatory
@@ -831,106 +1092,107 @@
                 showError('Passwords do not match.');
                 return;
             }
-            // Basic duplicate check before OTP
-            const existing = await findUserByEmail(email);
-            if (existing) { setBtnBusy(btn, false); showError('An account with this email already exists.'); return; }
+            // Basic duplicate check before OTP (server-side; no public DB read)
+            const mail = await window.loadUnitaxMail();
+            if (!mail || !mail.auth || typeof mail.auth.accountExists !== 'function') {
+                setBtnBusy(btn, false);
+                showError('Secure account service is not loaded. Please refresh the page.');
+                return;
+            }
+            const existingCheck = await mail.auth.accountExists(email);
+            if (existingCheck && existingCheck.exists) {
+                setBtnBusy(btn, false);
+                showError('An account with this email already exists.');
+                return;
+            }
+            clearPendingAuth();
             pendingSignUp = { name: data.name, email, password, consentAcceptedAt: Date.now() };
             try {
                 await sendOtp(email, 'signup');
-                document.getElementById('otpEmailHint').innerText = email;
-                switchView('otp');
+                setBtnBusy(btn, false);
+                showOtpView(email, 'signup');
             } catch (e) { setBtnBusy(btn, false); showError(e.message); }
             return;
         }
 
         // --- Sign-in ---
-        // Tier-0 hard-coded master (server-side OTP enforced, never bypassed)
-        if (email === ROOT_MASTER_EMAIL && password === ROOT_MASTER_PASSWORD) {
-            pendingMasterSession = {
-                adminId: 'ROOT_MASTER',
-                name: 'Universal Techz — Root Master',
-                email: ROOT_MASTER_EMAIL,
-                isRoot: true,
-                isCoPilot: false
-            };
-            document.getElementById('master2faAdminName').innerText = pendingMasterSession.name;
-            document.getElementById('master2faAdminEmail').innerText = pendingMasterSession.email;
-            document.getElementById('master2faRoleBadge').innerText = 'Root SuperAdmin';
-            document.getElementById('master2faRoleBadge').className = 'badge bg-warning text-dark border small';
-            document.getElementById('master2faPinInput').value = '';
-            document.getElementById('master2faAlert').classList.add('d-none');
-            if (!master2faModalInstance) master2faModalInstance = new bootstrap.Modal(document.getElementById('master2faModal'));
-            try {
-                await sendOtp(ROOT_MASTER_EMAIL, 'master-admin');
-                master2faModalInstance.show();
-            } catch (e) { setBtnBusy(btn, false); showError(e.message); }
+        const mail = await window.loadUnitaxMail();
+        if (!mail || !mail.auth || typeof mail.auth.loginCheck !== 'function') {
+            setBtnBusy(btn, false);
+            showError('Secure sign-in service is not loaded. Please refresh the page.');
             return;
         }
+        const passwordHash = await hashPassword(password);
 
-        // Tier-1: check PlatformMaster/Admins (fallback for registered master admins)
+        // Master administrators are verified by the gateway so the browser no
+        // longer needs public read access to the master directory.
         try {
-            const snap = await db.ref('PlatformMaster/Admins').orderByChild('email').equalTo(email).once('value');
-            if (snap.exists()) {
-                let foundAdmin = null, foundId = null;
-                snap.forEach(c => { foundAdmin = c.val(); foundId = c.key; });
-                if (foundAdmin && foundAdmin.passwordHash) {
-                    const hash = await hashPassword(password);
-                    if (foundAdmin.passwordHash === hash) {
-                        pendingMasterSession = {
-                            adminId: foundId,
-                            name: foundAdmin.name || 'Master Admin',
-                            email: foundAdmin.email || email,
-                            isRoot: foundAdmin.isRoot === true,
-                            isCoPilot: !!foundAdmin.isMasterCoPilot
-                        };
-                        document.getElementById('master2faAdminName').innerText = pendingMasterSession.name;
-                        document.getElementById('master2faAdminEmail').innerText = pendingMasterSession.email;
-                        document.getElementById('master2faRoleBadge').innerText = pendingMasterSession.isRoot ? 'Root SuperAdmin' : 'Master Co-Pilot';
-                        document.getElementById('master2faRoleBadge').className = pendingMasterSession.isRoot ? 'badge bg-warning text-dark border small' : 'badge bg-info-subtle text-info border small';
-                        document.getElementById('master2faPinInput').value = '';
-                        document.getElementById('master2faAlert').classList.add('d-none');
-                        if (!master2faModalInstance) master2faModalInstance = new bootstrap.Modal(document.getElementById('master2faModal'));
-                        try {
-                            await sendOtp(pendingMasterSession.email, 'master-admin');
-                            master2faModalInstance.show();
-                        } catch (e) { setBtnBusy(btn, false); showError(e.message); }
-                        return;
-                    }
-                }
+            const masterCheck = await mail.auth.masterLoginCheck(email, passwordHash);
+            if (masterCheck && masterCheck.status === 'success' && masterCheck.admin) {
+                clearPendingAuth();
+                pendingMasterSession = masterCheck.admin;
+                try {
+                    await sendOtp(masterCheck.admin.email || email, 'master-admin');
+                    setBtnBusy(btn, false);
+                    showOtpView(masterCheck.admin.email || email, 'master');
+                } catch (e) { pendingMasterSession = null; setBtnBusy(btn, false); showError(e.message); }
+                return;
             }
         } catch (e) { /* fall through to regular sign-in */ }
 
-        // Regular user
-        const found = await findUserByEmail(email);
-        if (!found) { setBtnBusy(btn, false); showError('No account found for that email.'); return; }
-        const hash = await hashPassword(password);
-        const stored = found.user.passwordHash;
-        const ok = stored ? (stored === hash) : (found.user.password === password);
-        if (!ok) { setBtnBusy(btn, false); showError('Incorrect password.'); return; }
-
-        pendingLoginData = { userId: found.userId, userData: found.user, source: found.source };
+        // Regular user password is verified by the gateway before OTP is sent.
+        let checked;
         try {
+            checked = await mail.auth.loginCheck(email, passwordHash);
+        } catch (e) {
+            setBtnBusy(btn, false);
+            showError(e.message || 'Sign-in could not be verified.');
+            return;
+        }
+        if (!checked || checked.status !== 'success') {
+            setBtnBusy(btn, false);
+            showError((checked && checked.message) || 'Sign-in could not be verified.');
+            return;
+        }
+
+        clearPendingAuth();
+        pendingLoginData = {
+            userId: checked.userId,
+            userData: Object.assign({}, checked.userData, { workspaceOwnerId: checked.workspaceOwnerId || checked.userId }),
+            source: checked.source
+        };
+        try {
+            // Move to the shared OTP screen immediately; send in background for perceived speed.
+            showOtpView(email, 'user');
+            showInfo('Sending verification code...');
             await sendOtp(email, 'login');
-            document.getElementById('otpEmailHint').innerText = email;
-            switchView('otp');
-        } catch (e) { setBtnBusy(btn, false); showError(e.message); }
+            setBtnBusy(btn, false);
+            hideAlerts();
+        } catch (e) { clearPendingAuth(); switchView('login'); setBtnBusy(btn, false); showError(e.message); }
     }
     window.handleAuth = handleAuth;
 
     async function sendForgotPasswordCode(event) {
         event.preventDefault();
         const btn = event.submitter || event.target.querySelector('button[type="submit"]');
-        setBtnBusy(btn, true);
+        setBtnBusy(btn, true, 'Sending code...');
         hideAlerts();
         const email = normalizeEmail(new FormData(event.target).get('email'));
-        const found = await findUserByEmail(email);
-        if (!found) { setBtnBusy(btn, false); showError('This email is not registered.'); return; }
+        const mail = await window.loadUnitaxMail();
+        if (!mail || !mail.auth || typeof mail.auth.accountExists !== 'function') {
+            setBtnBusy(btn, false);
+            showError('Secure account service is not loaded. Please refresh the page.');
+            return;
+        }
+        const foundCheck = await mail.auth.accountExists(email);
+        if (!foundCheck || !foundCheck.exists) { setBtnBusy(btn, false); showError('This email is not registered.'); return; }
+        clearPendingAuth();
         pendingForgotEmail = email;
         try {
+            showOtpView(email, 'forgot');
             await sendOtp(email, 'forgot');
-            document.getElementById('otpEmailHint').innerText = email;
-            switchView('otp');
-        } catch (e) { setBtnBusy(btn, false); showError(e.message); }
+            setBtnBusy(btn, false);
+        } catch (e) { clearPendingAuth(); switchView('forgot'); setBtnBusy(btn, false); showError(e.message); }
     }
     window.sendForgotPasswordCode = sendForgotPasswordCode;
 
@@ -942,20 +1204,32 @@
         const newPass = form.querySelector('input[name="password"]').value;
         const btn = form.querySelector('button[type="submit"]');
         hideAlerts();
-        setBtnBusy(btn, true);
+        setBtnBusy(btn, true, 'Updating password...');
         try {
-            await verifyOtpCode(email, otp);
-            const hash = await hashPassword(newPass);
-            const found = await findUserByEmail(email);
-            const targetRef = (found.source === 'users') ? ('Users/' + found.userId) : (`Users/${found.workspaceId}/workspace/Members/${found.userId}`);
-            await db.ref(targetRef).update({ passwordHash: hash, updated_at: Date.now() });
+            const otpResult = await verifyOtpCode(email, otp, 'forgot');
+            const mail = await window.loadUnitaxMail();
+            if (!mail || !mail.auth || typeof mail.auth.passwordReset !== 'function') {
+                throw new Error('Secure password service is not loaded. Please refresh the page.');
+            }
+            const reset = await mail.auth.passwordReset({
+                proofId: otpResult && otpResult.proofId,
+                email,
+                passwordHash: await hashPassword(newPass)
+            });
+            if (!reset || reset.status !== 'success') {
+                throw new Error((reset && reset.message) || 'Password could not be updated.');
+            }
             // Security confirmation email (queued; never blocks the reset).
             try {
-                if (window.UnitaxMail && typeof UnitaxMail.passwordChanged === 'function') {
-                    await UnitaxMail.passwordChanged({
+                const notifyMail = window.UnitaxMail || await window.loadUnitaxMail().catch(function () { return null; });
+                console.log('[UniTax Mail Hook] password_changed', {
+                    email, willSend: !!(notifyMail && typeof notifyMail.passwordChanged === 'function')
+                });
+                if (notifyMail && typeof notifyMail.passwordChanged === 'function') {
+                    await notifyMail.passwordChanged({
                         email,
-                        name: found.user?.name || 'User',
-                        workspaceName: found.user?.workspaceName || ''
+                        name: 'User',
+                        workspaceName: ''
                     });
                 }
             } catch (mailErr) { console.warn('Password-change email queue skipped:', mailErr); }
@@ -967,49 +1241,85 @@
     async function resetPassword(event) { return verifyForgotPassword(event); }
     window.resetPassword = resetPassword;
 
-    async function verifyMaster2fa(event) {
-        event.preventDefault();
-        const pin = document.getElementById('master2faPinInput').value.trim();
-        const alertBox = document.getElementById('master2faAlert');
-        const btn = document.getElementById('master2faVerifyBtn');
-        alertBox.classList.add('d-none');
-        setBtnBusy(btn, true);
-        try {
-            // Server-side verification — never trust pin typed into the DOM
-            await verifyOtpCode(pendingMasterSession.email, pin);
-            establishMasterSession(pendingMasterSession);
-        } catch (err) {
-            alertBox.innerText = err.message || 'Invalid 2FA code.';
-            alertBox.classList.remove('d-none');
-            setBtnBusy(btn, false);
-            // Failed master 2FA is a security event worth notifying.
-            try {
-                if (window.UnitaxMail && typeof UnitaxMail.suspiciousLogin === 'function' && pendingMasterSession?.email) {
-                    await UnitaxMail.suspiciousLogin({
-                        email: pendingMasterSession.email,
-                        name: pendingMasterSession.name || 'Master Administrator',
-                        workspaceName: 'Master Console',
-                        blocked: 'Blocked - invalid second factor'
-                    });
-                }
-            } catch (mailErr) { console.warn('Security alert queue skipped:', mailErr); }
-        }
-    }
-    window.verifyMaster2fa = verifyMaster2fa;
-
     // =====================================================================
     // 10. Wire up OTP buttons
     // =====================================================================
     document.getElementById('otpResendBtn')?.addEventListener('click', async function() {
         const emailHint = document.getElementById('otpEmailHint');
         const email = normalizeEmail(emailHint.innerText);
-        this.disabled = true; this.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Sending…';
-        try { await sendOtp(email, 'resend'); } catch (e) {}
-        this.disabled = false; this.innerHTML = 'Resend Code';
+        setBtnBusy(this, true, 'Sending...');
+        hideAlerts();
+        try {
+            await sendOtp(email, 'resend');
+            showInfo('A new code was sent to your email.');
+        } catch (e) {
+            showError(e.message || 'Could not resend code.');
+        } finally {
+            setBtnBusy(this, false);
+        }
     });
 
     // =====================================================================
-    // 11. Startup
+    // 11. Fast sign-in helpers (remember email, saved session, passkey/auth)
+    // =====================================================================
+    const REMEMBER_EMAIL_KEY = 'unitax_remembered_email';
+    const LAST_EMAIL_KEY = 'unitax_last_login_email';
+
+    function getRememberedEmail() {
+        try { return localStorage.getItem(REMEMBER_EMAIL_KEY) || localStorage.getItem(LAST_EMAIL_KEY) || ''; } catch (e) { return ''; }
+    }
+    function rememberEmail(email) {
+        try {
+            const clean = normalizeEmail(email);
+            localStorage.setItem(LAST_EMAIL_KEY, clean);
+            const box = document.getElementById('rememberEmail');
+            if (box && box.checked) localStorage.setItem(REMEMBER_EMAIL_KEY, clean);
+            else localStorage.removeItem(REMEMBER_EMAIL_KEY);
+        } catch (e) {}
+    }
+
+    async function tryResumeSavedSession() {
+        const card = document.getElementById('saved-session-card');
+        const btn = document.getElementById('resumeSessionBtn');
+        if (!card || !btn || !window.SecureSession || !window.ServerSession) return;
+        try {
+            const session = await SecureSession.load();
+            const serverSession = ServerSession.load();
+            if (!session || !session.email || !session.userId || !serverSession ||
+                String(session.userId) !== String(serverSession.userId)) return;
+            const name = session.userName || session.name || 'Saved account';
+            document.getElementById('savedSessionName').textContent = name;
+            document.getElementById('savedSessionEmail').textContent = session.email;
+            card.classList.remove('d-none');
+            btn.onclick = async () => {
+                setBtnBusy(btn, true, 'Opening...');
+                try {
+                    await ensureServerSession(null);
+                    const fresh = await SecureSession.load();
+                    if (!fresh) { showError('Saved session expired. Please sign in again.'); card.classList.add('d-none'); return; }
+                    // Rehydrate local display state from the signed cache; the
+                    // secure Firebase session is now active for all CRUD.
+                    localStorage.setItem('userloginid', fresh.userId || '');
+                    localStorage.setItem('userName', fresh.userName || fresh.name || 'User');
+                    localStorage.setItem('useremail_we', fresh.email || '');
+                    localStorage.setItem('userrole', fresh.role || 'standard_user');
+                    localStorage.setItem('workspaceId', fresh.workspaceId || fresh.userId || '');
+                    localStorage.setItem('workspaceUserId', fresh.workspaceUserId || fresh.workspaceId || fresh.userId || '');
+                    localStorage.setItem('masterControl', fresh.masterControl || 'operations');
+                    localStorage.setItem('multiUserLicensed', String(!!fresh.multiUserLicensed));
+                    localStorage.setItem('workspacePlan', fresh.workspacePlan || 'single_user');
+                    window.location.href = 'app.html#/dashboard';
+                } catch (e) {
+                    showError('Could not resume session. Please sign in.');
+                } finally {
+                    setBtnBusy(btn, false);
+                }
+            };
+        } catch (e) { /* ignore */ }
+    }
+
+    // =====================================================================
+    // 12. Startup
     // =====================================================================
     (function() {
         const params = new URLSearchParams(window.location.search);
@@ -1017,7 +1327,14 @@
             showError(params.get('reason') ? decodeURIComponent(params.get('reason')) : 'Session timed out due to inactivity.');
         }
         hideAlerts();
-        if (window.flushUnitaxMailOutbox) window.flushUnitaxMailOutbox().catch(() => {});
+        const remembered = getRememberedEmail();
+        if (remembered) {
+            const emailInput = document.getElementById('loginEmail');
+            const rememberBox = document.getElementById('rememberEmail');
+            if (emailInput) emailInput.value = remembered;
+            if (rememberBox) rememberBox.checked = !!localStorage.getItem(REMEMBER_EMAIL_KEY);
+        }
+        tryResumeSavedSession();
     })();
 </script>
 </body>

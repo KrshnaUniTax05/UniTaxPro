@@ -45,7 +45,7 @@ Live application: <https://krshnaunitax05.github.io/UniTaxPro/>
 | Reporting | Live Firebase listeners, cached accounting engine, criterion-first data viewer, filters, pagination, export |
 | Drill-down | Double-click master-backed fields to inspect the source record in read-only form view |
 | Print/PDF | Statutory invoices, vouchers, GL statements, and approval audit certificates |
-| Identity | Salted SHA-256 password hashing, server-side OTP, signed 7-day sessions, master 2FA |
+| Identity | Salted SHA-256 password hashing, server-side OTP, signed 7-day sessions, role-based OTP redirects |
 | Authorization | Seven enterprise roles, action-scoped permissions, license-gated admin panel, audit logs |
 | Licensing | Free `standard_user` accounts, paid multi-user license, 1/3/6/12 month or custom-day periods |
 | Lifecycle automation | License purchase, renewal, reminders, expiry, and automatic revoke |
@@ -241,7 +241,7 @@ The engine normalizes many form-name aliases to the correct document type and da
 - signup with workspace creation
 - login with password verification
 - forgot-password flow
-- OTP verification for login, signup, resend, forgot-password, and master 2FA
+- One shared OTP verification window for users, workspace members, master admins, signup, resend and password reset; users/members open the app, master admins open `admin.html`
 - password change
 - profile and security actions
 
@@ -284,6 +284,10 @@ This protects against casual storage tampering. It is not a replacement for serv
 ### Role-based access control
 
 `assets/js/auth.js` and `assets/js/authz.js` define the permission matrix.
+
+A workspace owner on an active trial (or paid license) is resolved as `administrator` from `Workspaces/{id}/Settings`, even when the user record remains `standard_user` by design. This prevents a false "browser role does not match server role" notice and keeps the User Admin Control Panel available for the trial period. AuthZ accepts both `Users/{id}` and legacy `Utilities/Users/{id}` records.
+
+While a trial is active, the ERP header shows a quiet purchase reminder with the days remaining. The reminder reads `Workspaces/{id}/Settings/trial` only; it does not copy trial dates or consent into the user record or browser storage.
 
 Roles include:
 
@@ -384,11 +388,35 @@ Auto-revoke happens once. A new grant or renewal is required to restore paid acc
 | expired | `license_expired` |
 | missed milestone fallback | `license_expiring` |
 
+### Trial expiry reminders
+
+The master admin can enable, pause, or preview these from **Email Center -> Automatic Trial Reminders**. The server reads dates only from `Workspaces/{id}/Settings/trial`.
+
+| Days remaining | Template | Dedupe scope |
+|---|---|---|
+| 7 | `trial_expiring_7day` | workspace + milestone + IST date |
+| 3 | `trial_expiring_3day` | workspace + milestone + IST date |
+| 0 (today) | `trial_expiring_today` | workspace + milestone + IST date |
+
+A repeated trigger or a manual **Run check now** cannot send the same reminder twice. The marker is stored in `System/EmailDedupe`.
+
+### Granular auto-send rules
+
+**Email Center -> Granular Auto-Send Rules** stores rules in `System/EmailAutomationRules`. Each rule can target active/expired trials, exact or range days left, 7/3/today milestones, license state, workspace plan, status, role, workspace ID, email/name text, or domain, and may include members. Rules run once per day in Apps Script at 08:00 IST. Every queued recipient gets an `idempotencyKey` of `rule|{ruleId}|{email}|{date}`, so one email type is delivered only once per person per day. **Queue once now** uses the same per-person, per-day key (`rule-manual|...|{email}`), so repeated clicks cannot duplicate delivery. Only promotional and `custom_message` compositions can be automated.
+
 ---
 
 ## Platform master control
 
-`admin.html` is the platform super-admin console.
+`admin.html` is the platform super-admin console. It uses the same blue, white and Plus Jakarta Sans design system as the public landing page, with unified cards, forms, tables, filters, badges, modals and notification bars across every module.
+
+All master-administrator and global data goes through one `DB_PATHS` map and resolves under `Utilities/...` via `assets/js/paths.js` (master settings, admins, updates, broadcasts, promotions, knowledge base and audit logs). Workspace-owner data stays under `Workspaces/{workspaceId}/...` (Settings, Members, Notifications), so the app, auth and trial logic continue to read the same records. Mail automation and queue records remain in `System/...`.
+
+### Public Help Center (server-driven)
+
+`help/index.html` is a public Help Center shell. Article data is loaded at runtime from Firebase RTDB at `HelpCenter/Articles` (mapped by `assets/js/paths.js` to `Utilities/HelpCenter/Articles`), so master admins can publish or edit guides from `admin.html` and both the public site and the in-app reader show the current server content. `index.html` links to the Help Center from its FAQ section and footer.
+
+The 20 current guides are authored in `help/generate-help-center.js`. Run `node help/generate-help-center.js --push` to write them to both `Utilities/HelpCenter/Articles` and `Utilities/PlatformMaster/KnowledgeBase`; existing server articles are preserved and merged. Because content is rendered from the server on load, Google indexing is weaker than static article pages; this is the trade-off chosen for server-driven help data.
 
 Features:
 
@@ -432,6 +460,10 @@ The Email Center only composes and queues:
 
 It never exposes OTP, login, account, security, license, or system-alert templates for manual sending. Those are automatic.
 
+For a promotional campaign you can either use a stored template or paste a complete **Email HTML Code** body directly under Campaign Title. When code is pasted, Preview renders that code with tokens filled and the queued job carries the same HTML. Token values go into the compact JSON box shown in place of the Dynamic Template Values form.
+
+Queued jobs are delivered by the Apps Script trigger `processEmailQueue` (every 1 minute). Automatic trial reminders run daily at 07:00 IST (`checkTrialExpiry`), and saved condition-based campaigns run daily at 08:00 IST (`processAutomationRules`). After a new deployment, run `installUnitaxTriggers()` from the Apps Script editor or the queue will never drain. The **Mail Queue** table shows the actual recipient emails per job, and **Process Now** sends one queued job immediately for verification. Full troubleshooting: [email-templates/README.md](email-templates/README.md#why-a-queued-campaign-does-not-send-and-how-to-fix-it).
+
 ---
 
 ## Automated email system
@@ -452,30 +484,96 @@ Entirely free:
 Canonical gateway source: `email-templates/mail-gateway-api.gs`
 
 ```text
-Endpoint: https://script.google.com/macros/s/AKfycbx7NIHQPjtDxOxCh8hj2CrxV1EtuTM6DxJ-jowWDjWpcKd3-4GM6RFuJIObjDI12H92/exec
+Endpoint: https://script.google.com/macros/s/<DEPLOYMENT_ID>/exec
 Health:   <endpoint>?action=health
-Version:  mail-gateway-api.gs|2026-11-26-full-lifecycle-v6
+Version:  mail-gateway-api.gs|2026-11-28-id-token-auth-v22
 ```
 
-Only these actions are called directly by the browser:
+Actions called directly by the browser:
 
 - `otp_send`
 - `otp_verify`
 - `preview`
+- `send_urgent` — high-priority system/security/license mail
 
-`MAIL_GATEWAY_TOKEN` is never placed in browser code. All other sends are written to Firebase and processed server-side.
+Protected actions require a verified Firebase ID token plus an active server session. There is no shared gateway token in browser code or web URLs.
 
-### Queue flow
+### 30-day trial
+
+`index.html` has one quiet link to `trial.html`. Trial eligibility, consent, activation and expiry are handled entirely by Firebase RTDB in `Workspaces/{workspaceId}/Settings/trial`. Apps Script is not involved in trial decisions.
+
+1. Signup or admin creation writes a `not_started` trial object under the workspace with the owner email.
+2. `trial.html` checks eligibility through `UniTaxTrial.checkTrialEligibility()` and shows consent only on the final activation step.
+3. `UniTaxTrial.requestTrial()` writes dates and consent inside the trial object, then grants premium access in `Workspaces/{workspaceId}/Settings`.
+4. On sign-in and app boot, `UniTaxTrial.licenseStatus()` reads the same trial object and downgrades expired trials to standard access.
+5. Purchased licenses block trial; a trial can be activated only once.
+
+Manual check:
 
 ```text
-Application event
-  -> UnitaxMail helper
-  -> Firebase System/EmailQueue
-  -> Apps Script processEmailQueue() every 1 minute
-  -> render Google Sheet template
-  -> MailApp or GmailApp
-  -> System/EmailLogs and System/EmailStats
+Firebase: Workspaces/{workspaceId}/Settings/trial
+Apps Script health: <endpoint>?action=health
 ```
+
+### Two delivery paths
+
+```text
+PRIORITY (system / security / account / license / alert)
+  Application event
+    -> UnitaxMail helper
+    -> action=send_urgent
+    -> render Google Sheet template
+    -> MailApp immediately
+    -> System/EmailLogs and System/EmailStats
+    -> NEVER enters System/EmailQueue
+
+BULK (promotional campaigns / custom_message only)
+  Admin Email Center
+    -> UnitaxMail.campaign()
+    -> Firebase System/EmailQueue
+    -> Apps Script processEmailQueue() every 1 minute
+    -> render one job at a time, mark status
+    -> MailApp or GmailApp
+    -> System/EmailLogs, System/EmailCampaigns, System/EmailStats
+```
+
+Priority mail is allowlisted, recipient-verified against the user directory, cooldown-limited and quota-guarded. Promotional/custom templates cannot use the priority path, and system templates cannot be queued as campaigns.
+
+Every request is traced in the browser DevTools Console with a `[UniTax Mail]` prefix. It shows the action, template, event, exact recipient emails, and the gateway response or error. OTP codes and tokens are never logged. Apps Script mirrors the trace in its Executions log.
+
+### Admin Email Center tables
+
+The compose form sits above three tables in a 50/50 layout: **Campaign History**, **Mail Queue**, and **Email Delivery Log**. Each table has its own search box and 50 rows per page with pagination.
+
+Failed mail is never silently changed back to queued or retried on page load. A failed row keeps status `failed` and gets a **Retry** button. Retrying that one row is the only way to resend it. A successful retry changes the row status to `log`, and the delivery also appears in the Email Delivery Log with a `log` badge. Automatic system/security/license mail writes `System/EmailLogs` immediately after `send_urgent`.
+
+Completed rows are cleared from **Mail Queue** and **Campaign History** as soon as the gateway marks them `sent` or `skipped`. They are not silently deleted from Firebase; they remain available in **Email Delivery Log** as the permanent status log. Failed, partial, queued, scheduled and processing rows remain visible.
+
+### Responsive email templates
+
+Regenerate all 34 templates with:
+
+```bash
+node email-templates/generate-templates.js
+```
+
+This writes four files together so the sheet import and backups stay identical:
+
+```text
+UniTax_Email_Templates.csv
+UniTax_Email_Templates.no-logo.csv   <- canonical import into Sheet1
+templates.json
+templates.no-logo.json
+```
+
+Design rules in the generated HTML:
+
+- Compact base padding (24px outer, 22/24px body) with `@media` breakpoints at 600px and 380px that reduce it again for tablets and phones.
+- Full-width stacked badges and action buttons on small screens.
+- One clearly labelled action button per scenario, all using the placeholder `{{actionUrl}}` token. The label already names the action; swap in final per-event URLs later.
+- IP, approximate location and device badges are removed as a whole block when no trusted context exists, so recipients never see `Not available`. The text part uses `{{contextLine}}` for the same behaviour.
+
+After regenerating, re-import the CSV into the template sheet and redeploy the Apps Script so the gateway includes the context-strip logic and the `actionUrl` default.
 
 ### Firebase email paths
 
@@ -485,7 +583,8 @@ Application event
 | `System/EmailCampaigns` | Campaign records and status |
 | `System/EmailLogs` | Per-recipient send and failure audit |
 | `System/EmailStats` | Daily send count for quota guard |
-| `System/EmailDedupe` | Idempotency keys |
+| `System/EmailDedupe` | Idempotency keys and daily license-notice dedupe |
+| `System/UrgentMailCooldown` | Short cooldown for repeated priority sends |
 | `System/OtpRequests` | Active OTP state |
 | `System/OtpCooldown` | Resend throttling |
 | `System/OtpLogs` | OTP send and verify audit |
@@ -528,6 +627,7 @@ Template groups:
 | Account lifecycle | `account_created`, `account_deleted`, `account_suspended`, `account_reactivated` |
 | Security | `password_changed`, `security_update`, `security_alert`, `suspicious_login_attempt`, `account_security` |
 | License | `workspace_licensed`, `license_renewed`, `workspace_license_revoked`, `license_expiring`, `license_expiring_7day`, `license_expiring_3day`, `license_expiring_today`, `license_expired` |
+| Trial lifecycle | `trial_granted`, `trial_expiring_7day`, `trial_expiring_3day`, `trial_expiring_today`, `trial_revoked` |
 | Promotional | `promotion_release`, `system_maintenance`, `broadcast_announcement` |
 | Personal and system | `custom_message`, `system_alert` |
 
@@ -553,6 +653,8 @@ Automatic:
 - license purchased, renewed, revoked
 - license 7-day, 3-day, today, expired
 - system alert
+
+All automatic events above are sent immediately through `send_urgent`. They never enter the bulk queue.
 
 Admin-composable:
 
@@ -616,8 +718,10 @@ It supports:
 
 ```text
 .
-├── index.html                       Main ERP shell and hash router host
-├── login.html                       Authentication, OTP, password reset, master 2FA
+├── index.html                       Public marketing landing page / site homepage (blue default + themes)
+├── app.html                         Main ERP shell and hash router host
+├── landing.html                     Redirect alias to index.html for old links
+├── login.html                       Authentication, shared OTP window, password reset, role-based redirects
 ├── admin.html                       Platform master control, licensing, Email Center
 ├── privacy.html                     Privacy policy
 ├── terms.html                       Terms of service
@@ -667,10 +771,9 @@ It supports:
 │
 └── email-templates/
     ├── webapp-mail-client.js        Browser-side window.UnitaxMail API
-    ├── mail-gateway-api.gs          Canonical Apps Script gateway
-    ├── mail-gateway.gs              Deprecated reference; do not deploy
+    ├── mail-gateway-api.gs          Canonical (and only) Apps Script gateway
     ├── generate-templates.js        Template source generator
-    ├── UniTax_Email_Templates.no-logo.csv  Current 28-template import file
+    ├── UniTax_Email_Templates.no-logo.csv  Current 34-template import file
     ├── templates.json               Template metadata backup
     └── README.md                    Email deployment and operations guide
 ```
@@ -683,24 +786,29 @@ It supports:
 
 The app is static. Upload the repository to GitHub and enable Pages from the main branch.
 
+The public landing page is now `index.html`, so the site root opens it automatically:
+
+```text
+https://krshnaunitax05.github.io/UniTaxPro/
+```
+
+The old `landing.html` URL remains as a redirect for existing links. The ERP shell moved to `app.html`; sign-in and all admin release/help links point there. The landing page is single-file, responsive, blue by default, and also offers mono, emerald, violet and amber themes remembered in `localStorage`.
+
 Deep links work on refresh because routing uses URL hashes, for example:
 
 ```text
-https://krshnaunitax05.github.io/UniTaxPro/index.html#/reports/gl-statement
+https://krshnaunitax05.github.io/UniTaxPro/app.html#/reports/gl-statement
 ```
 
-A ready deployment archive is available locally as:
+An older deployment archive exists locally as `UniTaxPro-deploy-final.zip`. It predates the landing/app split and is stale. Upload the current files directly instead:
 
 ```text
-UniTaxPro-deploy-final.zip
-```
-
-It contains:
-
-```text
+index.html
+app.html
+landing.html
+trial.html
 login.html
 admin.html
-index.html
 email-templates/webapp-mail-client.js
 ```
 
@@ -712,13 +820,46 @@ https://krshnaunitax05.github.io/UniTaxPro/email-templates/webapp-mail-client.js
 
 ### 2. Firebase
 
-Create a Firebase Realtime Database and set the URL in the client configuration. The current project uses:
+Create a Firebase Realtime Database and set its URL in `assets/js/firebase-config.js` and the Apps Script `FIREBASE_DB_URL` property. The live URL is intentionally not duplicated in documentation; use the value from your own Firebase console:
 
 ```text
-https://unitax-8d2e2-default-rtdb.asia-southeast1.firebasedatabase.app
+<FIREBASE_DB_URL>
 ```
 
-For development only, `database.rules.json` currently contains open read/write rules. See [Security notes](#security-notes) before production use.
+For development only, `database.rules.json` currently contains open read/write rules. It also declares the index used by the promotional queue processor:
+
+```json
+{
+  "rules": {
+    ".read": true,
+    ".write": true,
+    "System": {
+      "EmailQueue": {
+        ".indexOn": ["status"]
+      },
+      "EmailLogs": {
+        ".indexOn": ["event", "timestamp"]
+      },
+      "LicensePurchases": {
+        ".indexOn": ["email", "ownerId", "workspaceId"]
+      }
+    },
+    "Workspaces": {
+      "$workspaceId": {
+        "Settings": {
+          "trial": {
+            ".indexOn": ["status", "expiresAt", "firstTime"]
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+**Deployment order matters.** Deploy the current mail-only gateway first and confirm `?action=health` reports `2026-11-28-id-token-auth-v22`. Only then publish the rules above. If you publish the index while the old gateway is still live, its 1-minute trigger can finally read and send the stale system/security jobs already sitting in `System/EmailQueue`. Clear the old `System/EmailQueue` records in Firebase Console before publishing if you do not want those test jobs delivered. The current gateway marks any stale system/security job as `skipped` instead of sending it.
+
+Without `.indexOn`, Apps Script gets `Firebase 400: Index not defined` and **promotional queue jobs do not leave the queue**. The gateway also has a full-scan fallback, so a missing index cannot silently block bulk mail. System/security/license mail bypasses this queue entirely. Browser client v29 materializes group recipients into the queue job before writing it, so `Count matching recipients` and actual delivery use the same email list. Trial data is indexed under `Workspaces/{workspaceId}/Settings/trial`, not under `System`. See [Security notes](#security-notes) before production use.
 
 ### 3. Google Sheet templates
 
@@ -751,10 +892,12 @@ Triggers installed:
 
 | Trigger | Frequency | Purpose |
 |---|---|---|
-| `processEmailQueue()` | every 1 minute | drains `System/EmailQueue` |
-| `checkLicenseExpiry()` | daily 06:00 IST | reminders and automatic revoke |
+| `processEmailQueue()` | every 1 minute | drains promotional/custom bulk jobs in `System/EmailQueue`, one by one, and marks status |
+| `checkLicenseExpiry()` | daily 06:00 | license reminders and automatic revoke |
+| `checkTrialExpiry()` | daily 07:00 | 7/3/today premium trial reminders, deduped per workspace and milestone |
+| `processAutomationRules()` | daily 08:00 | evaluates saved conditional rules and queues one email per recipient per day |
 
-Do not paste `mail-gateway.gs` into the same project. It is deprecated and causes duplicate-function errors.
+Paste only `email-templates/mail-gateway-api.gs` into the Apps Script project. The deprecated legacy gateway has been removed from this repository.
 
 ### 5. Sender avatar
 
@@ -774,8 +917,11 @@ To change the DP shown by Gmail:
 
 | Property | Purpose |
 |---|---|
-| `MAIL_GATEWAY_TOKEN` | Protects admin-only Web App actions; never put in browser code |
-| `FIREBASE_SECRET` | Optional if Firebase rules are later locked down |
+| `OTP_SECRET` | Server-only HMAC secret for OTP state; generated by `runA1Setup()` |
+| `FIREBASE_SECRET` | Required so gateway writes pass locked RTDB rules |
+| `FIREBASE_SERVICE_ACCOUNT_EMAIL` | Required to mint signed Firebase sessions |
+| `FIREBASE_SERVICE_ACCOUNT_PRIVATE_KEY` | Required to sign Firebase sessions |
+| `FIREBASE_API_KEY` | Required for Apps Script to verify Firebase ID tokens; must not be referrer-restricted |
 | `FIREBASE_DB_URL` | Firebase RTDB endpoint |
 | `UNSUB_ONE_CLICK` | Enables `List-Unsubscribe-Post` |
 | `EMAIL_TEMPLATE_SHEET_ID` | Optional Sheet ID override |
@@ -784,7 +930,7 @@ To change the DP shown by Gmail:
 
 | Setting | Value |
 |---|---|
-| Firebase DB | `https://unitax-8d2e2-default-rtdb.asia-southeast1.firebasedatabase.app` |
+| Firebase DB | `<FIREBASE_DB_URL>` (configured outside documentation) |
 | Template Sheet ID | `1W_gdvBtS8oeQBvMvboMrq10Xa932O5K6I96o8o5n50E` |
 | Template tab | `Sheet1` |
 | App key | `unitax-web-v5` |
@@ -795,13 +941,7 @@ To change the DP shown by Gmail:
 | Max OTP attempts | 3 |
 | Daily mail cap | 90 |
 
-The mail endpoint can be overridden before the client script loads:
-
-```html
-<script>
-  window.UNITAX_MAIL_ENDPOINT = 'https://script.google.com/.../exec';
-</script>
-```
+The deployment URL is supplied only by `assets/js/mail-config.js`, which must load before `webapp-mail-client.js`. It is routing metadata, not authorization. Protected actions require a verified Firebase ID token and an active server session; a copied URL cannot call mail, queue or automation actions. Do not publish the deployment URL in docs.
 
 ---
 
@@ -812,18 +952,18 @@ The mail endpoint can be overridden before the client script loads:
 Open:
 
 ```text
-https://script.google.com/macros/s/AKfycbx7NIHQPjtDxOxCh8hj2CrxV1EtuTM6DxJ-jowWDjWpcKd3-4GM6RFuJIObjDI12H92/exec?action=health
+https://script.google.com/macros/s/<DEPLOYMENT_ID>/exec?action=health
 ```
 
 Expected version:
 
 ```text
-mail-gateway-api.gs|2026-11-26-full-lifecycle-v6
+mail-gateway-api.gs|2026-11-28-id-token-auth-v22
 ```
 
 ### OTP
 
-Test login, signup, forgot-password, resend, and master 2FA.
+Test login, signup, forgot-password, resend, and master-admin verification in the shared OTP window.
 
 Check:
 
@@ -836,8 +976,8 @@ System/OtpLogs
 Suspend or reactivate a user, then check:
 
 ```text
-System/EmailQueue -> new record, status "sent" within 1 minute
-System/EmailLogs  -> sent record for account_suspended / account_reactivated
+System/EmailLogs -> immediate sent record for account_suspended / account_reactivated
+System/EmailQueue -> NO new record (priority mail is never queued)
 ```
 
 ### License lifecycle
@@ -870,6 +1010,7 @@ Send a campaign from the Email Center.
 
 Expected:
 
+- `System/EmailQueue` job created with status `queued`, then `sent`
 - sender name `UniTax Pro Notifications`
 - `List-Unsubscribe` header
 - in-body Unsubscribe button
@@ -895,7 +1036,7 @@ Expected:
 | Firebase rules are fully open | High | Restrict reads/writes by authenticated UID and workspace |
 | Password hashing is client-side | High | Move to Firebase Auth or server-side verification |
 | Static master credentials in `login.html` | High | Move to a secure backend |
-| Fallback gateway token in Apps Script | Medium | Keep token only in Script Properties and rotate it |
+| Shared gateway token in Apps Script | Medium | Removed; protected actions require a Firebase ID token and active session |
 | Browser can write directly to the email queue | Medium | Add server-side proxy validation or App Check |
 
 For a detailed review, see `PROJECT_ANALYSIS.md`.
@@ -914,24 +1055,29 @@ For a detailed review, see `PROJECT_ANALYSIS.md`.
 
 ## Current status and next steps
 
-Local code contains all requested behavior. The last live verification found stale deployments:
+Local code contains all requested behavior. The last live verification still found an older gateway deployment, so upload the current browser files and redeploy the gateway:
 
 | Component | Last observed live status | Required action |
 |---|---|---|
-| GitHub Pages | old build | upload `UniTaxPro-deploy-final.zip` |
-| `webapp-mail-client.js` | 404 | upload into `email-templates/` |
-| Apps Script | `brand-logo-v3` | replace code and deploy `full-lifecycle-v6` |
-| System email | not working live | fixed locally, needs deployment |
-| License auto-revoke | present in v6 | install trigger and redeploy |
+| `webapp-mail-client.js` | stale v19/v20 | upload client v29 (cache `?v=20261128v37`) and hard-refresh |
+| `admin.html`, `login.html`, `app.html` | stale | upload current files with client cache `?v=20261128v37` |
+| `index.html`, `trial.html`, `landing.html` | not live | root now opens the landing page; `landing.html` redirects to it |
+| Apps Script | `queue-fix-v14` | deploy mail-only `2026-11-28-id-token-auth-v22` |
+| Group campaigns | skipped with `No recipients matched` | fixed locally: browser now writes explicit recipients into the queue job |
+| Trial/license access | trigger-dependent | handled by Firebase RTDB on sign-in and app boot |
+| Sidebar categories | empty headings for standard users | headings hidden when every module in that group is restricted |
 
 Remaining steps:
 
-1. Publish the latest browser files.
-2. Re-import the 28-template CSV into `Sheet1`.
-3. Replace Apps Script code and deploy v6.
-4. Run `installUnitaxTriggers()`.
-5. Verify OTP, lifecycle email, license purchase/renewal/reminders/expiry revoke, and promotional mail.
-6. Harden Firebase rules and authentication before public production use.
+1. Publish `index.html`, `app.html`, `landing.html`, `trial.html`, `login.html`, `admin.html`, `webapp-mail-client.js` (v29, cache `v37`), `assets/js/trial-service.js` (v33), `assets/js/auth.js`, `assets/js/authz.js` and `assets/js/app.js` (v36), `assets/js/router.js` and `modules/utilities/useradmincontrolpanel.html` (v36).
+2. Re-import the 34-template CSV into `Sheet1` if you maintain the sheet (trial dates and consent stay in Firebase; all lifecycle mail templates also have built-in gateway fallbacks).
+3. Replace Apps Script code and deploy `2026-11-28-id-token-auth-v22` as a New version.
+4. Run `showGatewayVersion()`, then `installUnitaxTriggers()` in the Apps Script editor.
+5. Confirm health reports `2026-11-28-id-token-auth-v22`; `supports` must include `check_trial_expiry` and `process_automation_rules`, but not trial-granting actions.
+6. In Email Center, enable the 7/3/today trial reminders, save a granular rule, then click **Run check now** and **Run server cycle now**. Re-running must report duplicates/skips, not resend.
+7. Retry the old skipped campaigns or queue a new group campaign, then click **Process Now**.
+8. Submit `trial.html`, confirm `Workspaces/{id}/Settings/trial`, then verify OTP, lifecycle email, trial activation/reminder/end email, license purchase/renewal/reminders and promotional mail.
+9. Harden Firebase rules and authentication before public production use.
 
 ---
 

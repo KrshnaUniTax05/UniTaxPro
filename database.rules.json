@@ -1,6 +1,176 @@
 {
   "rules": {
-    ".read": true,
-    ".write": true
+    ".read": false,
+    ".write": false,
+    "Users": {
+      "$userId": {
+        ".read": "auth != null && auth.token.sessionId != null && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('active').val() === true && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('expiresAt').val() > now && auth.token.master === true || auth.uid === $userId || (auth != null && auth.token.sessionId != null && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('active').val() === true && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('expiresAt').val() > now && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('workspaceUserId').val() === $userId)",
+        ".write": "auth != null && auth.token.sessionId != null && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('active').val() === true && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('expiresAt').val() > now && auth.token.master === true || auth.uid === $userId"
+      }
+    },
+    "Workspaces": {
+      "$workspaceId": {
+        ".read": "auth != null && auth.token.sessionId != null && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('active').val() === true && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('expiresAt').val() > now && auth.token.master === true || (auth != null && auth.token.sessionId != null && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('active').val() === true && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('expiresAt').val() > now && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('workspaceUserId').val() === $workspaceId)",
+        ".write": "auth != null && auth.token.sessionId != null && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('active').val() === true && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('expiresAt').val() > now && auth.token.master === true || (auth != null && auth.token.sessionId != null && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('active').val() === true && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('expiresAt').val() > now && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('workspaceUserId').val() === $workspaceId)",
+        "Settings": {
+          "trial": {
+            ".indexOn": ["status", "expiresAt", "firstTime"]
+          }
+        }
+      }
+    },
+    "Transactions": {
+      ".read": "auth != null && auth.token.sessionId != null && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('active').val() === true && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('expiresAt').val() > now",
+      ".write": "auth != null && auth.token.sessionId != null && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('active').val() === true && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('expiresAt').val() > now"
+    },
+    "Masters": {
+      ".read": "auth != null && auth.token.sessionId != null && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('active').val() === true && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('expiresAt').val() > now",
+      ".write": "auth != null && auth.token.sessionId != null && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('active').val() === true && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('expiresAt').val() > now"
+    },
+    "Utilities": {
+      ".read": "auth != null && auth.token.sessionId != null && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('active').val() === true && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('expiresAt').val() > now",
+      ".write": "auth != null && auth.token.sessionId != null && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('active').val() === true && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('expiresAt').val() > now",
+      "Users": {
+        ".read": "auth != null && auth.token.sessionId != null && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('active').val() === true && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('expiresAt').val() > now"
+      },
+      "Requests": {
+        ".read": "auth != null && auth.token.sessionId != null && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('active').val() === true && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('expiresAt').val() > now"
+      },
+      "Notifications": {
+        ".read": "auth != null && auth.token.sessionId != null && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('active').val() === true && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('expiresAt').val() > now"
+      },
+      "Broadcasts": {
+        ".read": "auth != null && auth.token.sessionId != null && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('active').val() === true && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('expiresAt').val() > now"
+      },
+      "Updates": {
+        ".read": "auth != null && auth.token.sessionId != null && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('active').val() === true && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('expiresAt').val() > now"
+      },
+      "Tasks": {
+        ".read": "auth != null && auth.token.sessionId != null && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('active').val() === true && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('expiresAt').val() > now"
+      },
+      "Sessions": {
+        ".read": "auth != null && auth.token.sessionId != null && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('active').val() === true && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('expiresAt').val() > now && auth.token.master === true"
+      },
+      "MasterAuditLogs": {
+        ".read": "auth != null && auth.token.sessionId != null && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('active').val() === true && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('expiresAt').val() > now && auth.token.master === true",
+        ".write": "auth != null && auth.token.sessionId != null && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('active').val() === true && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('expiresAt').val() > now && auth.token.master === true",
+        "$logId": {
+          ".validate": "auth != null && auth.token.sessionId != null && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('active').val() === true && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('expiresAt').val() > now && auth.token.master === true"
+        }
+      },
+      "HelpCenter": {
+        ".read": true,
+        "Articles": {
+          "$articleId": {
+            ".validate": "auth != null && auth.token.sessionId != null && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('active').val() === true && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('expiresAt').val() > now && auth.token.master === true"
+          }
+        }
+      },
+      "PlatformMaster": {
+        ".read": "auth != null && auth.token.sessionId != null && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('active').val() === true && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('expiresAt').val() > now",
+        "Admins": {
+          ".write": "auth != null && auth.token.sessionId != null && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('active').val() === true && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('expiresAt').val() > now && auth.token.master === true",
+          "$adminId": {
+            ".validate": "auth != null && auth.token.sessionId != null && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('active').val() === true && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('expiresAt').val() > now && auth.token.master === true"
+          }
+        },
+        "KnowledgeBase": {
+          ".read": true,
+          "$articleId": {
+            ".validate": "auth != null && auth.token.sessionId != null && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('active').val() === true && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('expiresAt').val() > now && auth.token.master === true"
+          }
+        }
+      }
+    },
+    "PlatformMaster": {
+      ".read": false,
+      ".write": "auth != null && auth.token.sessionId != null && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('active').val() === true && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('expiresAt').val() > now && auth.token.master === true",
+      "Updates": {
+        ".read": "auth != null && auth.token.sessionId != null && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('active').val() === true && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('expiresAt').val() > now"
+      },
+      "Promotions": {
+        ".read": "auth != null && auth.token.sessionId != null && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('active').val() === true && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('expiresAt').val() > now"
+      },
+      "Broadcasts": {
+        ".read": "auth != null && auth.token.sessionId != null && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('active').val() === true && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('expiresAt').val() > now"
+      },
+      "KnowledgeBase": {
+        ".read": true,
+        "$articleId": {
+          ".validate": "auth != null && auth.token.sessionId != null && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('active').val() === true && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('expiresAt').val() > now && auth.token.master === true"
+        }
+      }
+    },
+    "System": {
+      ".read": false,
+      ".write": false,
+      "ActiveSessions": {
+        ".read": false,
+        ".write": false
+      },
+      "OtpVerifications": {
+        ".read": false,
+        ".write": false
+      },
+      "OtpRequests": {
+        ".read": false,
+        ".write": false
+      },
+      "OtpCooldown": {
+        ".read": false,
+        ".write": false
+      },
+      "OtpLogs": {
+        ".read": false,
+        ".write": false
+      },
+      "EmailDedupe": {
+        ".read": false,
+        ".write": false
+      },
+      "UrgentMailCooldown": {
+        ".read": false,
+        ".write": false
+      },
+      "EmailStats": {
+        ".read": false,
+        ".write": false
+      },
+      "AutomationRuleRuns": {
+        ".read": false,
+        ".write": false
+      },
+      "EmailQueue": {
+        ".read": "auth != null && auth.token.sessionId != null && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('active').val() === true && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('expiresAt').val() > now",
+        ".write": "auth != null && auth.token.sessionId != null && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('active').val() === true && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('expiresAt').val() > now",
+        ".indexOn": ["status"]
+      },
+      "EmailCampaigns": {
+        ".read": "auth != null && auth.token.sessionId != null && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('active').val() === true && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('expiresAt').val() > now",
+        ".write": "auth != null && auth.token.sessionId != null && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('active').val() === true && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('expiresAt').val() > now"
+      },
+      "EmailLogs": {
+        ".read": "auth != null && auth.token.sessionId != null && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('active').val() === true && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('expiresAt').val() > now",
+        ".write": false,
+        ".indexOn": ["event", "timestamp"]
+      },
+      "EmailAutomationConfig": {
+        ".read": "auth != null && auth.token.sessionId != null && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('active').val() === true && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('expiresAt').val() > now",
+        ".write": "auth != null && auth.token.sessionId != null && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('active').val() === true && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('expiresAt').val() > now && auth.token.master === true"
+      },
+      "EmailAutomationRules": {
+        ".read": "auth != null && auth.token.sessionId != null && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('active').val() === true && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('expiresAt').val() > now",
+        ".write": "auth != null && auth.token.sessionId != null && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('active').val() === true && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('expiresAt').val() > now && auth.token.master === true"
+      },
+      "LicensePurchases": {
+        ".read": "auth != null && auth.token.sessionId != null && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('active').val() === true && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('expiresAt').val() > now",
+        ".write": "auth != null && auth.token.sessionId != null && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('active').val() === true && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('expiresAt').val() > now && auth.token.master === true",
+        ".indexOn": ["email", "ownerId", "workspaceId"]
+      },
+      "Counters": {
+        ".read": "auth != null && auth.token.sessionId != null && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('active').val() === true && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('expiresAt').val() > now",
+        ".write": "auth != null && auth.token.sessionId != null && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('active').val() === true && root.child('System/ActiveSessions').child(auth.uid).child(auth.token.sessionId).child('expiresAt').val() > now"
+      }
+    }
   }
 }
