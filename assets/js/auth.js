@@ -123,7 +123,7 @@ const UniTaxAuth = {
     /**
      * Get active user's effective permissions
      */
-    GetEffectivePermissions() {
+    GetEffectivePermissions(requireVerified = false) {
         // SERVER-AUTHORITATIVE OVERRIDE
         // When AuthZ has verified the signed-in user against Firebase RTDB, its
         // envelope wins over anything stored in localStorage (devtools-safe).
@@ -133,6 +133,10 @@ const UniTaxAuth = {
                 if (serverPerms) return serverPerms;
             }
         } catch (e) {}
+
+        // Route guards pass true: without a verified server snapshot, no
+        // non-public module may be opened from browser-writable values.
+        if (requireVerified) return null;
 
         const rawRole = (localStorage.getItem('userrole') || 'user').toLowerCase().replace(/\s+/g, '_');
         const template = this.RoleTemplates[rawRole] || this.RoleTemplates['operator'] || this.RoleTemplates['viewer'];
@@ -200,12 +204,13 @@ const UniTaxAuth = {
             const read = (path) => db.ref(path).once('value').then(s => s.val()).catch(() => null);
 
             const isMember = userId !== wsId;
-            const [memberRec, topRec] = await Promise.all([
+            const [memberRec, topRec, legacyTopRec] = await Promise.all([
                 isMember ? read(`Users/${wsId}/workspace/Members/${userId}`) : Promise.resolve(null),
-                read(`Users/${userId}`)
+                read(`Users/${userId}`),
+                read(`Utilities/Users/${userId}`)
             ]);
 
-            const source = (memberRec && typeof memberRec === 'object') ? memberRec : (topRec || {});
+            const source = (memberRec && typeof memberRec === 'object') ? memberRec : (topRec || legacyTopRec || {});
             const perms = (source.permissions && typeof source.permissions === 'object') ? source.permissions : null;
 
             const setIfDefined = (storageKey, value, stringifyBoolean) => {
@@ -242,23 +247,9 @@ const UniTaxAuth = {
         }
     },
 
-    /**
-     * Check if user can access a module route
-     */
-    CanAccessModule(routePath) {
-        if (!routePath) return true;
-        const clean = routePath.toLowerCase().replace(/^\/+/, '').split('?')[0].trim();
-        const perms = this.GetEffectivePermissions();
-
-        // Admin & Co-User Admin override (strict check: non-admin roles cannot be bypassed by stale masterControl)
-        const role = String(perms.role || '').toLowerCase();
-        const isAdminRole = ['super_administrator', 'administrator', 'co_useradmin', 'co_admin'].includes(role);
-        const isNonAdminRole = ['operator', 'viewer', 'auditor', 'accountant', 'standard_user', 'free_owner'].includes(role);
-        if (isAdminRole || (!isNonAdminRole && localStorage.getItem('masterControl') === 'administration')) {
-            return true;
-        }
-
-        // Whitelisted universal routes (every user can access dashboard, settings, profile, and view entries in edit.html)
+    /** Routes every signed-in user may view, even before the first server sync. */
+    IsUniversalRoute(clean) {
+        if (!clean) return false;
         if (clean === 'dashboard') return true;
         if (clean.startsWith('settings')) return true;
         if (clean.startsWith('utilities/profile') || clean.startsWith('utilities/notification') || clean.startsWith('utilities/aboutus')) return true;
@@ -266,10 +257,36 @@ const UniTaxAuth = {
         if (clean === 'transactions/edit' || clean.startsWith('transactions/edit')) return true;
         if (clean === 'help/article' || clean.startsWith('help/article')) return true;
         if (clean.startsWith('help') || clean.includes('help')) return true;
-        if (clean.startsWith('help') || clean.startsWith('help/')) return true;
+        return false;
+    },
+
+    /**
+     * Check if user can access a module route.
+     * requireVerified=true is used by the router so browser storage can never
+     * open a restricted module.
+     */
+    CanAccessModule(routePath, requireVerified = false) {
+        if (!routePath) return true;
+        const clean = routePath.toLowerCase().replace(/^\/+/, '').split('?')[0].trim();
+        const perms = this.GetEffectivePermissions(requireVerified);
+        if (!perms) return this.IsUniversalRoute(clean);
+
+        // Whitelisted universal routes (every user can access dashboard, settings, profile, and view entries in edit.html)
+        if (this.IsUniversalRoute(clean)) return true;
+
+        if (perms.isAdmin === true) return true;
+        const role = String(perms.role || '').toLowerCase();
+        const isAdminRole = ['super_administrator', 'administrator', 'co_useradmin', 'co_admin'].includes(role);
+        if (isAdminRole) return true;
+
+        const isLicensedWorkspace = requireVerified
+            ? perms.licenseActive === true
+            : localStorage.getItem('multiUserLicensed') === 'true' ||
+              ['multi_user', 'enterprise'].includes(String(localStorage.getItem('workspacePlan') || '').toLowerCase());
+        const paidOnlyPrefixes = ['reports/approvalmanagementsystem','transactions/mgrtaskassignment','reports/gstr1','reports/inventoryreturn','reports/reconcilation','reports/statutory','utilities/useradmin'];
+        if (paidOnlyPrefixes.some(p => clean.startsWith(p)) && !isLicensedWorkspace) return false;
+
         // Admin Panel restricted to administrators AND a paid multi-user license.
-        const isLicensedWorkspace = localStorage.getItem('multiUserLicensed') === 'true' ||
-            ['multi_user', 'enterprise'].includes(String(localStorage.getItem('workspacePlan') || '').toLowerCase());
         if (clean.startsWith('utilities/useradmin')) {
             if (!isLicensedWorkspace) return false;
             return perms.role === 'administrator' || perms.role === 'co_useradmin' || perms.role === 'co_admin' || perms.actions.includes('admin');
@@ -511,16 +528,17 @@ const UniTaxOperations = {
 
         const isMember = !!userId && userId !== wsId;
 
-        const [settings, workspaceSettings, ownerRec, memberRec] = await Promise.all([
+        const [settings, workspaceSettings, ownerRec, legacyOwnerRec, memberRec] = await Promise.all([
             this._read('PlatformMaster/Settings/operations'),
             this._read(`Users/${wsId}/workspace/WorkspaceSettings`),
             this._read(`Users/${wsId}`),
+            this._read(`Utilities/Users/${wsId}`),
             isMember ? this._read(`Users/${wsId}/workspace/Members/${userId}`) : Promise.resolve(null)
         ]);
 
         this._state.settings = (settings && typeof settings === 'object') ? settings : {};
         this._state.workspace = (workspaceSettings && typeof workspaceSettings === 'object') ? workspaceSettings : {};
-        this._state.owner = (ownerRec && typeof ownerRec === 'object') ? ownerRec : {};
+        this._state.owner = (ownerRec && typeof ownerRec === 'object') ? ownerRec : (legacyOwnerRec || {});
         this._state.member = (memberRec && typeof memberRec === 'object') ? memberRec : {};
         this._state.userId = userId;
         this._state.wsId = wsId;
@@ -548,7 +566,7 @@ const UniTaxOperations = {
 
         const from = this._parseTime(record.suspensionFrom ?? record.suspendFrom ?? record.suspendedAt ?? record.startAt ?? record.from);
         const until = this._parseTime(record.suspensionUntil ?? record.suspendUntil ?? record.resumeAt ?? record.endAt ?? record.until);
-        const statusSuspended = statuses.some(s => ['suspended', 'inactive', 'disabled', 'locked', 'maintenance'].includes(s));
+        const statusSuspended = statuses.some(s => ['suspended', 'inactive', 'deactivated', 'disabled', 'locked', 'blocked', 'maintenance'].includes(s));
         const statusActive = statuses.length > 0 && statuses.every(s => ['active', 'enabled', 'normal', 'operational', 'resumed'].includes(s));
 
         if (!statusSuspended && from === null) return null;

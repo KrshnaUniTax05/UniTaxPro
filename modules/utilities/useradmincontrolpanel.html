@@ -1584,7 +1584,10 @@
     let membersData = {};
     let ownerDataCache = {};
     let activeEditMemberKey = null;
-    let isWorkspaceMultiUserLicensed = false;
+    // Start from the session license state so a fast click is not rejected
+    // before the canonical workspace settings finish loading.
+    let isWorkspaceMultiUserLicensed = localStorage.getItem('multiUserLicensed') === 'true' ||
+        ['multi_user', 'enterprise'].includes(String(localStorage.getItem('workspacePlan') || '').toLowerCase());
 
     // Helper: Toggle Custom Role Input
     window.toggleCustomRoleInput = function(prefix) {
@@ -1678,19 +1681,41 @@
 
         try {
             const db = firebase.database();
-            const [ownerSnap, membersSnap] = await Promise.all([
+            const [ownerSnap, legacyOwnerSnap, membersSnap] = await Promise.all([
                 db.ref(`Users/${wsUserId}`).once('value'),
+                db.ref(`Utilities/Users/${wsUserId}`).once('value'),
                 db.ref(`Users/${wsUserId}/workspace/Members`).once('value')
             ]);
 
-            const ownerData = ownerSnap.val() || {};
+            const ownerData = ownerSnap.val() || legacyOwnerSnap.val() || {};
             ownerDataCache = ownerData;
             membersData = membersSnap.val() || {};
 
-            // Paid License Verification
-            const wsSettings = ownerData?.workspace?.WorkspaceSettings || {};
-            isWorkspaceMultiUserLicensed = wsSettings.multiUserLicensed === true || ownerData.multiUserLicensed === true ||
-                ['multi_user', 'enterprise'].includes(String(wsSettings.workspacePlan || ownerData.workspacePlan || '').toLowerCase());
+            // License Verification: canonical workspace node first. Trial dates
+            // and access flags live in Workspaces/{id}/Settings, not in the
+            // legacy user workspace tree. An expired trial must not be kept
+            // alive by a stale legacy "paid" flag.
+            const settingsSnap = await db.ref(`Workspaces/${wsUserId}/Settings`).once('value').catch(() => null);
+            const wsSettings = (settingsSnap && settingsSnap.val()) || {};
+            const trial = (wsSettings.trial && typeof wsSettings.trial === 'object') ? wsSettings.trial : {};
+            const trialStatus = String(trial.status || '').toLowerCase();
+            const trialEnd = trial.expiresAt || trial.endDate || '';
+            const trialEndMs = trialEnd ? new Date(trialEnd).getTime() : NaN;
+            const trialActive = ['trial', 'granted', 'active'].includes(trialStatus) &&
+                !isNaN(trialEndMs) && trialEndMs > Date.now();
+            const canonicalPlan = String(wsSettings.workspacePlan || '').toLowerCase();
+            const canonicalKind = String(wsSettings.licenseKind || '').toLowerCase();
+            const canonicalLicensed = wsSettings.multiUserLicensed === true ||
+                ['multi_user', 'enterprise'].includes(canonicalPlan) ||
+                ['paid', 'licensed', 'enterprise', 'multi_user'].includes(canonicalKind);
+            const canonicalHasLicenseState = wsSettings.multiUserLicensed !== undefined ||
+                !!wsSettings.workspacePlan || !!wsSettings.licenseKind || Object.keys(trial).length > 0;
+            const legacySettings = ownerData?.workspace?.WorkspaceSettings || {};
+            const legacyLicensed = canonicalHasLicenseState ? false : (
+                legacySettings.multiUserLicensed === true || ownerData.multiUserLicensed === true ||
+                ['multi_user', 'enterprise'].includes(String(legacySettings.workspacePlan || ownerData.workspacePlan || '').toLowerCase())
+            );
+            isWorkspaceMultiUserLicensed = trialActive || canonicalLicensed || legacyLicensed;
 
             const banner = document.getElementById('unlicensed-plan-banner');
             const createBtn = document.getElementById('btn-tab-user-create');
@@ -3076,11 +3101,16 @@
             if (key === wsUserId) {
                 await firebase.database().ref(`Users/${wsUserId}/permissions`).set(cleanFirebasePayload(perms));
                 await firebase.database().ref(`Users/${wsUserId}`).update(cleanFirebasePayload(financialPatch));
+                // Legacy owners are stored in Utilities/Users; keep their matrix in sync.
+                firebase.database().ref(`Utilities/Users/${wsUserId}/permissions`).set(cleanFirebasePayload(perms)).catch(() => {});
+                firebase.database().ref(`Utilities/Users/${wsUserId}`).update(cleanFirebasePayload(financialPatch)).catch(() => {});
             } else {
                 await firebase.database().ref(`Users/${wsUserId}/workspace/Members/${key}/permissions`).set(cleanFirebasePayload(perms));
                 await firebase.database().ref(`Users/${wsUserId}/workspace/Members/${key}`).update(cleanFirebasePayload(financialPatch));
                 firebase.database().ref(`Users/${key}/permissions`).set(cleanFirebasePayload(perms)).catch(() => {});
                 firebase.database().ref(`Users/${key}`).update(cleanFirebasePayload(financialPatch)).catch(() => {});
+                firebase.database().ref(`Utilities/Users/${key}/permissions`).set(cleanFirebasePayload(perms)).catch(() => {});
+                firebase.database().ref(`Utilities/Users/${key}`).update(cleanFirebasePayload(financialPatch)).catch(() => {});
             }
 
             // Sync updated financial controls to membersData
@@ -3523,6 +3553,11 @@
     fetchWorkspaceUsers();
     if (wsUserId && typeof firebase !== 'undefined') {
         firebase.database().ref(`Users/${wsUserId}/workspace/Members`).on('value', () => {
+            fetchWorkspaceUsers();
+        });
+        // Trial activation/expiry changes the canonical workspace node. Refresh
+        // the Add Member and Permission Matrix gates when that state changes.
+        firebase.database().ref(`Workspaces/${wsUserId}/Settings`).on('value', () => {
             fetchWorkspaceUsers();
         });
     }

@@ -1,55 +1,98 @@
 /**
  * UNITAX PRO — SERVER-AUTHORITATIVE AUTHORIZATION (AuthZ)
  * ------------------------------------------------------------------
- * The browser is treated as untrusted. Role, status, permission matrix and
- * data scope are re-read from Firebase RTDB for the signed-in identity before
- * any mutation is accepted. localStorage is only a *login hint*: it is never
- * used to grant an action when a server snapshot is available.
+ * The browser is treated as untrusted. Identity comes only from the Firebase
+ * Auth user backed by the Apps Script-issued session token; role, status,
+ * permission matrix and data scope are re-read from Firebase RTDB under that
+ * verified identity before any mutation is accepted.
  *
  * Design contract
- *  - Fail closed : no verified snapshot  ->  no write.
- *  - TTL cache   : 20s fresh window, 5 min degraded window while offline.
- *  - Tamper trap : local role higher than server role -> audited + server wins.
- *  - Guest mode  : only when the SERVER record itself declares guest.
+ *  - Identity      : Firebase Auth uid + signed token claims, never localStorage.
+ *  - Fail closed   : no verified identity/snapshot -> no privileged action.
+ *  - Storage       : localStorage is display/cache only; it never grants rights.
+ *  - Tamper trap   : local role higher than server role -> audited + server wins.
+ *  - Guest mode    : only when the SERVER record itself declares guest.
  *
  * Public API
+ *  - AuthZ.VerifiedIdentity()            -> Promise<identity|null>
  *  - AuthZ.Fetch(force)                  -> Promise<snapshot|null>
- *  - AuthZ.SnapshotPerms()               -> perms|null   (sync, last known)
+ *  - AuthZ.SnapshotPerms()               -> perms|null   (sync, verified memory only)
  *  - AuthZ.Require(action, ctx)          -> Promise<{ok, code, message, perms}>
  *  - AuthZ.RequireApproval(doc, action)  -> Promise<{ok, ...}>
  *  - AuthZ.CanSync(action)               -> true|false|null (null = unknown)
  *  - AuthZ.Invalidate()
  */
 const UniTaxAuthZ = {
-    VERSION: '1.0.0',
-    CACHE_KEY: 'unitax_authz_snapshot_v2',
+    VERSION: '2.0.0',
     FRESH_MS: 20000,
-    DEGRADED_MS: 300000,
     READ_TIMEOUT_MS: 7000,
 
-    _snapshot: null,
+    _snapshot: null,       // in-memory only; never hydrated from localStorage
+    _identity: null,       // last token-verified identity
     _inflight: null,
     _inflightAt: 0,
     _realtimeInstalled: false,
+    _recordListenerSession: '',
     _tamperReported: false,
 
     /* ------------------------------------------------------------------ *
      * IDENTITY
      * ------------------------------------------------------------------ */
     Ids() {
-        const pick = (v) => String(v || '').trim().replace(/^#/, '');
-        let wsId = '';
-        let userId = '';
+        const id = this._identity;
+        if (!id || !id.uid) return { wsId: '', userId: '', isOwner: false };
+        const userId = String(id.uid);
+        const wsId = String(id.wsId || userId);
+        return { wsId, userId, isOwner: id.isOwner === true };
+    },
+
+    /**
+     * Verify the browser identity against Firebase Auth and the signed token
+     * claims issued by the Apps Script gateway. The stored session record is
+     * only a local pointer; the claims are server-signed and are the authority.
+     */
+    async VerifiedIdentity() {
         try {
-            if (typeof App !== 'undefined' && App.State) {
-                wsId = pick(App.State.userId || App.State.workspaceUserId);
-                userId = pick(App.State.currentuserId);
+            const auth = (typeof firebase !== 'undefined' && firebase.auth) ? firebase.auth() : null;
+            const user = auth && auth.currentUser;
+            if (!user) return null;
+            const stored = (window.ServerSession && typeof ServerSession.load === 'function')
+                ? ServerSession.load()
+                : null;
+            if (!stored || String(stored.userId) !== String(user.uid)) return null;
+
+            let claims = {};
+            try {
+                const result = await user.getIdTokenResult(false);
+                claims = (result && result.claims) || {};
+            } catch (e) {
+                return null;
             }
-        } catch (e) {}
-        if (!wsId) wsId = pick(localStorage.getItem('workspaceUserId') || localStorage.getItem('userloginid'));
-        if (!userId) userId = pick(localStorage.getItem('userloginid'));
-        if (!wsId) wsId = userId;
-        return { wsId, userId, isOwner: !!wsId && wsId === userId };
+
+            const sessionId = String(claims.sessionId || '').replace(/[^A-Za-z0-9_-]/g, '');
+            if (!sessionId || sessionId !== String(stored.sessionId || '')) return null;
+
+            const clean = (v) => String(v || '').trim().replace(/^#/, '');
+            const uid = clean(user.uid);
+            const claimWs = clean(claims.workspaceUserId);
+            const storedWs = clean(stored.workspaceUserId);
+            const master = claims.master === true;
+            const wsId = master ? (claimWs || storedWs || uid) : (claimWs || storedWs || uid);
+            if (!master && claimWs && storedWs && claimWs !== storedWs) return null;
+
+            return {
+                uid,
+                userId: uid,
+                wsId,
+                sessionId,
+                master,
+                isOwner: !master && (!wsId || wsId === uid),
+                email: String(claims.email || user.email || ''),
+                verifiedAt: Date.now()
+            };
+        } catch (e) {
+            return null;
+        }
     },
 
     Db() {
@@ -240,60 +283,85 @@ const UniTaxAuthZ = {
     },
 
     /* ------------------------------------------------------------------ *
-     * SNAPSHOT CACHE
+     * VERIFIED MEMORY SNAPSHOT
      * ------------------------------------------------------------------ */
-    Hydrate() {
-        if (this._snapshot) return this._snapshot;
-        try {
-            const raw = localStorage.getItem(this.CACHE_KEY);
-            if (!raw) return null;
-            const parsed = JSON.parse(raw);
-            if (!parsed || !parsed.perms || !parsed.ids) return null;
-            this._snapshot = parsed;
-            return parsed;
-        } catch (e) {
-            return null;
-        }
-    },
-
-    Persist() {
-        try {
-            if (!this._snapshot) {
-                localStorage.removeItem(this.CACHE_KEY);
-                return;
-            }
-            localStorage.setItem(this.CACHE_KEY, JSON.stringify({
-                ids: this._snapshot.ids,
-                perms: this._snapshot.perms,
-                fetchedAt: this._snapshot.fetchedAt,
-                degraded: this._snapshot.degraded === true
-            }));
-        } catch (e) {}
-    },
-
     Invalidate() {
         this._snapshot = null;
-        try { localStorage.removeItem(this.CACHE_KEY); } catch (e) {}
+        this._identity = null;
+        try { localStorage.removeItem('unitax_authz_snapshot_v2'); } catch (e) {}
     },
 
-    /** Last server-verified permission envelope (sync, may be stale). */
+    /** Last server-verified permission envelope (sync, memory only). */
     SnapshotPerms() {
-        const snap = this._snapshot || this.Hydrate();
-        if (!snap || !snap.perms) return null;
+        const snap = this._snapshot;
+        if (!snap || !snap.perms || !this._identity) return null;
+        if (snap.sessionId !== this._identity.sessionId) return null;
         const ids = this.Ids();
-        if (snap.ids && (snap.ids.wsId !== ids.wsId || snap.ids.userId !== ids.userId)) return null;
+        if (!ids.userId || !snap.ids ||
+            snap.ids.wsId !== ids.wsId || snap.ids.userId !== ids.userId) return null;
         return snap.perms;
     },
 
     SnapshotAge() {
-        const snap = this._snapshot || this.Hydrate();
+        const snap = this._snapshot;
         if (!snap || !snap.fetchedAt) return Infinity;
         return Math.max(0, Date.now() - Number(snap.fetchedAt));
     },
 
     _recordPath(ids) {
-        if (!ids.wsId || !ids.userId) return '';
-        return ids.isOwner ? `Users/${ids.wsId}` : `Users/${ids.wsId}/workspace/Members/${ids.userId}`;
+        const paths = this._recordCandidates(ids);
+        return paths[0] || '';
+    },
+
+    /**
+     * Legacy workspaces keep the directory under Utilities/Users, while newer
+     * signups use Users. Accept either as the server record; trial authority is
+     * still read only from Workspaces/{id}/Settings/trial.
+     */
+    _recordCandidates(ids) {
+        if (!ids.wsId || !ids.userId) return [];
+        const paths = [];
+        const add = (p) => { if (p && paths.indexOf(p) < 0) paths.push(p); };
+        if (ids.isOwner) {
+            add(`Users/${ids.wsId}`);
+            add(`Utilities/Users/${ids.wsId}`);
+            add(`Workspaces/${ids.wsId}/Settings`);
+        } else {
+            add(`Users/${ids.wsId}/workspace/Members/${ids.userId}`);
+            add(`Users/${ids.userId}`);
+            add(`Utilities/Users/${ids.userId}`);
+        }
+        return paths;
+    },
+
+    /**
+     * A trial or purchased license is workspace authority, not a browser claim.
+     * The user directory can still say "standard_user" because trial dates and
+     * consent must live only in Workspaces/{id}/Settings/trial. Resolve that
+     * legal access here so the server snapshot agrees with the workspace.
+     */
+    _workspaceAccess(settings) {
+        const s = (settings && typeof settings === 'object') ? settings : {};
+        const trial = (s.trial && typeof s.trial === 'object') ? s.trial : {};
+        const status = String(trial.status || '').toLowerCase();
+        const endValue = trial.endDate || trial.expiresAt || '';
+        const endMs = endValue ? Date.parse(endValue) : NaN;
+        const trialActive = Number.isFinite(endMs) && endMs > Date.now() &&
+            ['trial', 'granted', 'active'].includes(status);
+        const trialUsed = Object.keys(trial).length > 0 && (
+            !['', 'none', 'available', 'eligible', 'not_started'].includes(status) ||
+            !!endValue || !!trial.joiningDate || !!trial.consent
+        );
+        const plan = String(s.workspacePlan || s.plan || '').toLowerCase();
+        const kind = String(s.licenseKind || '').toLowerCase();
+        const legacyLicensed = s.multiUserLicensed === true && !trialUsed;
+        const paidActive = ['paid', 'licensed', 'enterprise', 'multi_user'].includes(kind) ||
+            ['multi_user', 'enterprise'].includes(plan) && legacyLicensed;
+        return {
+            trialActive,
+            paidActive,
+            fullAccess: trialActive || paidActive
+        };
     },
 
     _withTimeout(promise, ms, label) {
@@ -304,16 +372,28 @@ const UniTaxAuthZ = {
     },
 
     /**
-     * Re-read the signed-in identity from the server and rebuild permissions.
-     * @param {boolean} force bypass the fresh window
+     * Verify the Firebase identity, then re-read its server record and rebuild
+     * permissions. localStorage is never an authority in this path.
+     * @param {boolean} force bypass the fresh in-memory window
      */
     async Fetch(force = false) {
-        const ids = this.Ids();
+        const identity = await this.VerifiedIdentity();
+        if (!identity) {
+            this._snapshot = null;
+            this._identity = null;
+            return null;
+        }
+        this._identity = identity;
+        const ids = {
+            wsId: String(identity.wsId || identity.uid),
+            userId: String(identity.uid),
+            isOwner: identity.isOwner === true
+        };
         if (!ids.wsId || !ids.userId) return null;
 
         if (!force) {
-            const cached = this._snapshot || this.Hydrate();
-            if (cached && cached.perms && cached.ids &&
+            const cached = this._snapshot;
+            if (cached && cached.perms && cached.sessionId === identity.sessionId &&
                 cached.ids.wsId === ids.wsId && cached.ids.userId === ids.userId &&
                 this.SnapshotAge() < this.FRESH_MS) {
                 return cached;
@@ -323,39 +403,28 @@ const UniTaxAuthZ = {
         const now = Date.now();
         if (this._inflight && (now - this._inflightAt) < 15000) return this._inflight;
 
-        const path = this._recordPath(ids);
+        const paths = this._recordCandidates(ids);
         this._inflightAt = now;
         this._inflight = (async () => {
             let record = null;
-            let online = true;
-            try {
-                record = await this._read(path);
-            } catch (e) {
-                online = false;
-            }
-
-            if (!record || typeof record !== 'object' || Object.keys(record).length === 0) {
-                // Owner record fallback for legacy tenants that keep role at Users/{uid}.
-                if (!ids.isOwner) {
-                    const fallback = await this._read(`Users/${ids.userId}`).catch(() => null);
-                    if (fallback && typeof fallback === 'object' && fallback.role &&
-                        String(fallback.workspaceOwnerId || '') === ids.wsId) {
-                        record = fallback;
+            for (const path of paths) {
+                try {
+                    const candidate = await this._read(path);
+                    if (candidate && typeof candidate === 'object' && Object.keys(candidate).length > 0) {
+                        record = candidate;
+                        break;
                     }
+                } catch (e) {
+                    // Fail closed below; no degraded storage cache is reused.
                 }
             }
 
-            if (!record || typeof record !== 'object' || Object.keys(record).length === 0) {
-                const cached = this._snapshot || this.Hydrate();
-                const sameIdentity = cached && cached.ids &&
-                    cached.ids.wsId === ids.wsId && cached.ids.userId === ids.userId;
-                if (sameIdentity && this.SnapshotAge() < this.DEGRADED_MS) {
-                    const stale = Object.assign({}, cached, { degraded: true });
-                    this._snapshot = stale;
-                    return stale;
-                }
-                return null;
-            }
+            if (!record || typeof record !== 'object' || Object.keys(record).length === 0) return null;
+
+            const workspaceSettings = ids.wsId
+                ? await this._read(`Workspaces/${ids.wsId}/Settings`).catch(() => null)
+                : null;
+            const workspaceAccess = this._workspaceAccess(workspaceSettings);
 
             const serverRoleRaw = record.role || record.userRole || record.roleId ||
                 (record.permissions && record.permissions.role) || '';
@@ -366,27 +435,37 @@ const UniTaxAuthZ = {
             if (!role && ids.isOwner) role = 'administrator';
             if (!role) role = 'operator';
 
+            // An active trial or paid license is legal workspace authority. The
+            // user record intentionally stays "standard_user" because trial data
+            // lives only in the trial node. Promote the owner in the server
+            // snapshot before tamper detection so a valid trial is never flagged
+            // as a browser role mismatch.
+            if (ids.isOwner && workspaceAccess.fullAccess &&
+                ['standard_user', 'operator', 'viewer', 'auditor', 'approver', 'custom'].includes(role)) {
+                role = 'administrator';
+            }
+
             this._detectTamper(serverRoleRaw, role);
 
             const perms = this.BuildPermissions(role, record);
+            perms.workspaceAccess = workspaceAccess;
+            perms.licenseActive = workspaceAccess.fullAccess === true;
+            perms.email = String(identity.email || perms.email || '');
             const snapshot = {
                 ids,
                 perms,
+                sessionId: identity.sessionId,
                 fetchedAt: Date.now(),
-                degraded: online === false
+                degraded: false
             };
             this._snapshot = snapshot;
-            this.Persist();
             try {
                 document.dispatchEvent(new CustomEvent('authz:updated', { detail: { perms } }));
             } catch (e) {}
             return snapshot;
         })().catch((err) => {
             console.warn('[AuthZ] Verification failure:', err && err.message ? err.message : err);
-            const cached = this._snapshot || this.Hydrate();
-            if (cached && cached.perms && this.SnapshotAge() < this.DEGRADED_MS) {
-                return Object.assign({}, cached, { degraded: true });
-            }
+            this._snapshot = null;
             return null;
         }).finally(() => {
             this._inflight = null;
@@ -546,7 +625,9 @@ const UniTaxAuthZ = {
         const requested = Array.isArray(action) ? action : [action];
         let snap = null;
         try {
-            snap = await this.Fetch(ctx.force === true);
+            // Privileged actions always get a fresh server proof. The in-memory
+            // FRESH_MS window is only a UI/route hint, never a write authority.
+            snap = await this.Fetch(true);
         } catch (e) {
             snap = null;
         }
@@ -592,14 +673,16 @@ const UniTaxAuthZ = {
 
         if (ctx.assigneeId && !perms.isAdmin && !perms.isGuest) {
             const ids = this.Ids();
-            const mine = [ids.userId, localStorage.getItem('useremail_we') || ''].filter(Boolean).map(v => String(v).toLowerCase());
-            if (!mine.includes(String(ctx.assigneeId).toLowerCase())) {
+            const mine = [ids.userId, ids.wsId, perms.email]
+                .filter(Boolean)
+                .map(v => String(v).trim().toLowerCase());
+            if (!mine.includes(String(ctx.assigneeId).trim().toLowerCase())) {
                 return this._deny(ctx, 'NOT_ASSIGNED',
                     'This document is not assigned to you at the current approval level.');
             }
         }
 
-        return { ok: true, code: 'OK', perms, degraded: snap.degraded === true };
+        return { ok: true, code: 'OK', perms, degraded: false };
     },
 
     /**
@@ -608,25 +691,24 @@ const UniTaxAuthZ = {
      */
     async RequireApproval(doc, action, ctx = {}) {
         const req = doc && (doc.request || doc) ? (doc.request || doc) : {};
+        const verdict = await this.Require(action, Object.assign({ label: 'approval document' }, ctx, { silent: true }));
+        if (!verdict.ok) return verdict;
+
+        // Matching identity comes from the verified token/server record only.
+        // localStorage display values must never make someone an approver.
         const ids = this.Ids();
-        const localState = (typeof App !== 'undefined' && App.State) ? App.State : {};
-        const mine = [
-            ids.userId,
-            localStorage.getItem('useremail_we'),
-            localStorage.getItem('userEmail'),
-            localStorage.getItem('useremail'),
-            localState.userEmail
-        ].filter(Boolean).map(v => String(v).trim().toLowerCase());
+        const perms = verdict.perms;
+        const mine = [ids.userId, this._identity && this._identity.email, perms.email]
+            .filter(Boolean)
+            .map(v => String(v).trim().toLowerCase());
         // Only treat the workspace-owner identity as "me" when the signed-in user actually
         // IS the owner; members must never inherit the owner id as their own identity.
         if (ids.userId && ids.wsId && ids.userId.toLowerCase() === ids.wsId.toLowerCase()) {
             mine.push(ids.wsId);
         }
-        const myNames = [
-            localState.userName,
-            localStorage.getItem('userName'),
-            localStorage.getItem('username')
-        ].filter(Boolean).map(v => String(v).trim().toLowerCase());
+        const myNames = [perms.name]
+            .filter(Boolean)
+            .map(v => String(v).trim().toLowerCase());
         const matches = (id, name) => {
             const tId = String(id || '').trim().toLowerCase();
             const tName = String(name || '').trim().toLowerCase();
@@ -634,9 +716,6 @@ const UniTaxAuthZ = {
             if (tName && (myNames.includes(tName) || mine.some(m => tName === m))) return true;
             return false;
         };
-
-        const verdict = await this.Require(action, Object.assign({ label: 'approval document' }, ctx, { silent: true }));
-        if (!verdict.ok) return verdict;
 
         // Only the person the chain is waiting on may decide. Administrative role
         // alone is NOT a bypass: an administrator must also be the assignee, or
@@ -690,23 +769,26 @@ const UniTaxAuthZ = {
     /* ------------------------------------------------------------------ *
      * REALTIME INVALIDATION
      * ------------------------------------------------------------------ */
-    Install() {
+    _installRecordListener(sessionId, ids) {
+        const db = this.Db();
+        if (!db || !sessionId || !ids || !ids.userId) return;
+        if (this._recordListenerSession === sessionId) return;
+        this._recordListenerSession = sessionId;
+        const path = this._recordPath(ids);
+        if (!path) return;
         try {
-            this.Hydrate();
+            db.ref(path).on('value', () => { this.Fetch(true).catch(() => {}); });
         } catch (e) {}
+    },
 
-        // Refresh on reconnect + keep the snapshot warm.
+    Install() {
+        // Remove any legacy writable snapshot. Authorization is memory-only now.
+        this.Invalidate();
+
         try {
             const db = this.Db();
             if (db && !this._realtimeInstalled) {
                 this._realtimeInstalled = true;
-                const ids = this.Ids();
-                const path = this._recordPath(ids);
-                if (path) {
-                    try {
-                        db.ref(path).on('value', () => { this.Fetch(true).catch(() => {}); });
-                    } catch (e) {}
-                }
                 try {
                     db.ref('.info/connected').on('value', (snap) => {
                         if (snap && snap.val() === true) this.Fetch(true).catch(() => {});
@@ -715,11 +797,15 @@ const UniTaxAuthZ = {
             }
         } catch (e) {}
 
-        const run = () => { this.Fetch(false).catch(() => {}); };
+        const start = () => {
+            this.Fetch(true).then((snap) => {
+                if (snap && this._identity) this._installRecordListener(this._identity.sessionId, snap.ids);
+            }).catch(() => {});
+        };
         if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', run, { once: true });
+            document.addEventListener('DOMContentLoaded', start, { once: true });
         } else {
-            setTimeout(run, 0);
+            setTimeout(start, 0);
         }
     }
 };

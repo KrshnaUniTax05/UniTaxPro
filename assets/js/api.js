@@ -5,12 +5,7 @@
 
 const API = {
     Config: {
-        firebase: {
-            apiKey: "AIzaSyB2iNWYkj_lIWwOtLNmZjBtfKgTYKrjAQU",
-            authDomain: "unitax-8d2e2.firebaseapp.com",
-            databaseURL: "https://unitax-8d2e2-default-rtdb.asia-southeast1.firebasedatabase.app",
-            projectId: "unitax-8d2e2"
-        }
+        firebase: window.UNITAX_FIREBASE_CONFIG
     },
 
     _MasterCache: {},
@@ -720,26 +715,19 @@ const API = {
 
         // SERVER-AUTHORITATIVE GATE
         // Re-reads the signed-in identity, role and permission matrix from the
-        // server before the write. A browser-modified role cannot pass this.
-        if (window.UniTaxAuthZ && typeof UniTaxAuthZ.Require === 'function') {
-            const verdict = await UniTaxAuthZ.Require(ops, Object.assign({
-                label,
-                module: (window.UniTaxRouter && UniTaxRouter.currentRoute) || '',
-                recordId: ctx.recordId || ''
-            }, ctx));
-            return verdict && verdict.ok === true;
+        // server before every write. There is no client-side fallback: if the
+        // verifier is missing, the write is blocked.
+        if (!window.UniTaxAuthZ || typeof UniTaxAuthZ.Require !== 'function') {
+            this._NotifyGuard('Authorization Unavailable',
+                'Your authorization could not be verified with the server. Reconnect and retry — no changes were saved.');
+            return false;
         }
-
-        // Legacy fallback (only reached when authz.js is not loaded).
-        if (window.UniTaxAuth && typeof UniTaxAuth.CanPerformAction === 'function') {
-            const actionMap = { create: 'create', post: 'post', update: 'update', delete: 'delete', approve: 'approve', reject: 'reject', restore: 'update' };
-            const required = actionMap[suspensionOp] || suspensionOp;
-            if (!ops.some(op => UniTaxAuth.CanPerformAction(actionMap[op] || op))) {
-                this._NotifyGuard('Permission Denied', `You do not have "${required}" rights for this ${label}.`);
-                return false;
-            }
-        }
-        return true;
+        const verdict = await UniTaxAuthZ.Require(ops, Object.assign({
+            label,
+            module: (window.UniTaxRouter && UniTaxRouter.currentRoute) || '',
+            recordId: ctx.recordId || ''
+        }, ctx));
+        return verdict && verdict.ok === true;
     },
 
     /**

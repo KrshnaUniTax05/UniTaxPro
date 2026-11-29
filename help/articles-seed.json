@@ -1,0 +1,696 @@
+{
+  "create-account-and-verify-otp": {
+    "id": "create-account-and-verify-otp",
+    "slug": "create-account-and-verify-otp",
+    "title": "Create your UniTax Pro account and verify your email",
+    "category": "Getting started",
+    "description": "Sign up with your work email, verify the one-time password, and open your free UniTax Pro workspace in a few minutes.",
+    "keywords": "UniTax Pro sign up, create account, email OTP verification, register tax software India",
+    "audience": "all",
+    "readTime": "2 min read",
+    "author": "UniTax Pro Support Team",
+    "htmlContent": "<p class=\"lead\">Your UniTax Pro account is tied to a verified email address. That email is your identity for sign-in, recovery, and any workspace invitations you receive later.</p>\n<section id=\"before-you-start\"><h2>Before you start</h2><p>Use an email you check regularly. Have your browser open and allow pop-ups if your sign-in page opens a verification window. A standard account is free; you do not need a payment method to begin.</p></section>\n<section id=\"what-you-need\"><h2>What you need</h2><ul><li>A valid email address (Gmail, Outlook or your business domain).</li><li>A desktop or laptop browser with JavaScript enabled.</li><li>A few minutes to confirm the code from your inbox.</li></ul></section>\n<section id=\"steps\"><h2>Step by step</h2><ol class=\"steps\"><li><strong>Open the sign-up page</strong><br>Go to the UniTax Pro home page and choose <strong>Create account</strong> or <strong>Get started free</strong>.</li><li><strong>Enter your details</strong><br>Type your name, work email and a strong password. The email must match the address you will use for sign-in.</li><li><strong>Verify with OTP</strong><br>A one-time code is sent to your inbox. Enter the code on the verification screen. If it does not arrive, check spam and then request a fresh code.</li><li><strong>Open your workspace</strong><br>After verification you are taken to your dashboard. Your first workspace is ready with the standard modules enabled.</li></ol></section>\n<section id=\"faq\"><h2>Frequently asked questions</h2><div class=\"faq-item\"><h3>Can I use the same email for more than one account?</h3><p>No. One email maps to one UniTax Pro identity. Use a different address for a separate person or a shared team identity.</p></div><div class=\"faq-item\"><h3>How long is the OTP valid?</h3><p>The code is short-lived. If it has expired, request a new one rather than reusing the old code.</p></div><div class=\"faq-item\"><h3>Do I need a phone number?</h3><p>No. Email verification is the required step for a standard account.</p></div></section>\n<div class=\"note\"><strong>Good to know:</strong> UniTax Pro never asks for your OTP by phone or chat. Only enter the code on the UniTax Pro verification screen.</div>",
+    "faq": [
+      {
+        "q": "Can I use the same email for more than one account?",
+        "answer": "No. One email maps to one UniTax Pro identity. Use a different address for a separate person or a shared team identity."
+      },
+      {
+        "q": "How long is the OTP valid?",
+        "answer": "The code is short-lived. If it has expired, request a new one rather than reusing the old code."
+      },
+      {
+        "q": "Do I need a phone number?",
+        "answer": "No. Email verification is the required step for a standard account."
+      }
+    ],
+    "related": [
+      "set-up-your-first-workspace",
+      "otp-not-arriving",
+      "reset-your-password"
+    ],
+    "status": "published",
+    "publishedAt": 1795824000000,
+    "updatedAt": 1795824000000,
+    "order": 1
+  },
+  "start-your-free-trial": {
+    "id": "start-your-free-trial",
+    "slug": "start-your-free-trial",
+    "title": "Start your premium trial and see what is included",
+    "category": "Getting started",
+    "description": "Learn how the UniTax Pro premium trial works, who can activate it, and which paid modules become available while it is active.",
+    "keywords": "UniTax Pro free trial, premium trial, activate trial, trial expiry, paid modules",
+    "audience": "all",
+    "readTime": "2 min read",
+    "author": "UniTax Pro Support Team",
+    "htmlContent": "<p class=\"lead\">The premium trial lets an eligible workspace owner explore paid features before choosing a plan. It is activated once per eligible owner and is recorded against that owner's workspace.</p>\n<section id=\"who-can-activate-it\"><h2>Who can activate it</h2><p>The workspace owner or administrator uses their own email to request the trial. Eligibility and consent are checked on the trial screen before activation. A member cannot start a trial on the owner's behalf.</p></section>\n<section id=\"what-changes-during-the-trial\"><h2>What changes during the trial</h2><p>While the trial is active, the owner receives administrator-level access to paid modules such as User Admin Control Panel, Approval Management reports, Task Assignment, GSTR-1 reporting, Inventory Returns, Reconciliation, Statutory reports and paid utilities. Other members keep the permissions assigned by the owner.</p></section>\n<section id=\"when-the-trial-ends\"><h2>When the trial ends</h2><p>When the trial expires, the workspace returns to the standard plan automatically. Paid modules lock again until a plan is purchased. Your existing records remain in the workspace; nothing is deleted.</p></section>\n<section id=\"steps\"><h2>Step by step</h2><ol class=\"steps\"><li><strong>Open the trial page</strong><br>From the home page, select the quiet <strong>Premium access</strong> link in the footer or open the trial page directly.</li><li><strong>Confirm owner email</strong><br>Enter the workspace owner email. This is the address used for sign-in and ownership.</li><li><strong>Check eligibility and consent</strong><br>The page confirms eligibility and shows the trial terms immediately before activation. Review them carefully.</li><li><strong>Activate and continue</strong><br>Activate the trial, then sign in to see the premium modules unlocked in your workspace.</li></ol></section>\n<section id=\"faq\"><h2>Frequently asked questions</h2><div class=\"faq-item\"><h3>Can the trial be started twice?</h3><p>No. The trial is a one-time benefit per eligible owner. Once used, the workspace continues on the standard plan unless a paid license is purchased.</p></div><div class=\"faq-item\"><h3>Will I lose my data when the trial expires?</h3><p>No. Expiry only changes access to paid modules. Your masters, transactions and reports stay in the workspace.</p></div><div class=\"faq-item\"><h3>Do members get administrator access during the trial?</h3><p>No. The owner receives administrator access. Members follow the role and permission matrix set by the owner.</p></div></section>\n<div class=\"note\"><strong>Good to know:</strong> Trial dates are stored once and never restarted by signing out or reinstalling the browser.</div>",
+    "faq": [
+      {
+        "q": "Can the trial be started twice?",
+        "answer": "No. The trial is a one-time benefit per eligible owner. Once used, the workspace continues on the standard plan unless a paid license is purchased."
+      },
+      {
+        "q": "Will I lose my data when the trial expires?",
+        "answer": "No. Expiry only changes access to paid modules. Your masters, transactions and reports stay in the workspace."
+      },
+      {
+        "q": "Do members get administrator access during the trial?",
+        "answer": "No. The owner receives administrator access. Members follow the role and permission matrix set by the owner."
+      }
+    ],
+    "related": [
+      "what-happens-when-trial-expires",
+      "purchase-or-upgrade-your-plan",
+      "understand-user-roles-and-module-access"
+    ],
+    "status": "published",
+    "publishedAt": 1795824000000,
+    "updatedAt": 1795824000000,
+    "order": 2
+  },
+  "set-up-your-first-workspace": {
+    "id": "set-up-your-first-workspace",
+    "slug": "set-up-your-first-workspace",
+    "title": "Set up your first UniTax Pro workspace",
+    "category": "Getting started",
+    "description": "Create a workspace, add your business details and configure the basic settings before recording your first transaction.",
+    "keywords": "UniTax Pro workspace setup, create organization, business profile, company settings",
+    "audience": "all",
+    "readTime": "2 min read",
+    "author": "UniTax Pro Support Team",
+    "htmlContent": "<p class=\"lead\">A workspace is the container for your business data: masters, transactions, reports, members and notifications. Most users need only one workspace.</p>\n<section id=\"what-a-workspace-holds\"><h2>What a workspace holds</h2><p>Each workspace has its own settings, member list, notification feed and module data. Keeping separate businesses in separate workspaces prevents records from mixing.</p></section>\n<section id=\"recommended-setup-order\"><h2>Recommended setup order</h2><p>Add the business profile first, then masters, then transactions. This order keeps invoice numbering, GST details and reports consistent from the first entry.</p></section>\n<section id=\"steps\"><h2>Step by step</h2><ol class=\"steps\"><li><strong>Sign in to your account</strong><br>Open the app and sign in with your verified email and OTP.</li><li><strong>Create or open the workspace</strong><br>From the dashboard, create a workspace with your practice or business name, or open the one created with your account.</li><li><strong>Complete business details</strong><br>Add the legal name, GSTIN, address and contact details in workspace settings so reports carry the correct header.</li><li><strong>Set your posting period</strong><br>Choose the financial year or posting period you want to work in before adding transactions.</li><li><strong>Add your masters</strong><br>Create companies, ledgers, stock items and projects. See the masters guide for details.</li></ol></section>\n<section id=\"faq\"><h2>Frequently asked questions</h2><div class=\"faq-item\"><h3>How many workspaces can I create?</h3><p>You can create a workspace for each separate business or practice you manage. Keep personal and client data in different workspaces.</p></div><div class=\"faq-item\"><h3>Can I rename a workspace later?</h3><p>Yes. Update the workspace name in settings. The change affects the display name, not the underlying records.</p></div><div class=\"faq-item\"><h3>Who controls a workspace?</h3><p>The owner controls settings, members and permissions. A paid license can promote the owner to administrator with advanced controls.</p></div></section>\n",
+    "faq": [
+      {
+        "q": "How many workspaces can I create?",
+        "answer": "You can create a workspace for each separate business or practice you manage. Keep personal and client data in different workspaces."
+      },
+      {
+        "q": "Can I rename a workspace later?",
+        "answer": "Yes. Update the workspace name in settings. The change affects the display name, not the underlying records."
+      },
+      {
+        "q": "Who controls a workspace?",
+        "answer": "The owner controls settings, members and permissions. A paid license can promote the owner to administrator with advanced controls."
+      }
+    ],
+    "related": [
+      "add-company-ledger-stock-and-project-masters",
+      "import-records-with-bulk-upload",
+      "email-alerts-and-notifications"
+    ],
+    "status": "published",
+    "publishedAt": 1795824000000,
+    "updatedAt": 1795824000000,
+    "order": 3
+  },
+  "add-company-ledger-stock-and-project-masters": {
+    "id": "add-company-ledger-stock-and-project-masters",
+    "slug": "add-company-ledger-stock-and-project-masters",
+    "title": "Add companies, ledgers, stock items and projects",
+    "category": "Getting started",
+    "description": "Set up the master records that every invoice, voucher and report in UniTax Pro depends on.",
+    "keywords": "UniTax Pro masters, add ledger, stock item, company master, project master, GSTIN",
+    "audience": "all",
+    "readTime": "2 min read",
+    "author": "UniTax Pro Support Team",
+    "htmlContent": "<p class=\"lead\">Masters are the building blocks of your accounting data. Clean masters make invoicing, GST reporting and inventory valuation predictable.</p>\n<section id=\"types-of-masters\"><h2>Types of masters</h2><ul><li><strong>Companies</strong> represent legal entities or clients you bill for.</li><li><strong>Ledgers</strong> represent accounts such as cash, bank, debtors, creditors and expense heads.</li><li><strong>Stock items</strong> are products or services with HSN/SAC codes and GST rates.</li><li><strong>Projects</strong> let you track work and cost against a specific engagement.</li></ul></section>\n<section id=\"keep-gst-details-accurate\"><h2>Keep GST details accurate</h2><p>Add GSTIN for business parties and HSN/SAC codes with the correct tax rate for stock items. These fields drive GSTR-1 oriented reporting and invoice tax calculation.</p></section>\n<section id=\"steps\"><h2>Step by step</h2><ol class=\"steps\"><li><strong>Open the masters module</strong><br>From the workspace navigation, open <strong>Masters</strong> and choose the type you want to add.</li><li><strong>Enter the required fields</strong><br>Fill in the name and identifying details. Duplicate names are easy to confuse, so use consistent naming.</li><li><strong>Validate tax information</strong><br>Check GSTIN format, HSN/SAC code and GST rate before saving.</li><li><strong>Save and verify in lists</strong><br>Save the record and confirm it appears in the module list view for use in transactions.</li></ol></section>\n<section id=\"faq\"><h2>Frequently asked questions</h2><div class=\"faq-item\"><h3>Can I edit a master after using it in a transaction?</h3><p>Yes, but edits to tax rates or GSTIN can change how future reports look. Review existing transactions if you change a rate.</p></div><div class=\"faq-item\"><h3>What is the difference between a ledger and a stock item?</h3><p>A ledger is an account head; a stock item is something you buy or sell, usually with HSN code and a GST rate.</p></div><div class=\"faq-item\"><h3>Can I add many records at once?</h3><p>Yes. Use the bulk upload module with a validated JSON array. See the bulk upload guide.</p></div></section>\n",
+    "faq": [
+      {
+        "q": "Can I edit a master after using it in a transaction?",
+        "answer": "Yes, but edits to tax rates or GSTIN can change how future reports look. Review existing transactions if you change a rate."
+      },
+      {
+        "q": "What is the difference between a ledger and a stock item?",
+        "answer": "A ledger is an account head; a stock item is something you buy or sell, usually with HSN code and a GST rate."
+      },
+      {
+        "q": "Can I add many records at once?",
+        "answer": "Yes. Use the bulk upload module with a validated JSON array. See the bulk upload guide."
+      }
+    ],
+    "related": [
+      "import-records-with-bulk-upload",
+      "record-a-sales-invoice-with-gst",
+      "manage-inventory-and-stock-items"
+    ],
+    "status": "published",
+    "publishedAt": 1795824000000,
+    "updatedAt": 1795824000000,
+    "order": 4
+  },
+  "import-records-with-bulk-upload": {
+    "id": "import-records-with-bulk-upload",
+    "slug": "import-records-with-bulk-upload",
+    "title": "Import ledgers, stock items and projects in bulk",
+    "category": "Getting started",
+    "description": "Use the bulk upload module to import validated JSON records with all-or-nothing commit and clear validation errors.",
+    "keywords": "UniTax Pro bulk upload, import JSON, import ledgers, import stock items, all or nothing import",
+    "audience": "all",
+    "readTime": "2 min read",
+    "author": "UniTax Pro Support Team",
+    "htmlContent": "<p class=\"lead\">Bulk upload uses the same validation as the create forms. If one row fails, the batch is rejected before any record is saved, so your masters stay consistent.</p>\n<section id=\"accepted-format\"><h2>Accepted format</h2><p>Prepare a JSON array of objects. Each object must contain the fields required by the corresponding create form. Field names are case-sensitive.</p></section>\n<section id=\"validation-first\"><h2>Validation first</h2><p>The module checks each row before committing. Fix the reported errors and upload again. Partial imports are not allowed by design.</p></section>\n<section id=\"steps\"><h2>Step by step</h2><ol class=\"steps\"><li><strong>Choose the record type</strong><br>Open <strong>Bulk Upload</strong> and select ledgers, stock items or projects.</li><li><strong>Prepare the JSON file</strong><br>Build an array of objects with valid names, codes and tax fields. Start with a small test batch if you are unsure.</li><li><strong>Upload and review validation</strong><br>Upload the file and read any row-level error messages. Nothing is saved while errors remain.</li><li><strong>Commit the batch</strong><br>Once validation passes, commit the batch and confirm the records in the list view.</li></ol></section>\n<section id=\"faq\"><h2>Frequently asked questions</h2><div class=\"faq-item\"><h3>What happens if one row is invalid?</h3><p>The whole batch is rejected and no rows are written. Correct the file and retry.</p></div><div class=\"faq-item\"><h3>Can I import invoices this way?</h3><p>Bulk upload is designed for masters. Record transactions through the transactions module.</p></div><div class=\"faq-item\"><h3>Will imports overwrite existing records?</h3><p>No. Imports add new records. Use the edit form to change an existing master.</p></div></section>\n",
+    "faq": [
+      {
+        "q": "What happens if one row is invalid?",
+        "answer": "The whole batch is rejected and no rows are written. Correct the file and retry."
+      },
+      {
+        "q": "Can I import invoices this way?",
+        "answer": "Bulk upload is designed for masters. Record transactions through the transactions module."
+      },
+      {
+        "q": "Will imports overwrite existing records?",
+        "answer": "No. Imports add new records. Use the edit form to change an existing master."
+      }
+    ],
+    "related": [
+      "add-company-ledger-stock-and-project-masters",
+      "record-a-sales-invoice-with-gst"
+    ],
+    "status": "published",
+    "publishedAt": 1795824000000,
+    "updatedAt": 1795824000000,
+    "order": 5
+  },
+  "record-a-sales-invoice-with-gst": {
+    "id": "record-a-sales-invoice-with-gst",
+    "slug": "record-a-sales-invoice-with-gst",
+    "title": "Record a sales invoice with GST in UniTax Pro",
+    "category": "Accounting & GST",
+    "description": "Create a tax invoice, apply the correct GST rate, and make sure the entry appears in GSTR-1 oriented reports.",
+    "keywords": "UniTax Pro sales invoice, GST invoice, create invoice, tax invoice, GSTR-1 invoice entry",
+    "audience": "all",
+    "readTime": "2 min read",
+    "author": "UniTax Pro Support Team",
+    "htmlContent": "<p class=\"lead\">A sales invoice records revenue, tax and the customer liability. Accurate party and item masters make this process quick.</p>\n<section id=\"before-you-begin\"><h2>Before you begin</h2><p>Make sure the customer ledger has the correct GSTIN and each stock item has the right HSN/SAC code and tax rate. Set your posting period before recording the invoice.</p></section>\n<section id=\"tax-treatment\"><h2>Tax treatment</h2><p>UniTax Pro calculates CGST, SGST or IGST from the item rate and the place of supply. Intra-state supplies use CGST and SGST; inter-state supplies use IGST.</p></section>\n<section id=\"steps\"><h2>Step by step</h2><ol class=\"steps\"><li><strong>Open transactions</strong><br>Go to <strong>Transactions</strong> and choose <strong>Sales Invoice</strong> or the equivalent voucher type.</li><li><strong>Select the party</strong><br>Choose the customer ledger. Confirm the GSTIN shown matches the customer's registered number.</li><li><strong>Add item lines</strong><br>Select stock items, quantity and rate. Review the auto-calculated tax on each line.</li><li><strong>Check totals</strong><br>Verify taxable value, tax amount and grand total before saving.</li><li><strong>Save and verify</strong><br>Save the voucher and confirm it appears in the transaction list and in GST reporting.</li></ol></section>\n<section id=\"faq\"><h2>Frequently asked questions</h2><div class=\"faq-item\"><h3>Can I edit an invoice after saving?</h3><p>Yes, if your role allows it. Edited tax values flow into reports, so recheck the GST summary after a change.</p></div><div class=\"faq-item\"><h3>How are inter-state sales taxed?</h3><p>Inter-state supplies use IGST. The rate is picked from the stock item master and the place of supply.</p></div><div class=\"faq-item\"><h3>Do I need a separate credit note?</h3><p>Use a credit note voucher for returns or corrections rather than editing a posted invoice.</p></div></section>\n",
+    "faq": [
+      {
+        "q": "Can I edit an invoice after saving?",
+        "answer": "Yes, if your role allows it. Edited tax values flow into reports, so recheck the GST summary after a change."
+      },
+      {
+        "q": "How are inter-state sales taxed?",
+        "answer": "Inter-state supplies use IGST. The rate is picked from the stock item master and the place of supply."
+      },
+      {
+        "q": "Do I need a separate credit note?",
+        "answer": "Use a credit note voucher for returns or corrections rather than editing a posted invoice."
+      }
+    ],
+    "related": [
+      "record-purchases-and-input-tax-credit",
+      "generate-gstr-1-report",
+      "add-company-ledger-stock-and-project-masters"
+    ],
+    "status": "published",
+    "publishedAt": 1795824000000,
+    "updatedAt": 1795824000000,
+    "order": 6
+  },
+  "record-purchases-and-input-tax-credit": {
+    "id": "record-purchases-and-input-tax-credit",
+    "slug": "record-purchases-and-input-tax-credit",
+    "title": "Record purchases and track input tax credit",
+    "category": "Accounting & GST",
+    "description": "Enter purchase invoices correctly so the tax paid becomes visible as input tax credit in your GST reports.",
+    "keywords": "UniTax Pro purchase entry, input tax credit, ITC, purchase invoice GST, credit ledger",
+    "audience": "all",
+    "readTime": "2 min read",
+    "author": "UniTax Pro Support Team",
+    "htmlContent": "<p class=\"lead\">Purchase entries capture what you buy and the GST you pay. When supplier details and tax components are correct, input tax credit is reflected in reporting.</p>\n<section id=\"supplier-details-matter\"><h2>Supplier details matter</h2><p>Use the supplier ledger with a valid GSTIN. Input credit depends on the tax invoice carrying the supplier's registered number and correct tax split.</p></section>\n<section id=\"review-before-claiming\"><h2>Review before claiming</h2><p>Confirm that the invoice is for business use, the tax isCGST/SGST or IGST as applicable, and the record is posted in the correct period.</p></section>\n<section id=\"steps\"><h2>Step by step</h2><ol class=\"steps\"><li><strong>Open the purchase voucher</strong><br>From <strong>Transactions</strong>, choose the purchase invoice or purchase voucher type.</li><li><strong>Select the supplier</strong><br>Pick the creditor ledger and verify the GSTIN on the record.</li><li><strong>Add item lines and tax</strong><br>Enter items, quantity, rate and the tax shown on the supplier invoice.</li><li><strong>Post the entry</strong><br>Save and post the voucher in the correct posting period.</li><li><strong>Check the GST summary</strong><br>Open the GST report and confirm the tax appears as input credit for the period.</li></ol></section>\n<section id=\"faq\"><h2>Frequently asked questions</h2><div class=\"faq-item\"><h3>Why is my input credit missing?</h3><p>Check the supplier GSTIN, tax split and posting period. A missing tax component or wrong period is the usual cause.</p></div><div class=\"faq-item\"><h3>Can I claim credit on a purchase without GSTIN?</h3><p>No. The supplier invoice must carry a valid GSTIN for credit to be considered.</p></div><div class=\"faq-item\"><h3>Should I record freight separately?</h3><p>If freight attracts a different GST rate, add it as a separate line with its own rate.</p></div></section>\n",
+    "faq": [
+      {
+        "q": "Why is my input credit missing?",
+        "answer": "Check the supplier GSTIN, tax split and posting period. A missing tax component or wrong period is the usual cause."
+      },
+      {
+        "q": "Can I claim credit on a purchase without GSTIN?",
+        "answer": "No. The supplier invoice must carry a valid GSTIN for credit to be considered."
+      },
+      {
+        "q": "Should I record freight separately?",
+        "answer": "If freight attracts a different GST rate, add it as a separate line with its own rate."
+      }
+    ],
+    "related": [
+      "record-a-sales-invoice-with-gst",
+      "generate-gstr-1-report",
+      "reconcile-bank-transactions"
+    ],
+    "status": "published",
+    "publishedAt": 1795824000000,
+    "updatedAt": 1795824000000,
+    "order": 7
+  },
+  "generate-gstr-1-report": {
+    "id": "generate-gstr-1-report",
+    "slug": "generate-gstr-1-report",
+    "title": "Generate a GSTR-1 oriented report in UniTax Pro",
+    "category": "Accounting & GST",
+    "description": "Prepare outward supply data for GSTR-1 with correct invoice details, HSN codes and tax rates.",
+    "keywords": "UniTax Pro GSTR-1, generate GSTR-1, outward supplies report, GST return, HSN summary",
+    "audience": "all",
+    "readTime": "2 min read",
+    "author": "UniTax Pro Support Team",
+    "htmlContent": "<p class=\"lead\">The GSTR-1 oriented report collects your outward supplies so you can review them before filing on the GST portal.</p>\n<section id=\"what-the-report-uses\"><h2>What the report uses</h2><p>The report reads saved sales invoices, credit notes and item masters. It groups supplies by invoice, party GSTIN, HSN code and tax rate.</p></section>\n<section id=\"review-before-filing\"><h2>Review before filing</h2><p>Treat the report as a preparation aid. Verify totals, invoice numbers and GSTINs against your books before uploading anything to the GST portal.</p></section>\n<section id=\"steps\"><h2>Step by step</h2><ol class=\"steps\"><li><strong>Close the period</strong><br>Make sure all sales invoices for the period are saved and posted.</li><li><strong>Open GST reporting</strong><br>Navigate to <strong>Reports</strong> and choose the GSTR-1 oriented report.</li><li><strong>Select the period</strong><br>Choose the month or financial year you want to review.</li><li><strong>Check invoice details</strong><br>Review invoice numbers, dates, party GSTINs, taxable values and tax amounts.</li><li><strong>Export or copy the data</strong><br>Use the available export or copy option to take the reviewed data to the GST portal.</li></ol></section>\n<section id=\"faq\"><h2>Frequently asked questions</h2><div class=\"faq-item\"><h3>Is this a direct GST portal filing?</h3><p>No. It prepares and checks your outward supply data. Filing is completed on the GST portal.</p></div><div class=\"faq-item\"><h3>Why is an invoice missing?</h3><p>Check that the voucher is saved, posted and dated inside the selected period.</p></div><div class=\"faq-item\"><h3>Can members run this report?</h3><p>Access depends on the permission matrix. Paid-only reports require an active license or trial and an authorized role.</p></div></section>\n",
+    "faq": [
+      {
+        "q": "Is this a direct GST portal filing?",
+        "answer": "No. It prepares and checks your outward supply data. Filing is completed on the GST portal."
+      },
+      {
+        "q": "Why is an invoice missing?",
+        "answer": "Check that the voucher is saved, posted and dated inside the selected period."
+      },
+      {
+        "q": "Can members run this report?",
+        "answer": "Access depends on the permission matrix. Paid-only reports require an active license or trial and an authorized role."
+      }
+    ],
+    "related": [
+      "record-a-sales-invoice-with-gst",
+      "record-purchases-and-input-tax-credit",
+      "module-locked-or-permission-denied"
+    ],
+    "status": "published",
+    "publishedAt": 1795824000000,
+    "updatedAt": 1795824000000,
+    "order": 8
+  },
+  "reconcile-bank-transactions": {
+    "id": "reconcile-bank-transactions",
+    "slug": "reconcile-bank-transactions",
+    "title": "Reconcile bank transactions with your books",
+    "category": "Accounting & GST",
+    "description": "Match ledger entries with bank statement lines and find missing or duplicate records quickly.",
+    "keywords": "UniTax Pro bank reconciliation, reconcile transactions, bank statement matching, reconciliation report",
+    "audience": "all",
+    "readTime": "2 min read",
+    "author": "UniTax Pro Support Team",
+    "htmlContent": "<p class=\"lead\">Reconciliation compares your recorded cash and bank entries with statement lines so differences are visible before you close a period.</p>\n<section id=\"what-you-compare\"><h2>What you compare</h2><p>Compare date, amount and narration. Matching entries are marked as reconciled; unmatched entries remain in the difference list.</p></section>\n<section id=\"common-differences\"><h2>Common differences</h2><p>Missing entries, wrong amounts, duplicate vouchers and bank charges recorded only in the statement are the usual reasons for a mismatch.</p></section>\n<section id=\"steps\"><h2>Step by step</h2><ol class=\"steps\"><li><strong>Open reconciliation</strong><br>Go to <strong>Reports</strong> and open the reconciliation view for the bank ledger and period.</li><li><strong>Load statement lines</strong><br>Add the statement lines for the same period from your bank statement.</li><li><strong>Match entries</strong><br>Match each line with the corresponding ledger entry using amount and date.</li><li><strong>Resolve differences</strong><br>Add missing entries, correct amounts or remove duplicates, then recheck the difference list.</li><li><strong>Close the period</strong><br>Once the difference is acceptable, mark the period reconciled.</li></ol></section>\n<section id=\"faq\"><h2>Frequently asked questions</h2><div class=\"faq-item\"><h3>Do I need to import a bank file?</h3><p>You can work from statement lines entered in the reconciliation view. Check your plan for any available import helpers.</p></div><div class=\"faq-item\"><h3>What if two entries have the same amount?</h3><p>Use date and narration to disambiguate. Avoid matching a line twice.</p></div><div class=\"faq-item\"><h3>Can I reconcile cash?</h3><p>Use the same approach with the cash ledger if it is enabled in your workspace.</p></div></section>\n",
+    "faq": [
+      {
+        "q": "Do I need to import a bank file?",
+        "answer": "You can work from statement lines entered in the reconciliation view. Check your plan for any available import helpers."
+      },
+      {
+        "q": "What if two entries have the same amount?",
+        "answer": "Use date and narration to disambiguate. Avoid matching a line twice."
+      },
+      {
+        "q": "Can I reconcile cash?",
+        "answer": "Use the same approach with the cash ledger if it is enabled in your workspace."
+      }
+    ],
+    "related": [
+      "record-a-sales-invoice-with-gst",
+      "export-data-and-backups"
+    ],
+    "status": "published",
+    "publishedAt": 1795824000000,
+    "updatedAt": 1795824000000,
+    "order": 9
+  },
+  "manage-inventory-and-stock-items": {
+    "id": "manage-inventory-and-stock-items",
+    "slug": "manage-inventory-and-stock-items",
+    "title": "Manage inventory and stock items in UniTax Pro",
+    "category": "Accounting & GST",
+    "description": "Track stock items, HSN codes and quantities, and understand the inventory return reports available on paid plans.",
+    "keywords": "UniTax Pro inventory, stock items, HSN code, inventory return, stock report",
+    "audience": "all",
+    "readTime": "2 min read",
+    "author": "UniTax Pro Support Team",
+    "htmlContent": "<p class=\"lead\">Inventory works best when each item has a clear name, HSN/SAC code, unit and GST rate. Purchases and sales then update stock consistently.</p>\n<section id=\"item-master-essentials\"><h2>Item master essentials</h2><p>Set the item name, unit, HSN/SAC code and tax rate when you create the stock item. Changing a rate later affects future transactions, not historical vouchors.</p></section>\n<section id=\"paid-inventory-reports\"><h2>Paid inventory reports</h2><p>Inventory return and related reports are part of the paid module set. They are available while an active trial or paid license is in place and your role permits them.</p></section>\n<section id=\"steps\"><h2>Step by step</h2><ol class=\"steps\"><li><strong>Create stock items</strong><br>Add each product or service in <strong>Masters &gt; Stock Items</strong> with the correct HSN/SAC code and rate.</li><li><strong>Record purchases</strong><br>Enter purchase vouchers so stock increases with the quantity received.</li><li><strong>Record sales</strong><br>Enter sales invoices so stock reduces with the quantity supplied.</li><li><strong>Review stock reports</strong><br>Open the stock or inventory report to check closing quantities and values.</li></ol></section>\n<section id=\"faq\"><h2>Frequently asked questions</h2><div class=\"faq-item\"><h3>Why is my closing stock negative?</h3><p>Check for sales recorded without a corresponding purchase, or a quantity entered incorrectly.</p></div><div class=\"faq-item\"><h3>Can I change an HSN code?</h3><p>Yes. Update the stock item master and verify that future reports use the new code.</p></div><div class=\"faq-item\"><h3>Are inventory reports free?</h3><p>Some inventory reports are paid modules. An active trial or paid license unlocks them for authorized roles.</p></div></section>\n",
+    "faq": [
+      {
+        "q": "Why is my closing stock negative?",
+        "answer": "Check for sales recorded without a corresponding purchase, or a quantity entered incorrectly."
+      },
+      {
+        "q": "Can I change an HSN code?",
+        "answer": "Yes. Update the stock item master and verify that future reports use the new code."
+      },
+      {
+        "q": "Are inventory reports free?",
+        "answer": "Some inventory reports are paid modules. An active trial or paid license unlocks them for authorized roles."
+      }
+    ],
+    "related": [
+      "add-company-ledger-stock-and-project-masters",
+      "record-a-sales-invoice-with-gst",
+      "module-locked-or-permission-denied"
+    ],
+    "status": "published",
+    "publishedAt": 1795824000000,
+    "updatedAt": 1795824000000,
+    "order": 10
+  },
+  "set-up-voucher-approval-workflow": {
+    "id": "set-up-voucher-approval-workflow",
+    "slug": "set-up-voucher-approval-workflow",
+    "title": "Set up a voucher approval workflow",
+    "category": "Team & access",
+    "description": "Route vouchers through approvers so transactions are reviewed before they are considered final.",
+    "keywords": "UniTax Pro approval workflow, voucher approval, approver, approval management, multi level approval",
+    "audience": "all",
+    "readTime": "2 min read",
+    "author": "UniTax Pro Support Team",
+    "htmlContent": "<p class=\"lead\">Approval workflows add a review step to transactions. They are useful when the person recording an entry is not the person authorising it.</p>\n<section id=\"where-approvals-are-configured\"><h2>Where approvals are configured</h2><p>Approval settings live in the workspace under the approval management area. Paid plans and an authorized administrator role are required to configure and manage workflows.</p></section>\n<section id=\"design-a-simple-flow\"><h2>Design a simple flow</h2><p>Start with one approver for high-value vouchers. Add additional levels only when your process genuinely needs them; long chains slow daily work.</p></section>\n<section id=\"steps\"><h2>Step by step</h2><ol class=\"steps\"><li><strong>Open approval management</strong><br>Sign in with an authorized owner or administrator account and open <strong>Approval Management</strong>.</li><li><strong>Define approval rules</strong><br>Choose which voucher types and amounts require approval.</li><li><strong>Assign approvers</strong><br>Select the members who can approve each rule.</li><li><strong>Test with a voucher</strong><br>Record a test voucher and confirm it reaches the approver queue.</li><li><strong>Approve or reject</strong><br>Review the details and record a decision. Approved entries move forward; rejected entries return for correction.</li></ol></section>\n<section id=\"faq\"><h2>Frequently asked questions</h2><div class=\"faq-item\"><h3>Can a member approve their own voucher?</h3><p>That depends on your rules. Avoid self-approval for better control.</p></div><div class=\"faq-item\"><h3>What happens to rejected vouchers?</h3><p>They stay available for correction and can be resubmitted after the issue is fixed.</p></div><div class=\"faq-item\"><h3>Is approval management available on the free plan?</h3><p>It is a paid module. An active trial or paid license and an authorized role are required.</p></div></section>\n",
+    "faq": [
+      {
+        "q": "Can a member approve their own voucher?",
+        "answer": "That depends on your rules. Avoid self-approval for better control."
+      },
+      {
+        "q": "What happens to rejected vouchers?",
+        "answer": "They stay available for correction and can be resubmitted after the issue is fixed."
+      },
+      {
+        "q": "Is approval management available on the free plan?",
+        "answer": "It is a paid module. An active trial or paid license and an authorized role are required."
+      }
+    ],
+    "related": [
+      "add-team-members-and-permissions",
+      "understand-user-roles-and-module-access",
+      "module-locked-or-permission-denied"
+    ],
+    "status": "published",
+    "publishedAt": 1795824000000,
+    "updatedAt": 1795824000000,
+    "order": 11
+  },
+  "add-team-members-and-permissions": {
+    "id": "add-team-members-and-permissions",
+    "slug": "add-team-members-and-permissions",
+    "title": "Add team members and assign permissions",
+    "category": "Team & access",
+    "description": "Invite members into a multi-user workspace and control exactly which modules and actions each role can use.",
+    "keywords": "UniTax Pro add member, team access, permission matrix, user roles, multi user license, administrator",
+    "audience": "all",
+    "readTime": "2 min read",
+    "author": "UniTax Pro Support Team",
+    "htmlContent": "<p class=\"lead\">A paid multi-user license promotes the workspace owner to administrator. The administrator can add members and assign one of seven role levels with action-scoped controls.</p>\n<section id=\"who-can-add-members\"><h2>Who can add members</h2><p>Only an authorized administrator with an active multi-user license or trial can open User Admin Control Panel and manage the member list.</p></section>\n<section id=\"permission-matrix\"><h2>Permission matrix</h2><p>Roles set a baseline; the permission matrix refines it. Use the narrowest access that lets a person do their job, and review it when responsibilities change.</p></section>\n<section id=\"steps\"><h2>Step by step</h2><ol class=\"steps\"><li><strong>Open User Admin Control Panel</strong><br>Sign in as the owner or administrator and open <strong>Utilities &gt; User Admin Control Panel</strong>.</li><li><strong>Add a member</strong><br>Enter the member's name and email, then choose a role level.</li><li><strong>Set module permissions</strong><br>Use the permission matrix to allow or block specific modules and actions.</li><li><strong>Confirm the invite</strong><br>Save the member. The member signs in with their own email and OTP.</li><li><strong>Review access</strong><br>Periodically check that roles and permissions still match each person's work.</li></ol></section>\n<section id=\"faq\"><h2>Frequently asked questions</h2><div class=\"faq-item\"><h3>Can a standard account add members?</h3><p>No. Team access requires an active multi-user license or an active premium trial.</p></div><div class=\"faq-item\"><h3>Can I change a member's role later?</h3><p>Yes. Open the member record, change the role or matrix entry, and save.</p></div><div class=\"faq-item\"><h3>Can a suspended member sign in?</h3><p>No. Deactivated or suspended people and workspaces are blocked at sign-in.</p></div></section>\n",
+    "faq": [
+      {
+        "q": "Can a standard account add members?",
+        "answer": "No. Team access requires an active multi-user license or an active premium trial."
+      },
+      {
+        "q": "Can I change a member's role later?",
+        "answer": "Yes. Open the member record, change the role or matrix entry, and save."
+      },
+      {
+        "q": "Can a suspended member sign in?",
+        "answer": "No. Deactivated or suspended people and workspaces are blocked at sign-in."
+      }
+    ],
+    "related": [
+      "understand-user-roles-and-module-access",
+      "set-up-voucher-approval-workflow",
+      "purchase-or-upgrade-your-plan"
+    ],
+    "status": "published",
+    "publishedAt": 1795824000000,
+    "updatedAt": 1795824000000,
+    "order": 12
+  },
+  "understand-user-roles-and-module-access": {
+    "id": "understand-user-roles-and-module-access",
+    "slug": "understand-user-roles-and-module-access",
+    "title": "Understand user roles and module access",
+    "category": "Team & access",
+    "description": "How standard users, administrators and role levels determine which UniTax Pro modules a person can open.",
+    "keywords": "UniTax Pro user roles, administrator, standard user, module access, role based permissions",
+    "audience": "all",
+    "readTime": "2 min read",
+    "author": "UniTax Pro Support Team",
+    "htmlContent": "<p class=\"lead\">UniTax Pro separates identity, role and license. All three matter when deciding whether a module opens for a person.</p>\n<section id=\"identity-and-role\"><h2>Identity and role</h2><p>Your email identifies you. Your role describes your default authority, such as standard user or administrator. A paid license or active trial can promote an owner's effective access without changing the stored role record.</p></section>\n<section id=\"license-and-paid-modules\"><h2>License and paid modules</h2><p>Paid-only modules open when the workspace has an active trial or paid license and the signed-in person is authorized. Without that, the module stays locked even if the person can sign in.</p></section>\n<section id=\"steps\"><h2>Step by step</h2><ol class=\"steps\"><li><strong>Check your plan</strong><br>Confirm whether the workspace has an active trial or paid license.</li><li><strong>Check your role</strong><br>Ask the owner which role is assigned to your member record.</li><li><strong>Check the matrix</strong><br>Review the permission matrix entry for your role.</li><li><strong>Request a change</strong><br>If access is wrong, ask the owner or administrator to update the member record.</li></ol></section>\n<section id=\"faq\"><h2>Frequently asked questions</h2><div class=\"faq-item\"><h3>Why can I sign in but not open a report?</h3><p>The report may be a paid module, or your role may not include it. Both conditions must be satisfied.</p></div><div class=\"faq-item\"><h3>Does role change require a new login?</h3><p>Sign out and sign in again so the refreshed permissions are applied to your session.</p></div><div class=\"faq-item\"><h3>Who is an administrator?</h3><p>The workspace owner with the paid license or an active trial, plus any person explicitly given administrator authority by the owner.</p></div></section>\n",
+    "faq": [
+      {
+        "q": "Why can I sign in but not open a report?",
+        "answer": "The report may be a paid module, or your role may not include it. Both conditions must be satisfied."
+      },
+      {
+        "q": "Does role change require a new login?",
+        "answer": "Sign out and sign in again so the refreshed permissions are applied to your session."
+      },
+      {
+        "q": "Who is an administrator?",
+        "answer": "The workspace owner with the paid license or an active trial, plus any person explicitly given administrator authority by the owner."
+      }
+    ],
+    "related": [
+      "add-team-members-and-permissions",
+      "module-locked-or-permission-denied",
+      "start-your-free-trial"
+    ],
+    "status": "published",
+    "publishedAt": 1795824000000,
+    "updatedAt": 1795824000000,
+    "order": 13
+  },
+  "purchase-or-upgrade-your-plan": {
+    "id": "purchase-or-upgrade-your-plan",
+    "slug": "purchase-or-upgrade-your-plan",
+    "title": "Purchase or upgrade your UniTax Pro plan",
+    "category": "Billing & plans",
+    "description": "Understand what a paid multi-user license unlocks and how to move from the standard plan or an expired trial.",
+    "keywords": "UniTax Pro pricing, purchase plan, upgrade license, multi user plan, buy subscription India",
+    "audience": "all",
+    "readTime": "2 min read",
+    "author": "UniTax Pro Support Team",
+    "htmlContent": "<p class=\"lead\">A paid plan is needed when you want a shared workspace with team governance and paid modules. The standard account remains free for individual use.</p>\n<section id=\"what-the-paid-license-adds\"><h2>What the paid license adds</h2><p>An active multi-user license promotes the owner to administrator and unlocks paid modules such as User Admin Control Panel, approval management, GSTR-1, inventory returns, reconciliation, statutory reports and paid utilities.</p></section>\n<section id=\"how-to-proceed\"><h2>How to proceed</h2><p>Use the Premium access link on the home page or contact the UniTax Pro team for plan details and purchase guidance. Activation is applied to the owner's workspace.</p></section>\n<section id=\"steps\"><h2>Step by step</h2><ol class=\"steps\"><li><strong>Confirm the owner email</strong><br>The license must be applied to the workspace owner's identity.</li><li><strong>Review plan details</strong><br>Open <strong>Premium access</strong> from the home page or write to prounitax@gmail.com.</li><li><strong>Complete the purchase</strong><br>Follow the payment and confirmation instructions provided by the UniTax Pro team.</li><li><strong>Sign in again</strong><br>After activation, sign out and back in so the new license and role are applied.</li></ol></section>\n<section id=\"faq\"><h2>Frequently asked questions</h2><div class=\"faq-item\"><h3>Can I upgrade while the trial is active?</h3><p>Yes. Purchasing a plan avoids the access change when the trial ends.</p></div><div class=\"faq-item\"><h3>Does a license apply to every member?</h3><p>It applies to the workspace. Members still need roles and permissions assigned by the owner.</p></div><div class=\"faq-item\"><h3>Who receives purchase and license emails?</h3><p>The workspace owner receives automatic license and account emails.</p></div></section>\n",
+    "faq": [
+      {
+        "q": "Can I upgrade while the trial is active?",
+        "answer": "Yes. Purchasing a plan avoids the access change when the trial ends."
+      },
+      {
+        "q": "Does a license apply to every member?",
+        "answer": "It applies to the workspace. Members still need roles and permissions assigned by the owner."
+      },
+      {
+        "q": "Who receives purchase and license emails?",
+        "answer": "The workspace owner receives automatic license and account emails."
+      }
+    ],
+    "related": [
+      "start-your-free-trial",
+      "what-happens-when-trial-expires",
+      "add-team-members-and-permissions"
+    ],
+    "status": "published",
+    "publishedAt": 1795824000000,
+    "updatedAt": 1795824000000,
+    "order": 14
+  },
+  "what-happens-when-trial-expires": {
+    "id": "what-happens-when-trial-expires",
+    "slug": "what-happens-when-trial-expires",
+    "title": "What happens when your UniTax Pro trial expires",
+    "category": "Billing & plans",
+    "description": "The trial ends automatically, paid modules lock and your data stays safe. Learn what changes on expiry.",
+    "keywords": "UniTax Pro trial expired, trial expiry, trial ended, premium trial expired, downgrade plan",
+    "audience": "all",
+    "readTime": "2 min read",
+    "author": "UniTax Pro Support Team",
+    "htmlContent": "<p class=\"lead\">Trial expiry is automatic. It changes access, not your records. The workspace moves back to the standard plan on the expiry date.</p>\n<section id=\"what-changes\"><h2>What changes</h2><p>The owner no longer receives trial-based administrator access. Paid-only routes lock again until a plan is active. Standard modules continue to work.</p></section>\n<section id=\"what-stays-the-same\"><h2>What stays the same</h2><p>Masters, transactions, reports, members and permissions remain in the workspace. Nothing is deleted when a trial ends.</p></section>\n<section id=\"steps\"><h2>Step by step</h2><ol class=\"steps\"><li><strong>Check the trial chip</strong><br>The workspace shows the trial status and remaining days while it is active.</li><li><strong>Review paid work</strong><br>Finish any work that depends on paid modules before the expiry date.</li><li><strong>Purchase a plan</strong><br>If you want to keep paid access, open <strong>Premium access</strong> and choose a plan.</li><li><strong>Sign in again</strong><br>After purchase, sign out and sign in again to refresh the license state.</li></ol></section>\n<section id=\"faq\"><h2>Frequently asked questions</h2><div class=\"faq-item\"><h3>Can the trial be restarted?</h3><p>No. The trial is a one-time benefit per eligible owner.</p></div><div class=\"faq-item\"><h3>Will my invoices disappear?</h3><p>No. Expiry only affects access to paid modules. Your data remains intact.</p></div><div class=\"faq-item\"><h3>Do members lose access?</h3><p>Members keep the roles assigned by the owner, but paid modules become locked for everyone until a license is active.</p></div></section>\n",
+    "faq": [
+      {
+        "q": "Can the trial be restarted?",
+        "answer": "No. The trial is a one-time benefit per eligible owner."
+      },
+      {
+        "q": "Will my invoices disappear?",
+        "answer": "No. Expiry only affects access to paid modules. Your data remains intact."
+      },
+      {
+        "q": "Do members lose access?",
+        "answer": "Members keep the roles assigned by the owner, but paid modules become locked for everyone until a license is active."
+      }
+    ],
+    "related": [
+      "start-your-free-trial",
+      "purchase-or-upgrade-your-plan",
+      "module-locked-or-permission-denied"
+    ],
+    "status": "published",
+    "publishedAt": 1795824000000,
+    "updatedAt": 1795824000000,
+    "order": 15
+  },
+  "email-alerts-and-notifications": {
+    "id": "email-alerts-and-notifications",
+    "slug": "email-alerts-and-notifications",
+    "title": "Email alerts and workspace notifications",
+    "category": "Getting started",
+    "description": "Learn which messages UniTax Pro sends automatically and where to review workspace notifications.",
+    "keywords": "UniTax Pro email alerts, notifications, OTP email, license email, trial email, notification center",
+    "audience": "all",
+    "readTime": "2 min read",
+    "author": "UniTax Pro Support Team",
+    "htmlContent": "<p class=\"lead\">UniTax Pro sends account and security messages automatically. Promotional messages are separate and are composed by the owner or platform team.</p>\n<section id=\"automatic-messages\"><h2>Automatic messages</h2><p>Sign-in OTPs, password recovery, account security, license updates, trial updates and system notices are automatic. You do not need to create a campaign for them.</p></section>\n<section id=\"workspace-notifications\"><h2>Workspace notifications</h2><p>Workspace notifications appear inside the app and may link to the relevant module. Use the notification center to review them.</p></section>\n<section id=\"steps\"><h2>Step by step</h2><ol class=\"steps\"><li><strong>Use a monitored inbox</strong><br>Keep the email used for sign-in active so OTP and security messages arrive.</li><li><strong>Check spam if missing</strong><br>If a message does not appear, check spam or junk before requesting a new one.</li><li><strong>Open notification center</strong><br>Inside the workspace, open <strong>Notifications</strong> to read workspace alerts.</li><li><strong>Follow the link</strong><br>Use the link in a notification to open the related record or module.</li></ol></section>\n<section id=\"faq\"><h2>Frequently asked questions</h2><div class=\"faq-item\"><h3>Can I turn off OTP emails?</h3><p>No. Email verification is part of sign-in security.</p></div><div class=\"faq-item\"><h3>Are OTP codes stored in email logs?</h3><p>No. OTP codes and tokens are never written to logs or campaign records.</p></div><div class=\"faq-item\"><h3>Can I send promotional mail to all users?</h3><p>Promotional mail is composed through the platform Email Center and is logged per recipient.</p></div></section>\n",
+    "faq": [
+      {
+        "q": "Can I turn off OTP emails?",
+        "answer": "No. Email verification is part of sign-in security."
+      },
+      {
+        "q": "Are OTP codes stored in email logs?",
+        "answer": "No. OTP codes and tokens are never written to logs or campaign records."
+      },
+      {
+        "q": "Can I send promotional mail to all users?",
+        "answer": "Promotional mail is composed through the platform Email Center and is logged per recipient."
+      }
+    ],
+    "related": [
+      "create-account-and-verify-otp",
+      "otp-not-arriving"
+    ],
+    "status": "published",
+    "publishedAt": 1795824000000,
+    "updatedAt": 1795824000000,
+    "order": 16
+  },
+  "export-data-and-backups": {
+    "id": "export-data-and-backups",
+    "slug": "export-data-and-backups",
+    "title": "Export data and keep a reliable backup",
+    "category": "Getting started",
+    "description": "Use built-in exports and a simple backup routine to keep a copy of your UniTax Pro records.",
+    "keywords": "UniTax Pro export data, backup, download CSV, export report, data safety",
+    "audience": "all",
+    "readTime": "2 min read",
+    "author": "UniTax Pro Support Team",
+    "htmlContent": "<p class=\"lead\">Your records live in your workspace. Regular exports give you an independent copy for accounting review and disaster recovery.</p>\n<section id=\"what-to-export\"><h2>What to export</h2><p>Export master lists, transaction lists and key reports at least at period close. Keep the files in a secure location with restricted access.</p></section>\n<section id=\"good-backup-habits\"><h2>Good backup habits</h2><p>Use a clear file naming pattern with the workspace name and date. Store copies outside the browser and restrict access to people who need them.</p></section>\n<section id=\"steps\"><h2>Step by step</h2><ol class=\"steps\"><li><strong>Open the list or report</strong><br>Navigate to the master list, transaction list or report you want to preserve.</li><li><strong>Choose export</strong><br>Use the available export option to download the data.</li><li><strong>Name the file clearly</strong><br>Include the workspace, record type and period close date.</li><li><strong>Store securely</strong><br>Keep the file in an access-controlled folder or drive.</li></ol></section>\n<section id=\"faq\"><h2>Frequently asked questions</h2><div class=\"faq-item\"><h3>Does exporting change my data?</h3><p>No. Export only reads data and creates a downloadable file.</p></div><div class=\"faq-item\"><h3>Can I restore from an export?</h3><p>Exports are for reference. Ask the UniTax Pro team before attempting any bulk restore.</p></div><div class=\"faq-item\"><h3>Who should handle backups?</h3><p>The workspace owner or a trusted administrator with access to the relevant modules.</p></div></section>\n",
+    "faq": [
+      {
+        "q": "Does exporting change my data?",
+        "answer": "No. Export only reads data and creates a downloadable file."
+      },
+      {
+        "q": "Can I restore from an export?",
+        "answer": "Exports are for reference. Ask the UniTax Pro team before attempting any bulk restore."
+      },
+      {
+        "q": "Who should handle backups?",
+        "answer": "The workspace owner or a trusted administrator with access to the relevant modules."
+      }
+    ],
+    "related": [
+      "reconcile-bank-transactions",
+      "generate-gstr-1-report"
+    ],
+    "status": "published",
+    "publishedAt": 1795824000000,
+    "updatedAt": 1795824000000,
+    "order": 17
+  },
+  "otp-not-arriving": {
+    "id": "otp-not-arriving",
+    "slug": "otp-not-arriving",
+    "title": "OTP not arriving: quick fixes",
+    "category": "Troubleshooting",
+    "description": "What to check when a UniTax Pro sign-in or verification code does not reach your inbox.",
+    "keywords": "UniTax Pro OTP not received, no verification code, email code missing, cannot sign in OTP",
+    "audience": "all",
+    "readTime": "2 min read",
+    "author": "UniTax Pro Support Team",
+    "htmlContent": "<p class=\"lead\">Most OTP problems come from inbox filtering or a mistyped address. Work through these checks before requesting repeated codes.</p>\n<section id=\"check-the-address\"><h2>Check the address</h2><p>Confirm you entered the same email linked to your account. A spelling mistake sends the code to an address you do not monitor.</p></section>\n<section id=\"avoid-repeated-requests\"><h2>Avoid repeated requests</h2><p>Requesting several codes quickly can leave older codes invalid. Wait briefly, then request one fresh code and use that one.</p></section>\n<section id=\"steps\"><h2>Step by step</h2><ol class=\"steps\"><li><strong>Check spam and junk</strong><br>Look in spam, junk and any filtered folder for the message.</li><li><strong>Confirm the email</strong><br>Verify the address shown on the sign-in screen.</li><li><strong>Wait and retry</strong><br>Wait a minute, then request a new OTP and enter the newest code.</li><li><strong>Try another browser</strong><br>If the page behaves oddly, try a fresh browser window or clear site data for the site.</li><li><strong>Contact support</strong><br>If it still fails, write to prounitax@gmail.com with the email address and the time of the attempt.</li></ol></section>\n<section id=\"faq\"><h2>Frequently asked questions</h2><div class=\"faq-item\"><h3>Can I get the OTP by SMS?</h3><p>Email OTP is the standard verification method.</p></div><div class=\"faq-item\"><h3>Why did my code stop working?</h3><p>Codes expire. Use the newest code only.</p></div><div class=\"faq-item\"><h3>Will support ask for my OTP?</h3><p>No. Never share your OTP. The team only needs the email address and approximate time.</p></div></section>\n",
+    "faq": [
+      {
+        "q": "Can I get the OTP by SMS?",
+        "answer": "Email OTP is the standard verification method."
+      },
+      {
+        "q": "Why did my code stop working?",
+        "answer": "Codes expire. Use the newest code only."
+      },
+      {
+        "q": "Will support ask for my OTP?",
+        "answer": "No. Never share your OTP. The team only needs the email address and approximate time."
+      }
+    ],
+    "related": [
+      "create-account-and-verify-otp",
+      "reset-your-password"
+    ],
+    "status": "published",
+    "publishedAt": 1795824000000,
+    "updatedAt": 1795824000000,
+    "order": 18
+  },
+  "reset-your-password": {
+    "id": "reset-your-password",
+    "slug": "reset-your-password",
+    "title": "Reset your UniTax Pro password",
+    "category": "Troubleshooting",
+    "description": "Recover access safely with a verified email and a new strong password.",
+    "keywords": "UniTax Pro reset password, forgot password, change password, account recovery",
+    "audience": "all",
+    "readTime": "2 min read",
+    "author": "UniTax Pro Support Team",
+    "htmlContent": "<p class=\"lead\">Password recovery is tied to your verified email. If you no longer control that address, contact the UniTax Pro team for identity verification.</p>\n<section id=\"choose-a-strong-password\"><h2>Choose a strong password</h2><p>Use a long, unique password that you do not use on other sites. A phrase with mixed characters is easier to remember and harder to guess.</p></section>\n<section id=\"after-the-reset\"><h2>After the reset</h2><p>Sign in again with the new password and complete OTP verification. Review your workspace access if you changed roles recently.</p></section>\n<section id=\"steps\"><h2>Step by step</h2><ol class=\"steps\"><li><strong>Open sign in</strong><br>Go to the sign-in page and choose <strong>Forgot password</strong>.</li><li><strong>Enter your email</strong><br>Use the verified email linked to your UniTax Pro account.</li><li><strong>Verify with OTP</strong><br>Enter the code sent to your inbox.</li><li><strong>Set a new password</strong><br>Type and confirm a strong new password, then save it.</li><li><strong>Sign in again</strong><br>Use the new password and complete verification.</li></ol></section>\n<section id=\"faq\"><h2>Frequently asked questions</h2><div class=\"faq-item\"><h3>Can I change my password without recovery?</h3><p>Yes, from your profile settings while signed in.</p></div><div class=\"faq-item\"><h3>What if I lost access to my email?</h3><p>Write to prounitax@gmail.com with proof of identity so the team can help safely.</p></div><div class=\"faq-item\"><h3>Does a reset affect my workspace permissions?</h3><p>No. Your roles and permissions stay the same.</p></div></section>\n",
+    "faq": [
+      {
+        "q": "Can I change my password without recovery?",
+        "answer": "Yes, from your profile settings while signed in."
+      },
+      {
+        "q": "What if I lost access to my email?",
+        "answer": "Write to prounitax@gmail.com with proof of identity so the team can help safely."
+      },
+      {
+        "q": "Does a reset affect my workspace permissions?",
+        "answer": "No. Your roles and permissions stay the same."
+      }
+    ],
+    "related": [
+      "create-account-and-verify-otp",
+      "otp-not-arriving"
+    ],
+    "status": "published",
+    "publishedAt": 1795824000000,
+    "updatedAt": 1795824000000,
+    "order": 19
+  },
+  "module-locked-or-permission-denied": {
+    "id": "module-locked-or-permission-denied",
+    "slug": "module-locked-or-permission-denied",
+    "title": "Module locked or permission denied",
+    "category": "Troubleshooting",
+    "description": "Why a UniTax Pro module may not open and what to check before asking for access.",
+    "keywords": "UniTax Pro permission denied, module locked, access denied, paid module locked, user admin not available",
+    "audience": "all",
+    "readTime": "2 min read",
+    "author": "UniTax Pro Support Team",
+    "htmlContent": "<p class=\"lead\">A locked module usually means one of three things: no active paid access, an unauthorized role, or a missing permission matrix entry.</p>\n<section id=\"paid-modules\"><h2>Paid modules</h2><p>Approval Management, Task Assignment, GSTR-1, Inventory Return, Reconciliation, Statutory reports and User Admin Control Panel require an active trial or paid license.</p></section>\n<section id=\"role-and-matrix\"><h2>Role and matrix</h2><p>Even with a license, a person must have the right role and module permission. The owner or administrator controls these settings.</p></section>\n<section id=\"steps\"><h2>Step by step</h2><ol class=\"steps\"><li><strong>Check plan status</strong><br>Confirm the workspace trial is active or a paid license has been applied.</li><li><strong>Check your role</strong><br>Ask the owner which role is assigned to your member record.</li><li><strong>Refresh your session</strong><br>Sign out and sign in again after any role, license or permission change.</li><li><strong>Ask the owner</strong><br>If the plan and role are correct, ask the owner to review the permission matrix.</li></ol></section>\n<section id=\"faq\"><h2>Frequently asked questions</h2><div class=\"faq-item\"><h3>Why does User Admin show an access message?</h3><p>It requires both an active multi-user license or trial and an authorized administrator role.</p></div><div class=\"faq-item\"><h3>Can a member open paid reports?</h3><p>Only if the workspace has paid access and the member's role and matrix allow it.</p></div><div class=\"faq-item\"><h3>Will a page refresh unlock it?</h3><p>Only after the underlying plan or permission has changed and you have signed in again.</p></div></section>\n",
+    "faq": [
+      {
+        "q": "Why does User Admin show an access message?",
+        "answer": "It requires both an active multi-user license or trial and an authorized administrator role."
+      },
+      {
+        "q": "Can a member open paid reports?",
+        "answer": "Only if the workspace has paid access and the member's role and matrix allow it."
+      },
+      {
+        "q": "Will a page refresh unlock it?",
+        "answer": "Only after the underlying plan or permission has changed and you have signed in again."
+      }
+    ],
+    "related": [
+      "understand-user-roles-and-module-access",
+      "add-team-members-and-permissions",
+      "what-happens-when-trial-expires"
+    ],
+    "status": "published",
+    "publishedAt": 1795824000000,
+    "updatedAt": 1795824000000,
+    "order": 20
+  }
+}

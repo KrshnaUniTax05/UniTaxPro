@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://cdn.sheetjs.com https://www.gstatic.com https://script.google.com https://script.googleusercontent.com https://apis.google.com https://www.google.com https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' data: https://cdn.jsdelivr.net https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://*.googleapis.com https://securetoken.googleapis.com https://identitytoolkit.googleapis.com https://ipwho.is https://ipapi.co https://freeipapi.com https://free.freeipapi.com https://ipify.org https://*.ipify.org https://apis.google.com https://www.google.com; frame-src 'self' https://*.firebaseapp.com https://*.google.com;">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniTax Pro Help Center - Guides, FAQs and GST tutorials</title>
+    <meta name="description" content="Step-by-step UniTax Pro guides for account setup, GST invoicing, GSTR-1, inventory, team access, plans and troubleshooting. All help content is loaded from the UniTax Pro server.">
+    <meta name="keywords" content="UniTax Pro help center, UniTax Pro guides, GST software help, UniTax Pro FAQ, UniTax Pro tutorials">
+    <meta name="author" content="UniTax Pro">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <meta name="theme-color" content="#0052ea">
+    <link rel="canonical" href="https://krshnaunitax05.github.io/UniTaxPro/help/">
+    <link rel="icon" type="image/png" href="../assets/img/logo.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="UniTax Pro">
+    <meta property="og:title" content="UniTax Pro Help Center - Guides, FAQs and GST tutorials">
+    <meta property="og:description" content="Server-published help guides for every part of UniTax Pro.">
+    <meta property="og:url" content="https://krshnaunitax05.github.io/UniTaxPro/help/">
+    <meta property="og:image" content="https://krshnaunitax05.github.io/UniTaxPro/assets/img/logo.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link integrity="sha384-nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ" crossorigin="anonymous" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="help.css?v=20261128v43">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "UniTax Pro Help Center",
+      "description": "Server-published guides, FAQs and tutorials for UniTax Pro.",
+      "url": "https://krshnaunitax05.github.io/UniTaxPro/help/",
+      "inLanguage": "en-IN",
+      "provider": { "@type": "Organization", "name": "UniTax Pro", "email": "prounitax@gmail.com" }
+    }
+    </script>
+</head>
+<body>
+<header class="site-header">
+    <div class="help-container">
+        <a class="brand" href="../index.html" aria-label="UniTax Pro home">
+            <span class="brand-tile"><img src="../assets/img/logo.png" alt="UniTax Pro logo"></span>
+            <span>UniTax <span class="pro">Pro</span></span>
+        </a>
+        <nav class="nav-links" aria-label="Help navigation">
+            <a href="../index.html">Home</a>
+            <a href="index.html" class="primary">Help Center</a>
+            <a href="../login.html">Sign in</a>
+        </nav>
+    </div>
+</header>
+
+<div id="helpHome">
+    <section class="help-hero">
+        <div class="help-container">
+            <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> <span>&rsaquo;</span> <span>Help Center</span></nav>
+            <span class="eyebrow">UniTax Pro Help Center</span>
+            <h1>Answers for every step of your work.</h1>
+            <p class="lead">Practical guides for setting up your workspace, recording GST transactions, managing your team and fixing common issues. Every guide is published from the UniTax Pro server, so you always see the current version.</p>
+            <div class="search-wrap">
+                <span class="search-icon" aria-hidden="true">&#128269;</span>
+                <input id="helpSearch" type="search" placeholder="Search guides, for example: GSTR-1, add member, OTP, trial expiry" aria-label="Search help articles" autocomplete="off">
+            </div>
+            <div class="search-hint" id="helpStatus">Connecting to the help server...</div>
+        </div>
+    </section>
+    <main class="help-container">
+        <div id="helpGroups"></div>
+        <div class="no-results" id="helpNoResults">No guides matched that search. Try a shorter term, or write to <a href="mailto:prounitax@gmail.com">prounitax@gmail.com</a>.</div>
+        <section class="section" id="popular-faq">
+            <div class="section-title">Quick answers</div>
+            <div class="section-sub">Short answers from the current published guides.</div>
+            <div id="helpFaq"></div>
+        </section>
+        <section class="cta-band">
+            <h2>Cannot find what you need?</h2>
+            <p>Send a short note to the UniTax Pro team with your workspace email and the question. We will point you to the right guide or help directly.</p>
+            <a class="btn btn-solid" href="mailto:prounitax@gmail.com?subject=UniTax%20Pro%20help%20request">Ask the team</a>
+            <a class="btn btn-ghost" href="../index.html" style="margin-left:8px">Back to home</a>
+        </section>
+    </main>
+</div>
+
+<div id="helpArticleView" class="d-none">
+    <main class="help-container" style="padding-top:28px">
+        <nav class="breadcrumb" aria-label="Breadcrumb" id="articleBreadcrumb">
+            <a href="../index.html">Home</a> <span>&rsaquo;</span>
+            <a href="index.html">Help Center</a> <span>&rsaquo;</span>
+            <span>Article</span>
+        </nav>
+        <div class="article-layout">
+            <article class="article">
+                <span class="eyebrow" id="articleCategory">Guide</span>
+                <h1 id="articleTitle">Loading article...</h1>
+                <p class="lead" id="articleIntro"></p>
+                <div class="article-meta" id="articleMeta"></div>
+                <div class="article-actions">
+                    <button class="btn btn-ghost btn-sm" onclick="window.helpBack()"><i class="bi bi-arrow-left me-1"></i>All guides</button>
+                    <button class="btn btn-ghost btn-sm" onclick="window.helpPrint()"><i class="bi bi-printer me-1"></i>Print</button>
+                    <button class="btn btn-ghost btn-sm" onclick="window.helpCopyLink()"><i class="bi bi-link-45deg me-1"></i>Copy link</button>
+                </div>
+                <div id="articleBody" class="help-loading">Loading current article from the UniTax Pro server...</div>
+                <section id="relatedSection" class="d-none">
+                    <h2>Related guides</h2>
+                    <div class="grid" id="relatedGrid"></div>
+                </section>
+                <section class="cta-band">
+                    <h2>Still need a hand?</h2>
+                    <p>If this guide did not solve your issue, write to the UniTax Pro team with your workspace email and a short description of the problem.</p>
+                    <a class="btn btn-solid" href="mailto:prounitax@gmail.com?subject=Help%20Center%20question">Contact support</a>
+                    <button class="btn btn-ghost" onclick="window.helpBack()">Back to Help Center</button>
+                </section>
+            </article>
+            <aside class="sidebar" aria-label="On this page">
+                <h4>On this page</h4>
+                <div id="articleToc"></div>
+                <div class="divider"></div>
+                <a href="index.html">&larr; All help articles</a>
+                <a href="../login.html">Sign in to your workspace</a>
+            </aside>
+        </div>
+    </main>
+</div>
+
+<footer class="site-footer">
+    <div class="help-container">
+        <span>&copy; 2026 UniTax Pro. All rights reserved.</span>
+        <a href="../index.html">Home</a>
+        <a href="index.html">Help Center</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../terms.html">Terms</a>
+        <a href="mailto:prounitax@gmail.com">Contact support</a>
+        <span class="spacer"></span>
+        <span>Built for clarity. Designed for growth.</span>
+    </div>
+</footer>
+
+<script integrity="sha384-b1CWci0SaI05xAJao7+U+7e+gNKOl4vZnNQHy/DYL4qnfACkhq8nV/8rasGUskSc" crossorigin="anonymous" src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
+<script integrity="sha384-QAc3pS3sfGk9mHjXEBpevEoSqhGjkiX0CWePCfJ57TMUfPYqBnIMBdP9eruNAXlH" crossorigin="anonymous" src="https://www.gstatic.com/firebasejs/11.10.0/firebase-database-compat.js"></script>
+<script src="../assets/js/paths.js"></script>
+<script src="../assets/js/firebase-config.js?v=20261128v40"></script>
+<script src="help-client.js?v=20261128v42"></script>
+</body>
+</html>

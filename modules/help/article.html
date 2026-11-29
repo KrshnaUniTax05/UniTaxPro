@@ -250,6 +250,35 @@
     const fallbackList = document.getElementById('kb_fallback_list');
     const feedbackWidget = document.getElementById('kb_feedback_widget');
 
+    // Only published Firebase RTDB nodes are rendered. Strip hard-coded page
+    // wrappers, comments and active tags from the server node before injection.
+    function safeArticleHtml(value) {
+        let html = String(value == null ? '' : value).replace(/<!--[\s\S]*?-->/g, '');
+        if (!html) return '';
+        let doc;
+        try { doc = new DOMParser().parseFromString(html, 'text/html'); }
+        catch (e) { return String(value || '').replace(/<[^>]+>/g, ' '); }
+        Array.prototype.slice.call(doc.body.querySelectorAll(
+            'script,style,link,meta,base,iframe,object,embed,form,input,button,select,textarea,svg,math,noscript,template'
+        )).forEach(el => el.remove());
+        Array.prototype.slice.call(doc.body.querySelectorAll('*')).forEach(el => {
+            Array.prototype.slice.call(el.attributes).forEach(attr => {
+                const name = attr.name.toLowerCase();
+                const val = String(attr.value || '').trim().toLowerCase();
+                if (name.indexOf('on') === 0 || name === 'style' || name === 'srcdoc' ||
+                    ((name === 'href' || name === 'src') && /^(javascript|data):/.test(val))) {
+                    el.removeAttribute(attr.name);
+                }
+            });
+        });
+        Array.prototype.slice.call(doc.body.querySelectorAll('a')).forEach(a => {
+            if (!a.getAttribute('href')) return;
+            a.setAttribute('target', '_blank');
+            a.setAttribute('rel', 'noopener noreferrer');
+        });
+        return doc.body.innerHTML;
+    }
+
     window.printArticle = function() {
         window.print();
     };
@@ -316,28 +345,13 @@
         try {
             let data = null;
 
-            // 1. Direct fetch from PlatformMaster/KnowledgeBase
+            // The Help Center reads only published nodes from HelpCenter/Articles.
+            // No hard-coded article body or alternate admin node is used.
             try {
-                const snap = await db.ref(`PlatformMaster/KnowledgeBase/${articleId}`).once('value');
+                const snap = await db.ref(`HelpCenter/Articles/${articleId}`).once('value');
                 data = snap.val();
             } catch (e) {}
 
-            // 2. Direct fetch with/without leading hyphen
-            if (!data) {
-                try {
-                    const altId = articleId.startsWith('-') ? articleId.substring(1) : ('-' + articleId);
-                    const snap = await db.ref(`PlatformMaster/KnowledgeBase/${altId}`).once('value');
-                    data = snap.val();
-                } catch (e) {}
-            }
-
-            // 3. Direct fetch from HelpCenter/Articles
-            if (!data) {
-                try {
-                    const snap = await db.ref(`HelpCenter/Articles/${articleId}`).once('value');
-                    data = snap.val();
-                } catch (e) {}
-            }
             if (!data) {
                 try {
                     const altId = articleId.startsWith('-') ? articleId.substring(1) : ('-' + articleId);
@@ -346,14 +360,13 @@
                 } catch (e) {}
             }
 
-            // 4. Comprehensive scan across PlatformMaster/KnowledgeBase by id, slug, key or title
             if (!data) {
                 try {
-                    const allSnap = await db.ref('PlatformMaster/KnowledgeBase').once('value');
+                    const allSnap = await db.ref('HelpCenter/Articles').once('value');
                     const all = allSnap.val() || {};
                     const cleanQuery = articleId.replace(/^-/, '').toLowerCase();
                     for (const [k, v] of Object.entries(all)) {
-                        if (!v) continue;
+                        if (!v || String(v.status || 'published').toLowerCase() !== 'published') continue;
                         const kClean = k.replace(/^-/, '').toLowerCase();
                         const vId = (v.id || '').replace(/^-/, '').toLowerCase();
                         const vSlug = (v.slug || '').toLowerCase();
@@ -366,25 +379,7 @@
                 } catch (e) {}
             }
 
-            // 5. Comprehensive scan across HelpCenter/Articles
-            if (!data) {
-                try {
-                    const allSnap2 = await db.ref('HelpCenter/Articles').once('value');
-                    const all2 = allSnap2.val() || {};
-                    const cleanQuery = articleId.replace(/^-/, '').toLowerCase();
-                    for (const [k, v] of Object.entries(all2)) {
-                        if (!v) continue;
-                        const kClean = k.replace(/^-/, '').toLowerCase();
-                        const vId = (v.id || '').replace(/^-/, '').toLowerCase();
-                        const vSlug = (v.slug || '').toLowerCase();
-                        const vTitle = (v.title || '').toLowerCase();
-                        if (k === articleId || kClean === cleanQuery || vId === cleanQuery || vSlug === cleanQuery || vSlug === articleId.toLowerCase() || vTitle === articleId.toLowerCase()) {
-                            data = v;
-                            break;
-                        }
-                    }
-                } catch (e) {}
-            }
+            if (data && String(data.status || 'published').toLowerCase() !== 'published') data = null;
 
             if (!data) {
                 if (loadingEl) loadingEl.style.display = 'none';
@@ -418,7 +413,7 @@
 
             // Inject Authored HTML Content
             if (contentEl) {
-                contentEl.innerHTML = data.htmlContent || '<p class="text-muted">No content authored for this article.</p>';
+                contentEl.innerHTML = safeArticleHtml(data.htmlContent) || '<p class="text-muted">No content authored for this article.</p>';
                 contentEl.style.display = 'block';
             }
             
@@ -444,15 +439,11 @@
         if (feedbackWidget) feedbackWidget.style.display = 'none';
 
         try {
-            let snap = await db.ref('PlatformMaster/KnowledgeBase').once('value');
-            let articles = snap.val() || {};
-
-            if (Object.keys(articles).length === 0) {
-                let snap2 = await db.ref('HelpCenter/Articles').once('value');
-                articles = snap2.val() || {};
-            }
-
-            const list = Object.entries(articles).reverse();
+            const snap = await db.ref('HelpCenter/Articles').once('value');
+            const articles = snap.val() || {};
+            const list = Object.entries(articles).filter(([id, art]) =>
+                art && String(art.status || 'published').toLowerCase() === 'published'
+            ).reverse();
 
             if (loadingEl) loadingEl.style.display = 'none';
             if (contentEl) contentEl.style.display = 'none';

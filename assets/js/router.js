@@ -244,7 +244,7 @@ const UniTaxRouter = {
 
         // --- ADMINISTRATION & UTILITIES ---
         'utilities/useradmincontrolpanel': {
-            path: 'modules/utilities/useradmincontrolpanel.html',
+            path: 'modules/utilities/useradmincontrolpanel.html?v=20261128v36',
             title: 'User Administration Control Panel',
             category: 'Administration',
             icon: 'bi-shield-lock-fill',
@@ -391,22 +391,28 @@ const UniTaxRouter = {
 
         // Route Guard: Authentication Check (Bypass for Help Center & Tutorials: everyone can view, read, and access without restriction)
         const isHelpRoute = cleanPath.startsWith('help') || cleanPath.includes('help');
-        const userId = localStorage.getItem('workspaceUserId') || localStorage.getItem('userloginid') || localStorage.getItem('currentUser') || localStorage.getItem('userEmail');
-        if (!isHelpRoute && !userId && !window.location.pathname.endsWith('login.html')) {
+        const authUser = (typeof firebase !== 'undefined' && firebase.auth && firebase.auth().currentUser)
+            ? firebase.auth().currentUser
+            : null;
+        if (!isHelpRoute && !authUser && !window.location.pathname.endsWith('login.html')) {
             window.location.href = 'login.html';
             return;
         }
 
-        // Route Guard: Permission Check (Universal view access for help pages and transactions/edit)
+        // Route Guard: Permission Check. The verified server snapshot is the
+        // only authority; localStorage display values cannot open a module.
         if (!isHelpRoute && cleanPath !== 'transactions/edit' && window.UniTaxAuth && typeof UniTaxAuth.CanAccessModule === 'function') {
-            if (!UniTaxAuth.CanAccessModule(cleanPath)) {
+            if (window.UniTaxAuthZ && typeof UniTaxAuthZ.Fetch === 'function') {
+                try { await UniTaxAuthZ.Fetch(false); } catch (e) {}
+            }
+            if (!UniTaxAuth.CanAccessModule(cleanPath, true)) {
                 if (typeof App !== 'undefined' && App.UI && App.UI.Notify) {
                     App.UI.Notify('Access Denied', `You do not have permission to view [${cleanPath}].`, 'danger');
                 }
                 this.RenderAccessDenied(cleanPath);
                 return;
             }
-        }   
+        }
 
         // Deduplicate: Prevent redundant re-execution if already on this exact clean route with identical query params
         const paramKey = JSON.stringify(params || {});

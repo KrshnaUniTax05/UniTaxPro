@@ -25,25 +25,51 @@ const App = {
         this._isInitialized = true;
 
         try {
-            // 2. Authentication Guard — integrity-verified session cache
-            let keepSignedIn = localStorage.getItem('keepSignedIn') === 'true';
+            // 2. Authentication Guard — Firebase identity backed by the signed
+            // Apps Script session is the only authority. localStorage is restored
+            // from it for display, never used to decide who is signed in.
+            let serverSession = null;
+            try {
+                if (window.ServerSession) serverSession = await ServerSession.activateSaved();
+            } catch (e) { serverSession = null; }
+            if (!serverSession) {
+                this.ForceLogout('Your secure session is missing or invalid. Please sign in again.');
+                return;
+            }
+            const verified = (window.ServerSession && typeof ServerSession.verified === 'function')
+                ? await ServerSession.verified()
+                : null;
+            if (!verified) {
+                this.ForceLogout('Your secure session could not be verified. Please sign in again.');
+                return;
+            }
+
+            const signedUserId = String(verified.userId || '');
+            const signedWsId = String(verified.workspaceUserId || signedUserId);
+            localStorage.setItem('userloginid', signedUserId);
+            localStorage.setItem('workspaceUserId', signedWsId);
+            localStorage.setItem('workspaceId', signedWsId);
+            if (verified.email) localStorage.setItem('useremail_we', verified.email);
+
+            this.State.userId = signedWsId;
+            this.State.workspaceUserId = signedWsId;
+            this.State.currentuserId = signedUserId;
+            this.State.userName = localStorage.getItem('userName') || 'User';
+            this.State.userRole = localStorage.getItem('userrole') || 'operator';
+            this.State.workspaceId = signedWsId;
+
+            // SecureSession is a display cache only. It cannot change identity,
+            // workspace scope, or authorization.
             let verifiedSession = null;
             try {
-                if (window.SecureSession) {
-                    verifiedSession = await window.SecureSession.load();
-                }
+                if (window.SecureSession) verifiedSession = await window.SecureSession.load();
             } catch (e) { verifiedSession = null; }
-
-            if (keepSignedIn && verifiedSession) {
-                // Trust the cache, but restore it from the signed body so localStorage tampering is ignored.
+            if (verifiedSession) {
                 const s = verifiedSession;
-                localStorage.setItem('workspaceUserId', s.workspaceUserId || s.userId || '');
-                localStorage.setItem('workspaceId', s.workspaceId || '');
-                localStorage.setItem('userloginid', s.userId || '');
-                localStorage.setItem('userName', s.userName || localStorage.getItem('userName') || 'User');
-                localStorage.setItem('userrole', s.role || localStorage.getItem('userrole') || 'operator');
+                if (s.userName) localStorage.setItem('userName', s.userName);
                 if (s.designation) localStorage.setItem('designation', s.designation);
-                if (s.useremail_we !== undefined) localStorage.setItem('useremail_we', s.email || '');
+                if (s.email && !verified.email) localStorage.setItem('useremail_we', s.email);
+                if (s.role) localStorage.setItem('userrole', s.role);
                 if (s.masterControl) localStorage.setItem('masterControl', s.masterControl);
                 if (s.userType) localStorage.setItem('userType', s.userType);
                 if (s.userSource) localStorage.setItem('userSource', s.userSource);
@@ -54,36 +80,14 @@ const App = {
                 if (s.allowedLedger) localStorage.setItem('allowedLedger', s.allowedLedger);
                 if (s.assignedManagerId !== undefined) localStorage.setItem('assignedManagerId', s.assignedManagerId);
                 if (s.assignedManagerName !== undefined) localStorage.setItem('assignedManagerName', s.assignedManagerName);
-                // Reload the identity object used throughout the app
-                this.State.userId = localStorage.getItem('workspaceUserId') || localStorage.getItem('userloginid');
-                this.State.workspaceUserId = localStorage.getItem('workspaceUserId') || localStorage.getItem('userloginid');
-                this.State.currentuserId = localStorage.getItem('userloginid');
                 this.State.userName = localStorage.getItem('userName') || 'User';
                 this.State.userRole = localStorage.getItem('userrole') || 'operator';
-                this.State.workspaceId = localStorage.getItem('workspaceId') || '';
-            } else if (keepSignedIn && !verifiedSession) {
-                // Cache was tampered with or expired — wipe everything and force re-auth.
-                try { window.SecureSession.clear(); } catch (e) {}
-                ['workspaceUserId','workspaceId','userloginid','userName','useremail_we','designation','userrole',
-                 'workspaceOwnerName','masterControl','userType','userSource','postingLimit','canPostDirect','canBackdate',
-                 'allowedProfitCenter','allowedLedger','assignedManagerId','assignedManagerName','userVoucherApprovalFlow',
-                 'userPermissionsOverride','workspacePostingPeriod','keepSignedIn'].forEach(k => localStorage.removeItem(k));
-                sessionStorage.clear();
-                window.location.href = 'login.html?timeout=1&reason=' + encodeURIComponent('Session expired or was tampered with. Please sign in again.');
-                return;
-            } else {
-                // Normal boot without "Keep me signed in" — session storage carry-over
-                if (!localStorage.getItem('userloginid')) {
-                    window.location.href = 'login.html';
-                    return;
-                }
-                this.State.userId = localStorage.getItem('workspaceUserId') || localStorage.getItem('userloginid');
-                this.State.workspaceUserId = localStorage.getItem('workspaceUserId') || localStorage.getItem('userloginid');
-                this.State.currentuserId = localStorage.getItem('userloginid');
-                this.State.userName = localStorage.getItem('userName') || 'User';
-                this.State.userRole = localStorage.getItem('userrole') || 'operator';
-                this.State.workspaceId = localStorage.getItem('workspaceId') || '';
             }
+
+            // 2b. Server-authoritative license check. A stale browser cache must
+            // not keep premium/admin features alive after a trial expires.
+            await this.EnforceServerLicense(verifiedSession);
+            this.UpdateTrialStatus();
 
             // 3. Global Error Boundary
             this.InitErrorBoundary();
@@ -106,6 +110,12 @@ const App = {
                 if (window.UniTaxAuthZ && typeof UniTaxAuthZ.Install === 'function') {
                     UniTaxAuthZ.Install();
                 }
+                // Resolve the verified permission envelope before the router
+                // evaluates restricted routes. Writes fail closed if this fails.
+                if (window.UniTaxAuthZ && typeof UniTaxAuthZ.Fetch === 'function') {
+                    await UniTaxAuthZ.Fetch(true).catch(() => null);
+                }
+                this.InstallAccountAccessGuard();
             } catch (syncErr) {
                 console.warn('[App] Live permission / operations sync non-critical error:', syncErr);
             }
@@ -143,6 +153,217 @@ const App = {
             this.UI.Notify('Startup Error', 'System initialization error. Please refresh.', 'danger');
         } finally {
             this.HideStartupLoader();
+        }
+    },
+
+    _isBlockedAccountStatus(value) {
+        const s = String(value || 'active').toLowerCase().trim();
+        return ['suspended', 'inactive', 'deactivated', 'disabled', 'locked', 'blocked', 'deleted', 'terminated'].includes(s);
+    },
+
+    async EnforceAccountAccess(reason) {
+        const userId = localStorage.getItem('userloginid') || this.State.currentuserId || '';
+        const ownerId = localStorage.getItem('workspaceUserId') || localStorage.getItem('workspaceId') || userId;
+        if (!userId || !window.firebase || !firebase.database) return true;
+
+        const db = firebase.database();
+        let blockedReason = '';
+        try {
+            const [userSnap, memberSnap, wsSnap] = await Promise.all([
+                db.ref('Users/' + userId + '/status').once('value').catch(() => null),
+                ownerId ? db.ref(`Users/${ownerId}/workspace/Members/${userId}/status`).once('value').catch(() => null) : Promise.resolve(null),
+                ownerId ? db.ref(`Users/${ownerId}/workspace/WorkspaceSettings`).once('value').catch(() => null) : Promise.resolve(null)
+            ]);
+
+            const userStatus = userSnap ? userSnap.val() : null;
+            const memberStatus = memberSnap ? memberSnap.val() : null;
+            const ws = (wsSnap && wsSnap.val()) || {};
+            const wsStatus = ws.workspaceStatus || ws.status || '';
+
+            if (this._isBlockedAccountStatus(userStatus) || this._isBlockedAccountStatus(memberStatus)) {
+                blockedReason = 'Your account has been suspended or deactivated. Please contact your administrator.';
+            } else if (this._isBlockedAccountStatus(wsStatus)) {
+                blockedReason = 'This workspace is currently suspended. Please contact the master administrator.';
+            }
+        } catch (e) {
+            console.warn('[App] Account access check failed:', e);
+            return true; // fail open on transient read errors; login path is strict
+        }
+
+        if (blockedReason) {
+            this.ForceLogout(blockedReason || reason || 'Access denied.');
+            return false;
+        }
+        return true;
+    },
+
+    ForceLogout(message) {
+        try {
+            if (window.ServerSession) ServerSession.revoke().catch(() => {});
+            else if (window.SecureSession) window.SecureSession.clear();
+        } catch (e) {}
+        const keep = ['unitax-landing-theme', 'unitax_remembered_email'];
+        const keepMap = {};
+        keep.forEach(k => { const v = localStorage.getItem(k); if (v !== null) keepMap[k] = v; });
+        try { localStorage.clear(); } catch (e) {}
+        Object.keys(keepMap).forEach(k => localStorage.setItem(k, keepMap[k]));
+        try { sessionStorage.clear(); } catch (e) {}
+        const reason = encodeURIComponent(message || 'Your session is no longer active.');
+        window.location.href = 'login.html?timeout=1&reason=' + reason;
+    },
+
+    InstallAccountAccessGuard() {
+        if (this._accountGuardInstalled || !window.firebase || !firebase.database) return;
+        this._accountGuardInstalled = true;
+        const db = firebase.database();
+        const userId = localStorage.getItem('userloginid') || this.State.currentuserId || '';
+        const ownerId = localStorage.getItem('workspaceUserId') || localStorage.getItem('workspaceId') || userId;
+        if (!userId) return;
+
+        const check = () => { this.EnforceAccountAccess().catch(() => {}); };
+        try { db.ref('Users/' + userId + '/status').on('value', check); } catch (e) {}
+        if (ownerId) {
+            try { db.ref(`Users/${ownerId}/workspace/Members/${userId}/status`).on('value', check); } catch (e) {}
+            try { db.ref(`Users/${ownerId}/workspace/WorkspaceSettings/workspaceStatus`).on('value', check); } catch (e) {}
+            try { db.ref(`Users/${ownerId}/workspace/WorkspaceSettings/status`).on('value', check); } catch (e) {}
+        }
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') check();
+        });
+        window.addEventListener('focus', check);
+    },
+
+    /**
+     * Server-authoritative license enforcement for the workspace owner.
+     * The workspace trial node owns trial expiry dates; this prevents a signed
+     * but stale browser session from re-enabling premium/admin features.
+     */
+    async EnforceServerLicense(verifiedSession) {
+        const allowed = await this.EnforceAccountAccess();
+        if (!allowed) return;
+
+        const memberId = localStorage.getItem('userloginid') || '';
+        const ownerId = localStorage.getItem('workspaceUserId') || memberId;
+        if (memberId && ownerId !== memberId) return; // members inherit the owner's license at login
+
+        if (!window.firebase || !firebase.database) return;
+        const db = firebase.database();
+
+        // A signed-in reload is already backed by the active server session.
+        // Read the workspace trial/license nodes directly; do not call the mail
+        // gateway again and do not wait on any email workflow before rendering.
+        let wsSettings = {};
+        try {
+            const wsSnap = await db.ref(`Workspaces/${ownerId}/Settings`).once('value');
+            wsSettings = wsSnap.val() || {};
+        } catch (e) {}
+        const trialNode = (wsSettings.trial && typeof wsSettings.trial === 'object') ? wsSettings.trial : {};
+        const trialStatus = String(trialNode.status || '').toLowerCase();
+        const trialExpiry = trialNode.expiresAt ? new Date(trialNode.expiresAt).getTime() : NaN;
+        const trialActive = ['trial', 'granted', 'active'].includes(trialStatus) &&
+            !isNaN(trialExpiry) && trialExpiry > Date.now();
+        const trialUsed = Object.keys(trialNode).length > 0 && (
+            !['', 'none', 'available', 'eligible', 'not_started'].includes(trialStatus) ||
+            !!trialNode.expiresAt || !!trialNode.joiningDate || !!trialNode.consent
+        );
+        const kind = String(wsSettings.licenseKind || '').toLowerCase();
+        let purchased = false;
+        try { purchased = (await db.ref('System/LicensePurchases/' + ownerId).once('value')).exists(); } catch (e) {}
+        const paidActive = purchased ||
+            ['paid', 'licensed', 'enterprise', 'multi_user'].includes(kind) ||
+            (wsSettings.multiUserLicensed === true && !trialUsed);
+        const trialGranted = trialActive;
+        const fullAccess = trialGranted || paidActive;
+
+        const hadPremium = localStorage.getItem('multiUserLicensed') === 'true' ||
+            ['multi_user', 'enterprise'].includes(String(localStorage.getItem('workspacePlan') || '').toLowerCase());
+
+        if (fullAccess) {
+            localStorage.setItem('userrole', 'administrator');
+            localStorage.setItem('masterControl', 'administration');
+            localStorage.setItem('multiUserLicensed', 'true');
+            localStorage.setItem('workspacePlan', 'multi_user');
+            localStorage.setItem('licenseKind', trialGranted ? 'trial' : (kind || 'paid'));
+            localStorage.setItem('licenseValidUntil', trialGranted
+                ? (trialNode.expiresAt || '')
+                : (wsSettings.licenseValidUntil || ''));
+            this.State.userRole = 'administrator';
+        } else {
+            localStorage.setItem('userrole', 'standard_user');
+            localStorage.setItem('masterControl', 'operations');
+            localStorage.setItem('multiUserLicensed', 'false');
+            localStorage.setItem('workspacePlan', 'single_user');
+            localStorage.setItem('licenseKind', 'standard');
+            localStorage.setItem('licenseAutoRevoked', 'true');
+            localStorage.setItem('licenseValidUntil', '');
+            this.State.userRole = 'standard_user';
+
+            if (hadPremium) {
+                try {
+                    const modalEl = document.getElementById('planExpiredModal');
+                    if (modalEl && window.bootstrap) {
+                        window.bootstrap.Modal.getOrCreateInstance(modalEl).show();
+                    }
+                } catch (e) {}
+            }
+        }
+
+        if (verifiedSession && window.SecureSession) {
+            try {
+                await window.SecureSession.save(Object.assign({}, verifiedSession, {
+                    role: localStorage.getItem('userrole') || 'standard_user',
+                    masterControl: localStorage.getItem('masterControl') || 'operations',
+                    multiUserLicensed: localStorage.getItem('multiUserLicensed') === 'true',
+                    workspacePlan: localStorage.getItem('workspacePlan') || 'single_user'
+                }), localStorage.getItem('keepSignedIn') === 'true');
+            } catch (e) {}
+        }
+    },
+
+    /**
+     * Show a quiet purchase reminder while the workspace trial is active.
+     * Trial dates are read only from Workspaces/{id}/Settings/trial and are
+     * never copied into localStorage or the user record.
+     */
+    UpdateTrialStatus() {
+        const chip = document.getElementById('trialStatusChip');
+        if (!chip) return;
+        const textEl = document.getElementById('trialStatusText');
+        const ownerId = localStorage.getItem('workspaceUserId') ||
+            localStorage.getItem('userloginid') || this.State.workspaceUserId || this.State.userId || '';
+        const userId = localStorage.getItem('userloginid') || this.State.currentuserId || '';
+        const hide = () => {
+            chip.classList.add('d-none');
+            chip.classList.remove('d-inline-flex');
+        };
+        if (!ownerId || ownerId !== userId || !window.firebase || !firebase.database) {
+            hide();
+            return;
+        }
+
+        const render = (snap) => {
+            const trial = (snap && typeof snap.val === 'function') ? (snap.val() || {}) : {};
+            const status = String(trial.status || '').toLowerCase();
+            const expiryMs = new Date(trial.expiresAt || trial.endDate || '').getTime();
+            const active = ['trial', 'granted', 'active'].includes(status) &&
+                Number.isFinite(expiryMs) && expiryMs > Date.now();
+            if (!active) {
+                hide();
+                return;
+            }
+            const days = Math.max(1, Math.ceil((expiryMs - Date.now()) / 86400000));
+            const label = `Premium trial - ${days} day${days === 1 ? '' : 's'} left - Purchase plan`;
+            if (textEl) textEl.textContent = label;
+            else chip.textContent = label;
+            chip.title = 'Premium trial active. Choose a plan to keep premium access when the trial ends.';
+            chip.classList.remove('d-none');
+            chip.classList.add('d-inline-flex');
+        };
+
+        try {
+            firebase.database().ref(`Workspaces/${ownerId}/Settings/trial`).on('value', render);
+        } catch (e) {
+            hide();
         }
     },
 
@@ -215,10 +436,23 @@ const App = {
                 (['administrator', 'super_administrator', 'co_useradmin', 'co_admin', 'workspaceowner'].includes(roleStr) ||
                  localStorage.getItem('masterControl') === 'administration');
 
-            // Query all sidebar and navigation links across desktop and mobile
-            document.querySelectorAll('.sidebar-desktop [data-route], #sidebarOffcanvas [data-route], [data-route]').forEach(link => {
-                const route = link.dataset.route || link.dataset.module;
+            const isPaidWorkspace = localStorage.getItem('multiUserLicensed') === 'true' ||
+                ['multi_user', 'enterprise'].includes(String(localStorage.getItem('workspacePlan') || '').toLowerCase());
+            const paidOnlyRoutes = ['reports/approvalmanagementsystem','transactions/mgrtaskassignment','reports/gstr1','reports/inventoryreturn','reports/reconcilation','reports/statutory','utilities/useradmincontrolpanel'];
+
+            // Query all sidebar and navigation links across desktop and mobile.
+            // Mobile links use href only, so derive the same route from #/...
+            document.querySelectorAll('.sidebar-desktop [data-route], #sidebarOffcanvas a[href^="#/"], [data-route]').forEach(link => {
+                const hrefRoute = (link.getAttribute('href') || '').replace(/^#\/?/, '');
+                const route = link.dataset.route || link.dataset.module || hrefRoute;
                 if (!route) return;
+
+                const isPaidOnly = paidOnlyRoutes.some(r => route.includes(r));
+                if (isPaidOnly && !isPaidWorkspace) {
+                    link.style.display = 'none';
+                    const section = link.closest('li, .nav-item, .sidebar-item, .menu-item');
+                    return;
+                }
 
                 // Specific hard restriction for User Admin Control Panel: hide completely for non-admins
                 if (route.includes('useradmin')) {
@@ -227,25 +461,38 @@ const App = {
                 }
 
                 if (!UniTaxAuth.CanAccessModule(route)) {
-                    link.classList.add('opacity-50');
-                    if (!link.querySelector('.bi-lock-fill')) {
-                        const lock = document.createElement('i');
-                        lock.className = 'bi bi-lock-fill text-muted ms-auto small';
-                        lock.style.fontSize = '10px';
-                        link.appendChild(lock);
-                    }
+                    link.style.display = 'none';
                 } else {
+                    link.style.display = '';
                     link.classList.remove('opacity-50');
                     const existingLock = link.querySelector('.bi-lock-fill');
                     if (existingLock) existingLock.remove();
                 }
             });
 
-            // Also hide Admin Control from top-right user menu if not admin
+            // A category heading is shown only when at least one of its links
+            // is still visible. This prevents empty headings such as Governance
+            // & Approvals or Taxation & Statutory for standard users.
+            const hideEmptySidebarCategories = () => {
+                document.querySelectorAll('.sidebar-desktop .erp-category-title, #sidebarOffcanvas .erp-category-title').forEach(title => {
+                    let hasVisibleLink = false;
+                    let node = title.nextElementSibling;
+                    while (node && !node.classList.contains('erp-category-title')) {
+                        if (node.matches('a[data-route], a[href^="#/"]') && node.style.display !== 'none') {
+                            hasVisibleLink = true;
+                            break;
+                        }
+                        node = node.nextElementSibling;
+                    }
+                    title.style.display = hasVisibleLink ? '' : 'none';
+                });
+            };
+            hideEmptySidebarCategories();
+
+            // Also hide Admin Control from top-right user menu if not admin/paid
             document.querySelectorAll('a[href*="useradmincontrolpanel"]').forEach(link => {
-                if (link.closest('li')) {
-                    link.closest('li').style.display = isAdmin ? 'block' : 'none';
-                }
+                const li = link.closest('li');
+                if (li) li.style.display = (isAdmin && isPaidWorkspace) ? 'block' : 'none';
             });
         }
     },
@@ -583,10 +830,7 @@ const App = {
             logoutBtn.onclick = (e) => {
                 e.preventDefault();
                 if (confirm("Sign out of UniTax Pro?")) {
-                    try { if (window.SecureSession) window.SecureSession.clear(); } catch (e) {}
-                    localStorage.clear();
-                    sessionStorage.clear();
-                    window.location.href = 'login.html';
+                    this.ForceLogout('Signed out.');
                 }
             };
         }
